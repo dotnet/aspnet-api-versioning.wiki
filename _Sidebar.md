@@ -4,5 +4,5 @@
 * [How to Version Your Service](How-to-Version-Your-Service)
   * [Defining a Service Version](Defining-a-Service-Version)
   * [Version Interleaving](Version-Interleaving)
-  * [Versioning via the Query String](Versioning-via-the-Query-String)
-  * [Versioning via the URL Path](Versioning-via-the-URL-Path)
+  * [Query String Versioning](Versioning-via-the-Query-String)
+  * [URL Path Versioning](Versioning-via-the-URL-Path)
