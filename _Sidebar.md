@@ -3,5 +3,6 @@
 * [Version Discovery](Version-Discovery)
 * [How to Version Your Service](How-to-Version-Your-Service)
   * [Defining a Service Version](Defining-a-Service-Version)
-  * [Versioning via the Query String](Versioning-via-the-Query-String)
   * [Version Interleaving](Version-Interleaving)
+  * [Versioning via the Query String](Versioning-via-the-Query-String)
+  * [Versioning via the URL Path](Versioning-via-the-URL-Path)
