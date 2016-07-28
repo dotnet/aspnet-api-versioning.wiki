@@ -10,3 +10,4 @@
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
   * [Version Information](Accessing-Version-Information)
 * [Configuring Your Application](Configuring-Your-Application)
+  * [API Versioning Options](API-Versioning-Options)
