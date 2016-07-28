@@ -1,4 +1,4 @@
-* [Home](Home)
+* [Overview](Overview)
 * [Version Format](Version-Format)
 * [Version Discovery](Version-Discovery)
 * [How to Version Your Service](How-to-Version-Your-Service)
