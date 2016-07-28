@@ -16,7 +16,8 @@ public class HelloWorldController : ApiController
 public class PeopleController : ODataController
 {
     [ODataRoute]
-    public IHttpActionResult Get( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
 }
 ```
 
@@ -51,7 +52,8 @@ public class HelloWorldController : ApiController
 public class People2Controller : ODataController
 {
     [ODataRoute]
-    public IHttpActionResult Get( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
 }
 ```
 
