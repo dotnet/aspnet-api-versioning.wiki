@@ -8,4 +8,4 @@
   * [URL Path Versioning](Versioning-via-the-URL-Path)
   * [Deprecating Versions](Deprecating-a-Service-Version)
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
-  * [Accessing Version Information](Accessing-Version-Information)
+  * [Using Version Information](Accessing-Version-Information)
