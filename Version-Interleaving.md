@@ -24,12 +24,10 @@ public class HelloWorld2Controller : ApiController
 public class People2Controller : ODataController
 {
     [ODataRoute]
-    public IHttpActionResult Get() =>
-        Ok( new[]{ new Person() } );
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
 
     [ODataRoute, MapToApiVersion( "3.0" )]
-    public IHttpActionResult GetV3() =>
-        Ok( new[]{ new Person() } );
+    public IHttpActionResult GetV3( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
 }
 ```
 
