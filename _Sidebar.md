@@ -6,5 +6,5 @@
   * [Version Interleaving](Version-Interleaving)
   * [Query String Versioning](Versioning-via-the-Query-String)
   * [URL Path Versioning](Versioning-via-the-URL-Path)
-  * [Deprecating a Service Version](Deprecating-a-Service-Version)
+  * [Deprecating Service Versions](Deprecating-a-Service-Version)
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
