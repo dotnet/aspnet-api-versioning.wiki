@@ -56,29 +56,34 @@ configuration.MapVersionedODataRoute( "odata-v3", "v3", model3, v3 );
 ...
 
 [ApiVersion( "1.0" )]
-[ODataRoute( "People" )]
+[ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
 {
-    public IHttpActionResult Get( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
+    [ODataRoute]
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
 }
 
 [ApiVersion( "2.0" )]
 [ApiVersion( "3.0" )]
-[ODataRoute( "People" )]
 [ControllerName( "People" )]
+[ODataRoutePrefix( "People" )]
 public class People2Controller : ODataController
 {
-    public IHttpActionResult Get( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
+    [ODataRoute]
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
 
-    [MapToApiVersion( "3.0" )]
-    public IHttpActionResult GetV3( ODataQueryOptions<Person> options ) => Ok( new[]{ new Person() } );
+    [ODataRoute, MapToApiVersion( "3.0" )]
+    public IHttpActionResult GetV3( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
 }
 ```
 
 ### ASP.NET Core
 ```c#
 [ApiVersion( "1.0" )]
-[Route( "api/v{version:apiVersion}/helloworld" )]
+[Route( "api/v{version:apiVersion}/[controller]" )]
 public class HelloWorldController : Controller
 {
     public string Get() => "Hello world!";
@@ -87,11 +92,12 @@ public class HelloWorldController : Controller
 [ApiVersion( "2.0" )]
 [ApiVersion( "3.0" )]
 [Route( "api/v{version:apiVersion}/helloworld" )]
-public class HelloWorldController : Controller
+public class HelloWorld2Controller : Controller
 {
+    [HttpGet]
     public string Get() => "Hello world v2!";
 
-    [MapToApiVersion( "3.0" )]
+    [HttpGet, MapToApiVersion( "3.0" )]
     public string GetV3() => "Hello world v3!";
 }
 ```
