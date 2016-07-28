@@ -1,0 +1,7 @@
+* [Home](Home.md)
+* [Version Format](Version-Format.md)
+* [Version Discovery](Version-Discovery.md)
+* [How to Version Your Service](How-to-Version-Your-Service.md)
+  * [Defining a Service Version](Defining-a-Service-Version.md)
+  * [Versioning via the Query String](Versioning-via-the-Query-String.md)
+  * [Version Interleaving](Version-Interleaving.md)
