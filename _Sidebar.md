@@ -10,6 +10,7 @@
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
   * [Version Advertisement](Version-Advertisement)
   * [Version Information](Accessing-Version-Information)
+* [API Versioning with OData](API-Versioning-with-OData)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
   * [API Version Reader](API-Version-Reader)
