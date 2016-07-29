@@ -2,17 +2,17 @@ The **IApiVersionReader** interface defines the behavior of how an API version i
 
 **ASP.NET Web API**
 ```c#
-public interface IApiVersionSelector
+public interface IApiVersionReader
 {
-    ApiVersion SelectVersion( HttpRequestMessage request, ApiVersionModel model );
+    string Read( HttpRequestMessage request );
 }
 ```
 
 **ASP.NET Core**
 ```c#
-public interface IApiVersionSelector
+public interface IApiVersionReader
 {
-    ApiVersion SelectVersion( HttpRequest request, ApiVersionModel model );
+    string Read( HttpRequest request );
 }
 ```
 
