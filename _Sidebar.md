@@ -12,6 +12,7 @@
   * [Version Information](Accessing-Version-Information)
 * [API Versioning with OData](API-Versioning-with-OData)
   * [Model Configurations](OData-Model-Configurations)
+  * [Versioned ODataModelBuilder](Versioned-ODataModelBuilder)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
   * [API Version Reader](API-Version-Reader)
