@@ -20,3 +20,4 @@
   * [API Version Reader](API-Version-Reader)
   * [API Version Selector](API-Version-Selector)
 * [Extensions and Customizations](Extensions-and-Customizations)
+* [Samples](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples)
