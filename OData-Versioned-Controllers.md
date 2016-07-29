@@ -6,28 +6,28 @@ Creating an OData controller that supports API versioning isn't much different f
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
 {
-    // GET ~/people?api-version=[1.0|2.0]
-    [ODataRoute]
-    public async Task<IHttpActionResult> Get() => Ok( new[] { new Person() } );
+  // GET ~/people?api-version=[1.0|2.0]
+  [ODataRoute]
+  public async Task<IHttpActionResult> Get() => Ok( new[] { new Person() } );
 
-    // GET ~/people(1)?api-version=[1.0|2.0]
-    [ODataRoute( "({id})" )]
-    public async Task<IHttpActionResult> Get( [FromODataUri] int id ) => Ok( new Person() );
+  // GET ~/people(1)?api-version=[1.0|2.0]
+  [ODataRoute( "({id})" )]
+  public async Task<IHttpActionResult> Get( [FromODataUri] int id ) => Ok( new Person() );
 
-    // PATCH ~/people(1)?api-version=2.0
-    [MapToApiVersion( "2.0" )]
-    [ODataRoute( "({id})" )]
-    public async Task<IHttpActionResult> Patch( [FromODataUri] int id, Delta<Person> delta )
-    {
-        if ( !ModelState.IsValid )
-        {
-            return BadRequest( ModelState );
-        }
+  // PATCH ~/people(1)?api-version=2.0
+  [MapToApiVersion( "2.0" )]
+  [ODataRoute( "({id})" )]
+  public async Task<IHttpActionResult> Patch( [FromODataUri] int id, Delta<Person> delta )
+  {
+      if ( !ModelState.IsValid )
+      {
+          return BadRequest( ModelState );
+      }
 
-        var person = new Person();
-        delta.Patch( person );
-        return Updated( person );
-    }
+      var person = new Person();
+      delta.Patch( person );
+      return Updated( person );
+  }
 }
 ```
 
