@@ -85,7 +85,7 @@ public class PersonModelConfiguration : IModelConfiguration
     "id": 1,
     "firstName": "John",
     "lastName": "Doe",
-    "email": "john.doe@somewhere.com"
+    "email": "john.doe@somewhere.com",
     "phone": "555-555-5555"
  }
  ```
