@@ -1,5 +1,21 @@
 The **IApiVersionReader** interface defines the behavior of how an API version is read in its raw, unparsed form from the current HTTP request.  There are three methods for reading an API version provided out-of-the-box or you can implement your own. The default, configured API version reader is an instance of the **QueryStringApiVersionReader** class.
 
+**ASP.NET Web API**
+```c#
+public interface IApiVersionSelector
+{
+    ApiVersion SelectVersion( HttpRequestMessage request, ApiVersionModel model );
+}
+```
+
+**ASP.NET Core**
+```c#
+public interface IApiVersionSelector
+{
+    ApiVersion SelectVersion( HttpRequest request, ApiVersionModel model );
+}
+```
+
 ## Query String API Version Reader
 The **QueryStringApiVersionReader** reads the requested API version from the requested query string. The default query string parameter name is **api-version**.  The constructor for this class accepts the name of a query string parameter so that an alternate query string parameter can be used.
 
