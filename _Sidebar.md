@@ -8,6 +8,7 @@
   * [URL Path Versioning](Versioning-via-the-URL-Path)
   * [Deprecating Versions](Deprecating-a-Service-Version)
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
+  * [Version Advertisement](Version-Advertisement)
   * [Version Information](Accessing-Version-Information)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
