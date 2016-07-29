@@ -14,6 +14,7 @@
   * [Model Configurations](OData-Model-Configurations)
   * [Versioned Model Builder](Versioned-ODataModelBuilder)
   * [Versioned Controllers](OData-Versioned-Controllers)
+  * [Versioned Metadata](OData-Versioned-Metadata)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
   * [API Version Reader](API-Version-Reader)
