@@ -5,8 +5,8 @@ services.AddApiVersioning( options => { /* configure options */ } );
 ```
 
 The **ApiVersioningOptions** class has the following configuration settings:
-* ApiVersionReader
-* ApiVersionSelector
+* [ApiVersionReader](API-Version-Reader)
+* [ApiVersionSelector](API-Version-Selector)
 * DefaultApiVersion
 * AssumeDefaultVersionWhenUnspecified
 * ReportApiVersions
@@ -16,7 +16,7 @@ This option enables support for clients to make requests with implicit API versi
 
 This option should only be enabled when supporting legacy services that did not previously support API versioning. Forcing existing clients to specify an explicit API version for an existing service introduces a breaking change. Conceptually, clients in this situation are bound to some API version of a service, but they don't know what it is and never explicit request it.
 
-When this option is enabled, clients will be able to make a request without specifying a specific API version. The API version of the service that is selected will be based on the configured **IApiVersionSelector**.
+When this option is enabled, clients will be able to make a request without specifying a specific API version. The API version of the service that is selected will be based on the configured **[IApiVersionSelector](API-Version-Selector)**.
 
 ## Default API Version
 This option defines what the default **ApiVersion** will be for a service without explicit API version information. This is useful for services that use implicit API versioning in their initial release. This value can also be used for services that may be defined in external assemblies that are not decorated with any API version information. The configured, default value is **1.0**.
