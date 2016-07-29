@@ -11,3 +11,5 @@
   * [Version Information](Accessing-Version-Information)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
+  * [API Version Reader](API-Version-Reader)
+  * [API Version Selector](API-Version-Selector)
