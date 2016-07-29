@@ -33,7 +33,7 @@ public class PeopleController : ODataController
 
 The PATCH operation is only supported in API version "2.0" of the service. To be truly OData compliant, this service should define an action mapped to API version "1.0" that always returns HTTP status code 501 (Not Implemented) instead of falling back to HTTP status code 400 (Bad Request) or 404 (Not Found).
 
-If you reviewed the **Person** model and configuration example for the **[IModelConfiguration](OData-Model-Configurations)**, you'll know what we configured a single **Person** object with different properties available in different API versions. The default OData model validation does some automatic heavy lifting for us with that in place. In addition to the other normal validation you might have from **Data Annotations**, the current EDM model will provide further validation. For example, even though the **Person** object has a "Phone" property, it was not define until API version "3.0".  If you try to send a PATCH like this:
+If you reviewed the **Person** model and configuration example for the **[IModelConfiguration](OData-Model-Configurations)**, you'll know what we configured a single **Person** object with different properties available in different API versions. The default OData model validation does some automatic heavy lifting for us using the defined EDM model. In addition to the other normal validation you might have from **Data Annotations**, the current EDM model will provide further validation. For example, even though the **Person** object has a "Phone" property, it was not defined until API version "3.0".  If you try to send a PATCH like this:
 
 ```
 PATCH /people(1)?api-version=2.0 HTTP/1.1
@@ -43,7 +43,7 @@ Content-Length: 27
 { "Phone": "555-555-5555" }
 ```
 
-the build-in OData model validation will fail. The response will end up being HTTP status code 400 (Bad Request) with an error message that indicates the "Phone" property does not exist. In version "2.0" of the service, that is true and the correct behavior.
+the built-in OData model validation will fail. The response will end up being HTTP status code 400 (Bad Request) with an error message that indicates the "Phone" property does not exist. In version "2.0" of the service, that is true and the correct behavior.
 
 ## Splitting Versions Across Multiple OData Controllers
 Service authors can choose to split service API versions across multiple controller types. In fact, for all but the simplest of version variations, this is the recommended approach. You may, however, notice something extra and a little unusual about the attribution for this controller.
