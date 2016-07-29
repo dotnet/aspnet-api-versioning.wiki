@@ -1,6 +1,7 @@
 Splitting implemented service API versions across hosted applications or endpoints is a fairly common scenario.  There are several reasons why you might choose to split hosted endpoints, such as different run-time versions or traffic load balancing.
 
 When service API versions are split across deployments, two issues arise:
+
 1. The correct service API version cannot be selected across deployments.
 2. The set of implemented service API versions cannot be aggregated across deployments.
 
