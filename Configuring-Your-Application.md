@@ -32,7 +32,7 @@ public static void Register( HttpConfiguration configuration )
 
 Custom route constraints in ASP.NET Web API can only be configured through the **MapHttpAttributeRoutes** method. This method is only expected to be called once in an application. Since API versioning may be added to an existing application, you must explicitly add the route constraint to ensure the current configuration does not break.
 
-This is also the same basic setup for OData v4.0 applications. The configuration of OData routes and models are discussed in detail in a separate topic.
+This is also the same basic setup for OData v4.0 applications, except that you do not need to add any route constraints or map attribute routes. OData uses its own route constraints and convention-based routing. For more information, see the topic on [API versioning with OData](API-Versioning-with-OData).
 
 ### ASP.NET Core
 The configuration for ASP.NET Core applications typically occur in the **ConfigureServices** method of the **Startup.cs** file. To enable API versioning support with the default options, use the following configuration:
