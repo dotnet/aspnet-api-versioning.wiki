@@ -21,5 +21,6 @@ public IHttpActionResult Options()
 
 ```http
 HTTP/1.1 200 OK
+allow: GET, POST, OPTIONS
 api-supported-versions: 1.0, 2.0, 3.0
 ```
