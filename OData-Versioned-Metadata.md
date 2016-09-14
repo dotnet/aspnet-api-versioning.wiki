@@ -1,7 +1,7 @@
-In order to support API versioning, the default **MetadataController** is replaced with a **VersionedMetadataController** implementation. The main difference between the two is that the **VersionedMetadataController** is [API version-neutral](Opting-Out-of-Versioning).
+In order to support API versioning, the default **MetadataController** is replaced with a **VersionedMetadataController** implementation. The main difference between the two is that the **VersionedMetadataController** will return service document and entity data model (EDM) information for each defined API version.
 
 ```c#
-[ApiVersionNeutral]
+[ReportApiVersions]
 public class VersionedMetadataController : MetadataController
 {
   // omitted for brevity
@@ -18,7 +18,7 @@ Clients can now build proxies that have an affinity to a specific API version.
 If a client does not specify an API version, the assumed value will be the [configured default API version](API-Versioning-Options). When a client is ready to adopt a new version of the service, they can update their tooling to point to the appropriate API version of the metadata endpoint and generate a new proxy based on the version-specific EDMX.
 
 ## Tooling Support
-The **VersionedMetadataController** also supports the HTTP OPTIONS method. This allows tools to query the **$metadata** in an API version-neutral manner and provide a client with choices as to which API version they would like to create an OData client for.
+The **VersionedMetadataController** also supports the HTTP OPTIONS method. This allows tools to query the service document (**~/**) or **$metadata** endpoints and provide a client with choices as to which API version they would like to create an OData client for.
 
 For example, a tool can query the metadata endpoint:
 
