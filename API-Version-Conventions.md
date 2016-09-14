@@ -93,3 +93,5 @@ options.Conventions.Controller<MyController>()
                    .Action( c => c.GetV2() ).MapToApiVersion( 2, 0 )
                    .Action( c => c.GetV2( default( int ) ) ).MapToApiVersion( 2, 0 );
 ```
+
+If you use API version conventions and .NET attributes, then the constructed **ApiVersionModel** for the corresponding controller will be an aggregated union of the two sets of information.
