@@ -49,13 +49,13 @@ public class Startup
 
         var model = modelBuilder.GetEdmModel();
 
-        configuration.MapVersionedODataRoute( "odata-v1", "v1", model, apiVersion );
+        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", model, apiVersion );
         appBuilder.UseWebApi( httpServer );
     }
 }
 ```
 
-or build the EDMs for all API versions and then extract the EDM for a specific API version.
+or build the EDMs for all API versions.
 
 ```c#
 public class Startup
@@ -75,10 +75,8 @@ public class Startup
             }
         };
         var models = modelBuilder.GetEdmModels();
-        var v1 = new ApiVersion( 1, 0 );
-        var modelV1 = models.Single( m => m.GetAnnotationValue<ApiVersionAnnotation>( m ).ApiVersion == v1 );
 
-        configuration.MapVersionedODataRoute( "odata-v1", "v1", modelV1, v1 );
+        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", models );
         appBuilder.UseWebApi( httpServer );
     }
 }
