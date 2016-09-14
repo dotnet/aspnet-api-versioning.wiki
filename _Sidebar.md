@@ -21,5 +21,6 @@
   * [API Versioning Options](API-Versioning-Options)
   * [API Version Reader](API-Version-Reader)
   * [API Version Selector](API-Version-Selector)
+  * [API Version Conventions](API-Version-Conventions)
 * [Extensions and Customizations](Extensions-and-Customizations)
 * [Samples](../tree/master/samples)
