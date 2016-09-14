@@ -33,3 +33,6 @@ This option enables sending the **api-supported-versions** and **api-deprecated-
 ```c#
 services.AddApiVersioning( o => o.ReportApiVersions = true );
 ```
+
+## Conventions
+This option allows you to construct API version conventions for each of your services as opposed to using .NET attributes. You can also choose to additionally use .NET attributes and the union of both sets of defined API version information will be applied. The default convention builders can be extended and/or replaced in this option. For more information on using conventions see the [API version conventions](API-Version-Conventions) topic.
