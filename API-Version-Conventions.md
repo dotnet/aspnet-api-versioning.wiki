@@ -20,7 +20,7 @@ public class MyController : ApiController
 ### ASP.NET Core
 
 ```c#
-[Route( "my" )]
+[Route( "[controller]" )]
 public class MyController : Controller
 {
     [HttpGet]
@@ -70,7 +70,7 @@ public class MyController : ApiController
 ### ASP.NET Core
 
 ```c#
-[Route( "my" )]
+[Route( "[controller]" )]
 public class MyController : Controller
 {
     [HttpGet]
