@@ -22,3 +22,23 @@ public class HelloWorld2Controller : Controller
     public string Get() => "Hello world v2.0!";
 }
 ```
+This approach is not required if you split the controller types into separate namespaces. For example:
+```c#
+namespace My.Services.V1
+{
+    [ApiVersion( "1.0" )]
+    public class HelloWorldController : Controller
+    {
+        public string Get() => "Hello world v1.0!";
+    }
+}
+namespace My.Services.V2
+{
+    [ApiVersion( "2.0" )]
+    public class HelloWorldController : Controller
+    {
+        public string Get() => "Hello world v2.0!";
+    }
+}
+```
+
