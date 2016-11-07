@@ -20,10 +20,8 @@ public class Orders2Controller : ODataController
 
 [ApiVersion( "3.0" )]
 [ControllerName( "Orders" )]
-[RoutePrefix( "api/orders" )]
 public class Orders3Controller : ApiController
 {
-    [Route]
     public IHttpActionResult Get() => Ok();
 }
 ```
@@ -32,13 +30,13 @@ This set of controllers produce the following semantics for the *Orders* service
 
 * Version 1.0 of the service uses basic REST semantics and convention-based routing
 * Version 2.0 of the service switches to the OData protocol and convention-based routing
-* Version 3.0 of the service switches back to basic REST semantics and attribute-based routing
-  * Note: The **ControllerNameAttribute** is applied because the inferred controller name **Order3** will not match the lower versions of the service which are convention-based
+* Version 3.0 of the service switches back to basic REST semantics and convention-based routing
+
+**Note:** Due to routing limitations in ASP.NET Web API, all versioned routes for a service must be either convention-based or attribute-based. Since OData relies on convention-based routing, all routes for a controller with the same name must also be convention-based in order for API versioning to function properly.
 
 The configuration required to support this type of scenario will be:
 
 ```c#
-configuration.MapHttpAttributeRoutes();
 configuration.AddApiVersioning();
 configuration.EnableCaseInsensitive( true );
 
