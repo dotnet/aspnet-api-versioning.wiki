@@ -26,4 +26,6 @@
   * [API Version Selector](API-Version-Selector)
   * [API Version Conventions](API-Version-Conventions)
 * [Extensions and Customizations](Extensions-and-Customizations)
+* [Known Limitations](Known-Limitations)
+* [FAQ](FAQ)
 * [Samples](../tree/master/samples)
