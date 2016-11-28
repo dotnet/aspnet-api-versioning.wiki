@@ -5,7 +5,7 @@ The following table outlines a summary of the possible error response codes retu
 | ApiVersionUnspecified | An API version is required, but was not specified
 | UnsupportedApiVersion | The specified API version is not supported
 | InvalidApiVersion     | An API version was specified, but it is invalid
-| AmbiguousApiVersion   | An API version was specified multiple times and with different values
+| AmbiguousApiVersion   | An API version was specified multiple times with different values
 
 ### API Version Unspecified
 By default, all versioned services require that an API version be specified. When a client makes a request without providing an API version, then the server will respond with a [standard error response](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) where the error code is **ApiVersionUnspecified**. This behavior is typically not exhibited when the **AssumeDefaultVersionWhenUnspecified** option is configured to true.
