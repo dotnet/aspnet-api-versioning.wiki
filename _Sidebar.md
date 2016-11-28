@@ -25,6 +25,7 @@
   * [API Version Reader](API-Version-Reader)
   * [API Version Selector](API-Version-Selector)
   * [API Version Conventions](API-Version-Conventions)
+* [Standard Error Responses](Error-Responses)
 * [Extensions and Customizations](Extensions-and-Customizations)
 * [Known Limitations](Known-Limitations)
 * [FAQ](FAQ)
