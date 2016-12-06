@@ -55,7 +55,7 @@ public class PeopleController : ODataController
 }
 ```
 
- ### ASP.NET Core
+### ASP.NET Core
 
 ```c#
 public class Startup
