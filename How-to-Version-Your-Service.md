@@ -10,7 +10,8 @@ The following table outlines the various supported routing methods:
 |:-----------------------------------------------|:---------:|
 | Attribute-based routing                        | Yes       |
 | Convention-based routing                       | Yes       |
-| Attribute and convention-based routing (mixed) | Yes       |
+| Attribute and convention-based routing (mixed) | Yes*      |
+_\* Due to limitations in the routing infrastructure in ASP.NET Web API, API versioning is not guaranteed to work for  controllers that define both attribute and convention-based routes for the same route_
 
 Convention-based routing is normally defined by inferring the route from the name of the controller type without the **Controller** suffix.  For example, **HelloWorldController** is interpreted as the **HelloWorld** route. Unfortunately, this causes an issue for service API versioning if you want split the implementation across different types. To address this issue, you can decorate convention-based controllers that are versioned into different types using the **ControllerNameAttribute**.  In the strictest sense, this is not a *convention*, but this is only way to make a new controller type match an existing convention-based route with an API version. For example:
 
@@ -41,4 +42,11 @@ namespace My.Services.V2
     }
 }
 ```
+## Supported API Versioning Methods
+Several API versioning methods are supported out-of-the-box:
+* [Query String Versioning](Versioning-via-the-Query-String) (default)
+* [URL Path Versioning](Versioning-via-the-URL-Path)
+* Header Versioning
+* [Query String](Versioning-via-the-Query-String) and Header Versioning
 
+You can also implement your own method of extracting the requested API version using a custom [IApiVersionReader](API-Version-Reader). For example, you might want to implement API versioning using media type negotiation. API versioning by media type is not natively supported because there is no standard content type format (`application/vnd.my.company.1+json`) or parameter name (`application/json;version=1`) to support it. It also may be necessary for service authors to change the mappings for media type formatters within their ASP.NET applications.
