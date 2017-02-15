@@ -12,6 +12,7 @@ var constraintResolver = new DefaultInlineConstraintResolver()
     }
 };
 configuration.MapHttpAttributeRoutes( constraintResolver );
+configuration.AddApiVersioning();
 ...
 
 [ApiVersion( "1.0" )]
@@ -48,6 +49,7 @@ var modelBuilder = new VersionedODataModelBuilder( configuration )
 };
 var models = modelBuilder.GetEdmModels();
 
+configuration.AddApiVersioning();
 configuration.MapVersionedODataRoutes( "odata-bypath", "api/v{apiVersion}", models );
 ...
 
@@ -79,6 +81,9 @@ public class People2Controller : ODataController
 ### ASP.NET Core
 
 ```c#
+services.AddApiVersioning();
+...
+
 [ApiVersion( "1.0" )]
 [Route( "api/v{version:apiVersion}/[controller]" )]
 public class HelloWorldController : Controller
