@@ -10,6 +10,7 @@ The **ApiVersioningOptions** class has the following configuration settings:
 * DefaultApiVersion
 * AssumeDefaultVersionWhenUnspecified
 * ReportApiVersions
+* Conventions
 
 ## Assume Default Version When Unspecified
 This option enables support for clients to make requests with implicit API versioning. This option is disabled by default, which means that all clients must send requests with an explicit API version. Services will respond to client requests that do not specify an API version with either HTTP status code 400 (Bad Request) or HTTP status code 404 (Not Found), depending whether the requested route exists.
