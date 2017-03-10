@@ -25,14 +25,16 @@ services.AddApiVersioning( o => o.ApiVersionReader = new QueryStringApiVersionRe
 ```
 ```c#
 // svc?v=2.0
-services.AddApiVersioning( o => o.ApiVersionReader = new QueryStringApiVersionReader( "v" ) );
+services.AddApiVersioning(
+    o => o.ApiVersionReader = new QueryStringApiVersionReader( "v" ) );
 ```
 
 ## Header API Version Reader
 The **HeaderApiVersionReader** reads the requested API version from a HTTP request header. There is no default or standard HTTP header. You must define which HTTP header name or names contain the API version information. This method of API versioning does not conform to the [Microsoft REST Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#12-versioning).
 
 ```c#
-services.AddApiVersioning( o => o.ApiVersionReader = new HeaderApiVersionReader( "api-version" ) );
+services.AddApiVersioning(
+    o => o.ApiVersionReader = new HeaderApiVersionReader( "api-version" ) );
 ```
 
 ## Media Type API Version Reader
@@ -45,7 +47,8 @@ services.AddApiVersioning( o => o.ApiVersionReader = new MediaTypeApiVersionRead
 
 ```c#
 // Content-Type: application/json;version=2.0
-services.AddApiVersioning( o => o.ApiVersionReader = new MediaTypeApiVersionReader( "version" ) );
+services.AddApiVersioning(
+    o => o.ApiVersionReader = new MediaTypeApiVersionReader( "version" ) );
 ```
 
 ## Query String or Header API Version Reader (< 1.1.0-*)
