@@ -5,3 +5,59 @@ While it would be ideal to implement a router that could support both approaches
 
 ### OData Routing
 The OData support for ASP.NET Web API uses convention-based routing under the hood. If you want to support transitioning to, or from, OData using API versioning, your **ApiController** types that match the same routes must also use convention-based routing.
+
+## URL Path Segment Routing with a Default API Version
+API versioning does not fundamentally change how routing works in ASP.NET. When you elect to support API versioning via a URL path segment, the API version is part of the path considered in routing. There is currently no built-in method to match a route where the API version URL path segment has not be specified.
+
+The recommended method to enable this scenario is to provide multiple routes for the corresponding controller actions as follows:
+
+### ASP.NET Web API
+
+```c#
+[ApiVersion("1.0")]
+[RoutePrefix("api")]
+public class ValuesController : ApiController
+{
+  // ~/api/values
+  // ~/api/v1/values
+  [Route( "values" )]
+  [Route( "v{version:apiVersion}/values" )]
+  public IHttpActionResult Get() => Ok();
+}
+
+[ApiVersion("2.0")]
+[RoutePrefix("api")]
+public class Values2Controller : ApiController
+{
+  // ~/api/v2/values
+  [Route( "v{version:apiVersion}/values" )]
+  public IHttpActionResult Get() => Ok();
+}
+```
+
+### ASP.NET Core
+
+```c#
+[ApiVersion("1.0")]
+[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+public class ValuesController : Controller
+{
+  // ~/api/values
+  // ~/api/v1/values
+  [HttpGet]
+  public IHttpActionResult Get() => Ok();
+}
+
+[ApiVersion("2.0")]
+[Route("api/v{version:apiVersion}/values")]
+public class Values2Controller : Controller
+{
+  // ~/api/v2/values
+  [HttpGet]
+  public IHttpActionResult Get() => Ok();
+}
+```
+
+### ASP.NET Web API Alternate Solution
+If you're using ASP.NET Web API, you can also choose to implement a custom **IDirectRouteProvider** as suggested in Issue #73.
