@@ -1,17 +1,17 @@
-The following table outlines a summary of the possible error response codes returned when an API version is unmatched. All of these error codes are always returned in the [standard error response format](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) with the HTTP status code 400 (Bad Request).
+The following table outlines a summary of the possible error response codes returned when an API version is unmatched. All of these error codes are always returned in the [standard error response format](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) with the following HTTP status codes.
 
-| Error Code            | Summary |
-| --------------------- | ----------- |
-| ApiVersionUnspecified | An API version is required, but was not specified
-| UnsupportedApiVersion | The specified API version is not supported
-| InvalidApiVersion     | An API version was specified, but it is invalid
-| AmbiguousApiVersion   | An API version was specified multiple times with different values
+| Status Code | Error Code            | Summary |
+| ----------- | --------------------- | ------- |
+| 400         | ApiVersionUnspecified | An API version is required, but was not specified
+| 400, 405    | UnsupportedApiVersion | The specified API version is not supported
+| 400         | InvalidApiVersion     | An API version was specified, but it is invalid
+| 400         | AmbiguousApiVersion   | An API version was specified multiple times with different values
 
 ### API Version Unspecified
 By default, all versioned services require that an API version be specified. When a client makes a request without providing an API version, then the server will respond with a [standard error response](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) where the error code is **ApiVersionUnspecified**. This behavior is typically not exhibited when the **AssumeDefaultVersionWhenUnspecified** option is configured to true.
 
 ### Unsupported API Version
-When a client requested API version does not match any of the available controllers or their actions, then the server will respond with a [standard error response](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) where the error code is **UnsupportedApiVersion**. If the **ReportApiVersions** option is true, then the supported versions will be returned to the client in the **api-supported-versions** HTTP header.
+When a client requested API version does not match any of the available controllers or their actions, then the server will respond with a [standard error response](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) where the error code is **UnsupportedApiVersion**. If no implemented API versions match the HTTP request method, then status code 405 (Method Not Allowed) is returned; otherwise, status code 400 (Bad Request) is returned. If the **ReportApiVersions** option is true, then the supported versions will be returned to the client in the **api-supported-versions** HTTP header.
 
 ### Invalid API Version
 When a client makes a request with an API version, but the value is malformed or cannot be parsed, then the server will respond with a [standard error response](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats) where the error code is **InvalidApiVersion**. This typically occurs where the value contains incomplete version components or the date-only form is invalid (ex: 2016-02-30).
