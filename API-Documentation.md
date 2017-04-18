@@ -88,7 +88,8 @@ public void ConfigureServices( IServiceCollection services )
     services.AddSwaggerGen(
         options =>
         {
-            var provider = services.BuildServiceProvider().GetRequiredService<IApiVersionDescriptionProvider>();
+            var provider = services.BuildServiceProvider()
+                                   .GetRequiredService<IApiVersionDescriptionProvider>();
 
             foreach ( var description in provider.ApiVersionDescriptions )
             {
@@ -103,14 +104,18 @@ public void ConfigureServices( IServiceCollection services )
         } );
 }
 
-public void Configure( IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory )
+public void Configure(
+    IApplicationBuilder app,
+    IHostingEnvironment env,
+    ILoggerFactory loggerFactory )
 {
     app.UseMvc();
     app.UseSwagger();
     app.UseSwaggerUI(
         options =>
         {
-            var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
+            var provider = app.ApplicationServices
+                              .GetRequiredService<IApiVersionDescriptionProvider>();
 
             foreach ( var description in provider.ApiVersionDescriptions )
             {
@@ -139,7 +144,10 @@ swagger.OperationFilter<ApiVersionParameter>();
 ```c#
 public class ApiVersionParameter : IOperationFilter
 {
-    public void Apply( Operation operation, SchemaRegistry schemaRegistry, ApiDescription apiDescription )
+    public void Apply(
+        Operation operation,
+        SchemaRegistry schemaRegistry,
+        ApiDescription apiDescription )
     {
         var parameters = operation.parameters;
 
