@@ -27,6 +27,7 @@
   * [API Version Selector](API-Version-Selector)
   * [API Version Conventions](API-Version-Conventions)
 * [Standard Error Responses](Error-Responses)
+* [API Documentation](API-Documentation)
 * [Extensions and Customizations](Extensions-and-Customizations)
 * [Known Limitations](Known-Limitations)
 * [FAQ](FAQ)
