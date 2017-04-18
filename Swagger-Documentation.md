@@ -1,0 +1,126 @@
+# Swagger Documentation
+
+Adding documentation is often the final, pivotal step in making your versioned services available to clients and fosters their utilization. While there are many approaches to documenting your services, Swagger has quickly become the de facto method for describing REST services. The most popular way to provide Swagger documentation for REST services implemented ASP.NET is using Swashbuckle.
+
+The ASP.NET API versioning project provides several new API explorer implementations that make it easy to add versioning into your Swagger and Swashbuckle configurations. Each of these API explorers do all of the heavy lifting to discover and collate your REST services by API version. They do not directly rely on nor use Swagger or Swashbuckle so that you can use them for other scenarios as well.
+
+## [ASP.NET Web API](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Versioning.ApiExplorer)
+
+
+Everything you need to add versioned documentation to your ApiController services.
+
+```c#
+configuration.AddApiVersioning();
+
+var apiExplorer = configuration.AddVersionedApiExplorer();
+
+configuration.EnableSwagger(
+    "{apiVersion}/swagger",
+    swagger =>
+    {
+        swagger.MultipleApiVersions(
+            ( apiDescription, version ) => apiDescription.GetGroupName() == version,
+            info =>
+            {
+                foreach ( var group in apiExplorer.ApiDescriptions )
+                {
+                    info.Version(
+                        apiExplorer.GetGroupName( group.ApiVersion ),
+                        $"Sample API {group.ApiVersion}" );
+                }
+            } );
+    } )
+ .EnableSwaggerUi( swagger => swagger.EnableDiscoveryUrlSelector() );
+```
+
+Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples/webapi/SwaggerWebApiSample) project for additional setup and configuration options.
+
+## [ASP.NET Web API with OData](https://www.nuget.org/packages/Microsoft.AspNet.OData.Versioning.ApiExplorer)
+
+Everything you need to add versioned documentation to your ODataController services.
+
+```c#
+configuration.AddApiVersioning();
+
+var modelBuilder = new VersionedODataModelBuilder( configuration )
+{
+    ModelBuilderFactory = () => new ODataConventionModelBuilder().EnableLowerCamelCase(),
+    ModelConfigurations = { new MyModelConfiguration() }
+};
+var models = modelBuilder.GetEdmModels();
+
+configuration.MapVersionedODataRoutes( "odata", "api", models );
+
+var apiExplorer = configuration.AddODataApiExplorer();
+
+configuration.EnableSwagger(
+    "{apiVersion}/swagger",
+    swagger =>
+    {
+        swagger.MultipleApiVersions(
+            ( apiDescription, version ) => apiDescription.GetGroupName() == version,
+            info =>
+            {
+                foreach ( var group in apiExplorer.ApiDescriptions )
+                {
+                    info.Version(
+                        apiExplorer.GetGroupName( group.ApiVersion ),
+                        $"Sample API {group.ApiVersion}" );
+                }
+            } );
+    } )
+ .EnableSwaggerUi( swagger => swagger.EnableDiscoveryUrlSelector() );
+```
+
+Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples/webapi/SwaggerODataWebApiSample) project for additional setup and configuration options.
+
+**Note:** This API explorer does not directly tie into the [Swashbuckle with OData](https://github.com/rbeauchamp/Swashbuckle.OData) support because that project also prescribes how API versioning is performed, which is incompatible with this project. This may change or improve in the future.
+
+## [ASP.NET Core](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer)
+
+Everything you need to add versioned documentation to your Controller services.
+
+```c#
+public void ConfigureServices( IServiceCollection services )
+{
+    services.AddMvcCore().AddVersionedApiExplorer();
+    services.AddMvc();
+    services.AddApiVersioning();
+    services.AddSwaggerGen(
+        options =>
+        {
+            var provider = services.BuildServiceProvider().GetRequiredService<IApiVersionDescriptionProvider>();
+
+            foreach ( var description in provider.ApiVersionDescriptions )
+            {
+                options.SwaggerDoc(
+                    description.GroupName,
+                    new Info()
+                    {
+                        Title = $"Sample API {description.ApiVersion}",
+                        Version = description.ApiVersion.ToString()
+                    } );
+            }
+        } );
+}
+
+public void Configure( IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory )
+{
+    app.UseMvc();
+    app.UseSwagger();
+    app.UseSwaggerUI(
+        options =>
+        {
+            var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
+
+            foreach ( var description in provider.ApiVersionDescriptions )
+            {
+                options.SwaggerEndpoint(
+                    $"/swagger/{description.GroupName}/swagger.json",
+                    description.GroupName.ToUpperInvariant() );
+            }
+        } );
+}
+```
+
+Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples/aspnetcore/SwaggerSample) project for additional setup and configuration options.
