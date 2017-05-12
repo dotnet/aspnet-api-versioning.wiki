@@ -23,10 +23,10 @@ The **ApiVersion** is **IFormattable** and uses the **ApiVersionFormatProvider**
 
 | Format<br>Specifier | Description | Examples |
 | ---------------- | ----------- | -------- |
-| F      | Full API version as _[group version][.major[.minor]][-status]_ | 2017-05-01.1-RC -> 2017-05-01.1-RC |
-| FF     | Full API version with optional minor version as<br>_[group version][.major[.minor,0]][-status]_ | 2017-05-01.1-RC -> 2017-05-01.1.0-RC |
-| G      | Group version as _yyyy-MM-dd_ | 2017-05-01.1-RC -> 2017-05-01 |
-| GG     | Group version as _yyyy-MM-dd_ with status | 2017-05-01.1-RC -> 2017-05-01-RC |
+| F      | Full API version as<br>_[group version][.major[.minor]][-status]_ | 2017-05-01.1-RC -><br> 2017-05-01.1-RC |
+| FF     | Full API version with optional minor version as<br>_[group version][.major[.minor,0]][-status]_ | 2017-05-01.1-RC -><br> 2017-05-01.1.0-RC |
+| G      | Group version as _yyyy-MM-dd_ | 2017-05-01.1-RC -><br> 2017-05-01 |
+| GG     | Group version as _yyyy-MM-dd_ with status | 2017-05-01.1-RC -><br> 2017-05-01-RC |
 | y      | Group version year from 0 to 99 | 2001-05-01.1-RC -> 1 |
 | yy     | Group version year from 00 to 99 | 2001-05-01.1-RC -> 01 |
 | yyy    | Group version year with a minimum of three digits | 2017-05-01.1-RC -> 017 |
@@ -45,12 +45,12 @@ The **ApiVersion** is **IFormattable** and uses the **ApiVersionFormatProvider**
 | VVV    | Major, optional minor version, and status | 1-RC -> 1-RC<br>1.1 -> 1.1 |
 | VVVV   | Major, minor version, and status | 1-RC -> 1.0-RC<br>1.1 -> 1.1<br>1 -> 1.0 |
 | p      | Padded minor version with default of two digits | 1.1 -> 01<br>1 -> 00 |
-| p[_n_] | Padded minor version with zero digits | **p2**: 1.1 -> 01<br>**p3**: 1.1 -> 001 |
+| p[_n_] | Padded minor version with _N_ digits | **p2**: 1.1 -> 01<br>**p3**: 1.1 -> 001 |
 | P      | Padded major version with default of two digits | 2.1 -> 02<br>2 -> 02 |
-| P[_n_] | Padded major version with zero digits | **P2**: 2.1 -> 02<br>**P3**: 2.1 -> 002 |
-| PP     | Padded major and minor version with default of two digits | 2.1 -> 02.01<br>2 -> 02.00 |
-| PPP    | Padded major, optional minor version, and status with default of two digits | 1-RC -> 01-RC<br>1.1-RC -> 01.01-RC |
-| PPPP   | Padded major, minor version, and status with default of two digits | 1-RC -> 01.00-RC<br>1.1-RC -> 01.01-RC |
+| P[_n_] | Padded major version with _N_ digits | **P2**: 2.1 -> 02<br>**P3**: 2.1 -> 002 |
+| PP     | Padded major and minor version with a default of two digits | 2.1 -> 02.01<br>2 -> 02.00 |
+| PPP    | Padded major, optional minor version, and status with a default of two digits | 1-RC -> 01-RC<br>1.1-RC -> 01.01-RC |
+| PPPP   | Padded major, minor version, and status with a default of two digits | 1-RC -> 01.00-RC<br>1.1-RC -> 01.01-RC |
 
 ### Example Usage 
 
