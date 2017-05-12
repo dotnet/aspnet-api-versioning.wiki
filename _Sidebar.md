@@ -26,6 +26,7 @@
   * [API Version Reader](API-Version-Reader)
   * [API Version Selector](API-Version-Selector)
   * [API Version Conventions](API-Version-Conventions)
+  * [Error Response Provider](Error-Response-Provider)
 * [Standard Error Responses](Error-Responses)
 * [API Documentation](API-Documentation)
 * [Extensions and Customizations](Extensions-and-Customizations)
