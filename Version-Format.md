@@ -59,11 +59,11 @@ var apiVersion = new ApiVersion( 1, 0 );
 Console.WriteLine( "Welcome to version " + apiVersion.ToString( "V" ) );
 
 apiVersion = new ApiVersion( 1, 1, "Beta" );
-var message = string.Format( "Welcome to version {0:VV}{0:'('S')'}", apiVersion );
+var message = string.Format( "Welcome to version {0:VV}{0:' ('S')'}", apiVersion );
 Console.WriteLine( message );
 
 apiVersion = new ApiVersion( 2, 0 );
-message = string.Format( "Welcome to version {0:VV}{0:'('S')'}", apiVersion );
+message = string.Format( "Welcome to version {0:VV}{0:' ('S')'}", apiVersion );
 Console.WriteLine( message );
 
 // Output: Welcome to version 1
