@@ -11,7 +11,8 @@ Everything you need to add versioned documentation to your ApiController service
 ```c#
 configuration.AddApiVersioning();
 
-var apiExplorer = configuration.AddVersionedApiExplorer();
+// format the version as "'v'major[.minor][-status]"
+var apiExplorer = configuration.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
 
 configuration.EnableSwagger(
     "{apiVersion}/swagger",
@@ -48,7 +49,8 @@ var models = modelBuilder.GetEdmModels();
 
 configuration.MapVersionedODataRoutes( "odata", "api", models );
 
-var apiExplorer = configuration.AddODataApiExplorer();
+// format the version as "'v'major[.minor][-status]"
+var apiExplorer = configuration.AddODataApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
 
 configuration.EnableSwagger(
     "{apiVersion}/swagger",
@@ -78,7 +80,8 @@ Everything you need to add versioned documentation to your Controller services.
 ```c#
 public void ConfigureServices( IServiceCollection services )
 {
-    services.AddMvcCore().AddVersionedApiExplorer();
+    // format the version as "'v'major[.minor][-status]"
+    services.AddMvcCore().AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
     services.AddMvc();
     services.AddApiVersioning();
     services.AddSwaggerGen(
