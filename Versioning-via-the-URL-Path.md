@@ -1,5 +1,7 @@
 An alternate, but common, method of API versioning is to use a URL path segment. This approach does not allow implicitly matching the initial, default API version of a service; therefore, all API versions must be explicitly declared. In addition, the API version value specified for the URL segment must still conform to the [version format](Version-Format).
 
+**Note**: It is not possible to have a default API version for a URL path segment. For more information and possible solutions to address this scenario, refer to the [known limitations](Known-Limitations#url-path-segment-routing-with-a-default-api-version).
+
 ### ASP.NET Web API
 
 ```c#
