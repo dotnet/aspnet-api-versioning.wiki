@@ -23,9 +23,7 @@ configuration.EnableSwagger(
             {
                 foreach ( var group in apiExplorer.ApiDescriptions )
                 {
-                    info.Version(
-                        apiExplorer.GetGroupName( group.ApiVersion ),
-                        $"Sample API {group.ApiVersion}" );
+                    info.Version( group.Name, $"Sample API {group.ApiVersion}" );
                 }
             } );
     } )
@@ -62,9 +60,7 @@ configuration.EnableSwagger(
             {
                 foreach ( var group in apiExplorer.ApiDescriptions )
                 {
-                    info.Version(
-                        apiExplorer.GetGroupName( group.ApiVersion ),
-                        $"Sample API {group.ApiVersion}" );
+                    info.Version( group.Name, $"Sample API {group.ApiVersion}" );
                 }
             } );
     } )
@@ -107,16 +103,14 @@ public void ConfigureServices( IServiceCollection services )
 public void Configure(
     IApplicationBuilder app,
     IHostingEnvironment env,
-    ILoggerFactory loggerFactory )
+    ILoggerFactory loggerFactory,
+    IApiVersionDescriptionProvider provider )
 {
     app.UseMvc();
     app.UseSwagger();
     app.UseSwaggerUI(
         options =>
         {
-            var provider = app.ApplicationServices
-                              .GetRequiredService<IApiVersionDescriptionProvider>();
-
             foreach ( var description in provider.ApiVersionDescriptions )
             {
                 options.SwaggerEndpoint(
