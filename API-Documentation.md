@@ -107,6 +107,7 @@ public void Configure(
     IApiVersionDescriptionProvider provider )
 {
     app.UseMvc();
+    app.UseApiVersioning(); // required in 1.1+
     app.UseSwagger();
     app.UseSwaggerUI(
         options =>
