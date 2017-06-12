@@ -21,7 +21,8 @@ public class SwaggerDefaultValues: IOperationFilter
 
         foreach ( var parameter in operation.parameters )
         {
-            var description = apiDescription.ParameterDescriptions.First( p => p.Name == parameter.name );
+            var description = apiDescription.ParameterDescriptions
+                                            .First( p => p.Name == parameter.name );
 
             if ( parameter.description == null )
             {
@@ -46,7 +47,9 @@ public class ApiVersionParameter : IOperationFilter
     {
         foreach ( var parameter in operation.Parameters.OfType<NonBodyParameter>() )
         {
-            var description = context.ApiDescription.ParameterDescriptions.First( p => p.Name == parameter.Name );
+            var description = context.ApiDescription
+                                     .ParameterDescriptions
+                                     .First( p => p.Name == parameter.Name );
             
             if ( parameter.Description == null )
             {
@@ -63,3 +66,10 @@ public class ApiVersionParameter : IOperationFilter
     }
 }
 ```
+
+### Examples
+There are end-to-end examples using API versioning and Swashbuckle:
+
+* [ASP.NET Web API with API Versioning and Swashbuckle](../tree/master/samples/webapi/SwaggerODataWebApiSample)
+* [ASP.NET Web API with OData, API Versioning, and Swashbuckle](../tree/master/samples/webapi/SwaggerWebApiSample)
+* [ASP.NET Core with API Versioning and Swashbuckle](../tree/master/samples/aspnetcore/SwaggerSample)
