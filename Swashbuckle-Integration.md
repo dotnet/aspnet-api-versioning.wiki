@@ -7,7 +7,7 @@ swagger.OperationFilter<SwaggerDefaultValues>();
 ## ASP.NET Web API or ASP.NET Web API with OData
 
 ```c#
-public class SwaggerDefaultValues: IOperationFilter
+public class SwaggerDefaultValues : IOperationFilter
 {
     public void Apply(
         Operation operation,
@@ -41,7 +41,7 @@ public class SwaggerDefaultValues: IOperationFilter
 ## ASP.NET Core
 
 ```c#
-public class ApiVersionParameter : IOperationFilter
+public class SwaggerDefaultValues : IOperationFilter
 {
     public void Apply( Operation operation, OperationFilterContext context )
     {
