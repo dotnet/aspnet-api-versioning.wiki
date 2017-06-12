@@ -62,7 +62,7 @@ namespace Services.V2
 ASP.NET Web API and ASP.NET Core would then change the default API version reader as follows:
 
 ```c#
-options => options.ApiVersionReader = new MediaTypeVersionReader();
+options => options.ApiVersionReader = new MediaTypeApiVersionReader();
 ```
 
 The default behavior will require that clients always specify an API version, so service authors will likely want their configuration to be:
