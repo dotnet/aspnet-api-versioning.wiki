@@ -47,6 +47,6 @@ Several API versioning methods are supported out-of-the-box:
 * [Query String Versioning](Versioning-via-the-Query-String) (default)
 * [URL Path Versioning](Versioning-via-the-URL-Path)
 * Header Versioning
-* [Query String](Versioning-via-the-Query-String) and Header Versioning
+* [Media Type Versioning](Versioning-by-Media-Type)
 
-You can also implement your own method of extracting the requested API version using a custom [IApiVersionReader](API-Version-Reader). For example, you might want to implement API versioning using media type negotiation. API versioning by media type is not natively supported because there is no standard content type format (`application/vnd.my.company.1+json`) or parameter name (`application/json;version=1`) to support it. It also may be necessary for service authors to change the mappings for media type formatters within their ASP.NET applications.
+Multiple methods of API versioning can be supported simultaneously. Use the **ApiVersionReader.Combine** method to compose two or more [IApiVersionReader](API-Version-Reader) together. You can also implement your own method of extracting the requested API version using a custom [IApiVersionReader](API-Version-Reader).
