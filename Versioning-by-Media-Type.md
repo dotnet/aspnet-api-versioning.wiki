@@ -70,7 +70,7 @@ The default behavior will require that clients always specify an API version, so
 ```c#
 options =>
 {
-    options.ApiVersionReader = new MediaTypeVersionReader();
+    options.ApiVersionReader = new MediaTypeApiVersionReader();
     options.AssumeDefaultVersionWhenUnspecified = true;
     options.ApiVersionSelector = new CurrentImplementationApiVersionSelector( options );
 }
