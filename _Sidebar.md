@@ -29,6 +29,8 @@
   * [Error Response Provider](Error-Response-Provider)
 * [Standard Error Responses](Error-Responses)
 * [API Documentation](API-Documentation)
+  * [API Explorer Options](API-Explorer-Options)
+  * [Swashbuckle Integration](Swashbuckle-Integration)
 * [Extensions and Customizations](Extensions-and-Customizations)
 * [Known Limitations](Known-Limitations)
 * [FAQ](FAQ)
