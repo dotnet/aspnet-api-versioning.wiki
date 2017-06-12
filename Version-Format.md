@@ -19,7 +19,7 @@ The following outlines examples of various service version formats:
 * /api/v2015-05-01.3.0/foo
 
 ## Custom API Version Format Strings
-The **ApiVersion** is **IFormattable** and uses the **ApiVersionFormatProvider** by default. The follow table outlines the supported format specifiers.
+The **ApiVersion** implements **IFormattable** and uses the **ApiVersionFormatProvider** for formatting by default. The following table outlines the supported format specifiers.
 
 | Format<br>Specifier | Description | Examples |
 | ---------------- | ----------- | -------- |
