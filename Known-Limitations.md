@@ -1,3 +1,35 @@
+## ASP.NET Core Routing
+The routing mechanism in ASP.NET Core uses a series of routers in a _Chain of Responsibility_. Beginning in version 1.1.0, the API versioning support for ASP.NET Core requires a new configuration step in order to register an additional API version-aware router into the pipeline using the **UseApiVersioning** extension method for the **IApplicationBuilder** interface. The order in which the router-related extensions are called are critical. If they are called in the wrong order, things may not behave correctly. This is particularly true if you are using the Single Page Application (SPA) JavaScript Services extensions.
+
+The following configuration demonstrates how to include the SPA extensions with API versioning:
+
+```c#
+public void Configure( IApplicationBuilder app )
+{
+    app.UseStaticFiles();
+    app.UseMvc(routes =>
+    {
+        routes.MapRoute(
+            name: "default",
+            template: "{controller=Home}/{action=About}");
+    });
+    app.UseApiVersioning();
+
+    // note: this MUST be called last; exclude "api" routes for good measure
+    app.MapWhen( x => !x.Request.Path.Value.StartsWith( "/api" ), builder =>
+    {
+        builder.UseMvc( routes =>
+        {
+            routes.MapSpaFallbackRoute(
+                name: "spa-fallback",
+                defaults: new { controller = "Home", action = "Index" } );
+        } );
+    } );
+}
+```
+
+A similar configuration may be required for your scenario. For a lengthy discussion on why things must be setup and behave this way, please refer to Issue #146.
+
 ## ASP.NET Web API Routing
 The _Direct Route_ routing mechanism (aka attribute routing) in ASP.NET Web API was bolted onto the existing routing infrastructure. The design of the out-of-the-box router does not account for nor support overlapping routes between convention-based and attribute-based routes. The result of this behavior is that for each given route, all of the versioned controllers must use convention-based or attribute-based routes.  Mixing the two routing strategies for the same route is not guaranteed to resolve correctly.
 
