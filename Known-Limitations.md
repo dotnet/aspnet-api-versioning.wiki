@@ -28,7 +28,7 @@ public void Configure( IApplicationBuilder app )
 }
 ```
 
-A similar configuration may be required for your scenario. For a lengthy discussion on why things must be setup and behave this way, please refer to Issue #146.
+A similar configuration may be required for your scenario. For a lengthy discussion on why things must be setup and behave this way, please refer to [Issue #146](../issues/146).
 
 ## ASP.NET Web API Routing
 The _Direct Route_ routing mechanism (aka attribute routing) in ASP.NET Web API was bolted onto the existing routing infrastructure. The design of the out-of-the-box router does not account for nor support overlapping routes between convention-based and attribute-based routes. The result of this behavior is that for each given route, all of the versioned controllers must use convention-based or attribute-based routes.  Mixing the two routing strategies for the same route is not guaranteed to resolve correctly.
