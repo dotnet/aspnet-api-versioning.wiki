@@ -65,14 +65,7 @@ public class Startup
         services.AddMvc();
         services.AddApiVersioning();
         // remaining configuration omitted for brevity
-    }
-
-    public void Configure( IApplicationBuilder app, IHostingEnvironment env )
-    {
-        app.UseMvc();
-        app.UseApiVersioning(); // required in 1.1+
-    }
-}
+    }}
 
 [ApiVersion( "1.0" )]
 [Route( "[controller]" )]
