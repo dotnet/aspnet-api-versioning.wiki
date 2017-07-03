@@ -101,12 +101,6 @@ public class Startup
 
         // remaining configuration omitted for brevity
     }
-
-    public void Configure( IApplicationBuilder app, IHostingEnvironment env )
-    {
-        app.UseMvc();
-        app.UseApiVersioning(); // required in 1.1+
-    }
 }
 
 [ApiVersion( "1.0" )] // this attribute isn't required, but it makes things easy to understand
