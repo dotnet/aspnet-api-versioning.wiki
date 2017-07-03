@@ -1,5 +1,6 @@
 ## ASP.NET Core Routing
-The routing mechanism in ASP.NET Core uses a series of routers in a _Chain of Responsibility_. Beginning in version 1.1.0, the API versioning support for ASP.NET Core requires a new configuration step in order to register an additional API version-aware router into the pipeline using the **UseApiVersioning** extension method for the **IApplicationBuilder** interface. The order in which the router-related extensions are called are critical. If they are called in the wrong order, things may not behave correctly. This is particularly true if you are using the Single Page Application (SPA) JavaScript Services extensions.
+> This only applies to version 1.1.x
+The routing mechanism in ASP.NET Core uses a series of routers in a _Chain of Responsibility_. In 1.1.x versions, the API versioning support for ASP.NET Core requires a new configuration step in order to register an additional API version-aware router into the pipeline using the **UseApiVersioning** extension method for the **IApplicationBuilder** interface. The order in which the router-related extensions are called are critical. If they are called in the wrong order, things may not behave correctly. This is particularly true if you are using the Single Page Application (SPA) JavaScript Services extensions.
 
 The following configuration demonstrates how to include the SPA extensions with API versioning:
 
