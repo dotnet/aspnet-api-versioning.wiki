@@ -47,16 +47,4 @@ public void ConfigureServices( IServiceCollection services )
 }
 ```
 
-> NOTE: The following is required beginning in the 1.1 release candidate:
-
-```c#
-public void Configure( IApplicationBuilder app, IHostingEnvironment env )
-{
-    app.UseMvc();
-    app.UseApiVersioning();
-
-    // remaining setup omitted for brevity
-}
-```
-
 The mechanism in which route constraints are configured is different than in ASP.NET Web API. For this reason, you do not need to explicitly register any additional route constraints to use [URL path versioning](Versioning-via-the-URL-Path) because it will be done for you.
