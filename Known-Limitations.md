@@ -95,4 +95,4 @@ public class Values2Controller : Controller
 ```
 
 ### ASP.NET Web API Alternate Solution
-If you're using ASP.NET Web API, you can also choose to implement a custom **IDirectRouteProvider** as suggested in [Issue #73](../../issues/73).
+If you're using ASP.NET Web API, you can also choose to implement a custom **IDirectRouteProvider** as suggested in Issue #73.
