@@ -3,6 +3,8 @@ When a service supports multiple API versions, some versions will eventually be 
 The following examples illustrate how to specify deprecated API versions depending on which service API versioning approach you selected:
 
 ## ASP.NET Core
+This example demonstrates API versioning using non-URL segment methods.
+
 ```c#
 [ApiVersion( "2.0" )]
 [ApiVersion( "1.0", Deprecated = true )]
@@ -15,7 +17,10 @@ public class HelloWorldController : Controller
     [HttpGet, MapToApiVersion( "2.0" )]
     public string GetV2() => "Hello world v2.0!";
 }
+```
 
+This example demonstrates API versioning using the URL segment method.
+```c#
 [ApiVersion( "2.0" )]
 [ApiVersion( "1.0", Deprecated = true )]
 [Route( "api/v{version:apiVersion}/[controller]" )]
