@@ -31,7 +31,7 @@ public class SwaggerDefaultValues : IOperationFilter
 
             if ( parameter.@default == null )
             {
-                parameter.@default = description.ParameterDescriptor.DefaultValue;
+                parameter.@default = description.ParameterDescriptor?.DefaultValue;
             }
         }
     }
@@ -50,18 +50,24 @@ public class SwaggerDefaultValues : IOperationFilter
             var description = context.ApiDescription
                                      .ParameterDescriptions
                                      .First( p => p.Name == parameter.Name );
+            var routeInfo = description.RouteInfo;
             
             if ( parameter.Description == null )
             {
-                parameter.Description = description.ModelMetadata.Description;
+                parameter.Description = description.ModelMetadata?.Description;
+            }
+
+            if ( routeInfo == null )
+            {
+                continue;
             }
 
             if ( parameter.Default == null )
             {
-                parameter.Default = description.RouteInfo.DefaultValue;
+                parameter.Default = routeInfo.DefaultValue;
             }
 
-            parameter.Required |= !description.RouteInfo.IsOptional;
+            parameter.Required |= !routeInfo.IsOptional;
         }
     }
 }
