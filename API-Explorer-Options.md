@@ -17,6 +17,8 @@ services.AddMvcCore().AddVersionedApiExplorer( options => { /* configure options
 
 The **ApiExplorerOptions** class has the following configuration settings:
 * GroupNameFormat
+* SubstituteApiVersionInUrl
+* SubstitutionFormat
 * DefaultApiVersion
 * DefaultApiVersionParameterDescription
 * AssumeDefaultVersionWhenUnspecified
@@ -27,6 +29,12 @@ The **ApiExplorerOptions** class has the following configuration settings:
 
 ### Group Name Format
 The group name format is the format string that is applied to the current API version being explored. This resultant, formatted string is used as the group name for the explored API. The group name is often used in tools such as Swagger and Swashbuckle to logically group APIs together. For more information and examples on the format specifiers for an API version, see the [Custom API Version Format Strings](Version-Format#custom-api-version-format-strings) topic.
+
+### Substitute API Version in URL
+This option will instruct the API explorer to substitute API version parameters that are in the route template with the corresponding API version value. When an API version parameter value is substituted, that parameter is also removed from the parameters associated with the API description. This option is useful for service authors that version by URL segment and want the API version value automatically populated. For example, the route template `api/v{version}/resource` for API version 1.0 will become `api/v1/resource` and the API version parameter will be removed. The default value is **false**.
+
+### Substitution Format
+This option is meant to be paired with the **SubstituteApiVersionInUrl** option. This affords service authors control over how the API version value is formatted before being substituted into route templates. The default value is `VVV`, but it can be any value according to the available [formatting options](Version-Format#custom-api-version-format-strings).
 
 ### Default API Version
 This option defines what the default **ApiVersion** will be for a service without explicit API version information. The default value is derived from [ApiVersioningOptions.DefaultApiVersion](API-Versioning-Options#default-api-version) and should not be changed.
