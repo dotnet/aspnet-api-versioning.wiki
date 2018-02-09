@@ -45,6 +45,11 @@ public class SwaggerDefaultValues : IOperationFilter
 {
     public void Apply( Operation operation, OperationFilterContext context )
     {
+        if ( operation.Parameters == null )
+        {
+            return;
+        }
+
         foreach ( var parameter in operation.Parameters.OfType<NonBodyParameter>() )
         {
             var description = context.ApiDescription
