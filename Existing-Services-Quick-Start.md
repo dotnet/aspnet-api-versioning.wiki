@@ -26,7 +26,7 @@ public class PeopleController : ApiController
     // GET ~/people
     // GET ~/people?api-version=1.0
     [Route]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 
 [ApiVersion( "2.0" )]
@@ -35,7 +35,7 @@ public class People2Controller : ApiController
 {
     // GET ~/people?api-version=2.0
     [Route]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
@@ -72,7 +72,7 @@ public class PeopleController : ODataController
     // GET ~/people
     // GET ~/people?api-version=1.0
     [ODataRoute]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 
 [ApiVersion( "2.0" )]
@@ -82,7 +82,7 @@ public class People2Controller : ODataController
 {
     // GET ~/people?api-version=2.0
     [ODataRoute]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
@@ -108,7 +108,7 @@ public class Startup
 public class PeopleController : Controller
 {
     [HttpGet]
-    public IActionRoute Get() => Ok( new[] { new Person() } );
+    public IActionResult Get() => Ok( new[] { new Person() } );
 }
 
 [ApiVersion( "2.0" )]
@@ -116,6 +116,6 @@ public class PeopleController : Controller
 public class People2Controller : Controller
 {
     [HttpGet]
-    public IActionRoute Get() => Ok( new[] { new Person() } );
+    public IActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
