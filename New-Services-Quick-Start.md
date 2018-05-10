@@ -19,7 +19,7 @@ public static class WebApiConfig
 public class PeopleController : ApiController
 {
     [Route]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
@@ -51,7 +51,7 @@ public static class WebApiConfig
 public class PeopleController : ODataController
 {
     [ODataRoute]
-    public IHttpActionRoute Get() => Ok( new[] { new Person() } );
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
@@ -72,6 +72,6 @@ public class Startup
 public class PeopleController : Controller
 {
     [HttpGet]
-    public IActionRoute Get() => Ok( new[] { new Person() } );
+    public IActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
