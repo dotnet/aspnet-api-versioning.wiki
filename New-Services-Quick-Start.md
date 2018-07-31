@@ -92,7 +92,8 @@ public class Startup
 
     public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
     {
-        app.UseMvc( routeBuilder => routeBuilder.MapVersionedODataRoutes( "odata", null, modelBuilder.GetEdmModels() ) );
+        var models = modelBuilder.GetEdmModels();
+        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models  ) );
     }
 }
 
