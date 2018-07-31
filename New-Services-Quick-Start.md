@@ -82,26 +82,26 @@ public class PeopleController : ControllerBase
 ```c#
 public class Startup
 {
-    public void ConfigureServices( IServiceCollection services )
-    {
-        services.AddMvcCore();
-        services.AddApiVersioning();
-        services.AddOData().EnableApiVersioning();
-        // remaining configuration omitted for brevity
-    }
+  public void ConfigureServices( IServiceCollection services )
+  {
+      services.AddMvcCore();
+      services.AddApiVersioning();
+      services.AddOData().EnableApiVersioning();
+      // remaining configuration omitted for brevity
+  }
 
-    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
-    {
-        var models = modelBuilder.GetEdmModels();
-        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models  ) );
-    }
+  public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+  {
+      var models = modelBuilder.GetEdmModels();
+      app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models  ) );
+  }
 }
 
 [ApiVersion( "1.0" )]
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
 {
-    [ODataRoute]
-    public IHttpActionResult Get() => Ok( new[] { new Person() } );
+  [ODataRoute]
+  public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
