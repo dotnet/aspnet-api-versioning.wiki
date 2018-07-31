@@ -40,7 +40,6 @@ configuration.AddApiVersioning();
 
 var modelBuilder = new VersionedODataModelBuilder( configuration )
 {
-    ModelBuilderFactory = () => new ODataConventionModelBuilder().EnableLowerCamelCase(),
     ModelConfigurations = { new MyModelConfiguration() }
 };
 var models = modelBuilder.GetEdmModels();
@@ -73,39 +72,35 @@ Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/mast
 
 ## [ASP.NET Core](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer)
 
-Everything you need to add versioned documentation to your Controller services.
+Everything you need to add versioned documentation to your ControllerBase services.
 
 ```c#
 public void ConfigureServices( IServiceCollection services )
 {
-    // format the version as "'v'major[.minor][-status]"
-    services.AddMvcCore().AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
-    services.AddMvc();
-    services.AddApiVersioning();
-    services.AddSwaggerGen(
-        options =>
-        {
-            var provider = services.BuildServiceProvider()
-                                   .GetRequiredService<IApiVersionDescriptionProvider>();
+  // format the version as "'v'major[.minor][-status]"
+  services.AddMvc();
+  services.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
+  services.AddApiVersioning();
+  services.AddSwaggerGen(
+    options =>
+    {
+      var provider = services.BuildServiceProvider()
+                             .GetRequiredService<IApiVersionDescriptionProvider>();
 
-            foreach ( var description in provider.ApiVersionDescriptions )
+      foreach ( var description in provider.ApiVersionDescriptions )
+      {
+        options.SwaggerDoc(
+          description.GroupName,
+            new Info()
             {
-                options.SwaggerDoc(
-                    description.GroupName,
-                    new Info()
-                    {
-                        Title = $"Sample API {description.ApiVersion}",
-                        Version = description.ApiVersion.ToString()
-                    } );
-            }
-        } );
+              Title = $"Sample API {description.ApiVersion}",
+              Version = description.ApiVersion.ToString()
+            } );
+     }
+   } );
 }
 
-public void Configure(
-    IApplicationBuilder app,
-    IHostingEnvironment env,
-    ILoggerFactory loggerFactory,
-    IApiVersionDescriptionProvider provider )
+public void Configure( IApplicationBuilder app, IApiVersionDescriptionProvider provider )
 {
     app.UseMvc();
     app.UseSwagger();
@@ -123,3 +118,57 @@ public void Configure(
 ```
 
 Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples/aspnetcore/SwaggerSample) project for additional setup and configuration options.
+
+## [ASP.NET Core with OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData.Versioning.ApiExplorer)
+
+Everything you need to add versioned documentation to your ODataController services.
+
+```c#
+public void ConfigureServices( IServiceCollection services )
+{
+  // format the version as "'v'major[.minor][-status]"
+  services.AddMvc();
+  services.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
+  services.AddApiVersioning();
+  services.AddOData().EnableApiVersioning();
+  services.AddSwaggerGen(
+    options =>
+    {
+      var provider = services.BuildServiceProvider()
+                             .GetRequiredService<IApiVersionDescriptionProvider>();
+
+      foreach ( var description in provider.ApiVersionDescriptions )
+      {
+        options.SwaggerDoc(
+          description.GroupName,
+          new Info()
+          {
+            Title = $"Sample API {description.ApiVersion}",
+            Version = description.ApiVersion.ToString()
+          } );
+      }
+   } );
+}
+
+public void Configure(
+    IApplicationBuilder app,
+    VersionedODataModelBuilder modelBuilder,
+    IApiVersionDescriptionProvider provider )
+{
+    var models = modelBuilder.GetEdmModels();
+    app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models ) );
+    app.UseSwagger();
+    app.UseSwaggerUI(
+        options =>
+        {
+            foreach ( var description in provider.ApiVersionDescriptions )
+            {
+                options.SwaggerEndpoint(
+                    $"/swagger/{description.GroupName}/swagger.json",
+                    description.GroupName.ToUpperInvariant() );
+            }
+        } );
+}
+```
+
+Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/master/samples/aspnetcore/SwaggerODataSample) project for additional setup and configuration options.
