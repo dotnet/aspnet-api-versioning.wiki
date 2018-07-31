@@ -7,12 +7,12 @@ The ASP.NET API versioning project provides several new API explorer implementat
 Everything you need to add versioned documentation to your ApiController services.
 
 ```c#
-configuration.AddApiVersioning();
+config.AddApiVersioning();
 
 // format the version as "'v'major[.minor][-status]"
-var apiExplorer = configuration.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
+var apiExplorer = config.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
 
-configuration.EnableSwagger(
+config.EnableSwagger(
     "{apiVersion}/swagger",
     swagger =>
     {
