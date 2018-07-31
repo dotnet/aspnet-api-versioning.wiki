@@ -62,16 +62,45 @@ public class Startup
 {
     public void ConfigureServices( IServiceCollection services )
     {
-        services.AddMvc();
+        services.AddMvcCore();
         services.AddApiVersioning();
         // remaining configuration omitted for brevity
-    }}
+    }
+}
 
 [ApiVersion( "1.0" )]
 [Route( "[controller]" )]
-public class PeopleController : Controller
+public class PeopleController : ControllerBase
 {
     [HttpGet]
     public IActionResult Get() => Ok( new[] { new Person() } );
+}
+```
+
+### ASP.NET Core with OData v4.0
+
+```c#
+public class Startup
+{
+    public void ConfigureServices( IServiceCollection services )
+    {
+        services.AddMvcCore();
+        services.AddApiVersioning();
+        services.AddOData().EnableApiVersioning();
+        // remaining configuration omitted for brevity
+    }
+
+    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+    {
+        app.UseMvc( routeBuilder => routeBuilder.MapVersionedODataRoutes( "odata", null, modelBuilder.GetEdmModels() ) );
+    }
+}
+
+[ApiVersion( "1.0" )]
+[ODataRoutePrefix( "People" )]
+public class PeopleController : ODataController
+{
+    [ODataRoute]
+    public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
