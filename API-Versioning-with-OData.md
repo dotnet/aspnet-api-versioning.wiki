@@ -1,4 +1,4 @@
-Service API versioning using ASP.NET Web API and OData v4.0 is similar to the normal configuration with a few slight variations. Each implemented OData controller has an associated entity set and each entity set is defined in an Entity Data Model (EDM). Once we introduce API versioning, each versioned OData controller now needs an EDM per API version. To satisfy this requirement, we'll use the new **[VersionedODataModelBuilder](Versioned-ODataModelBuilder)**, build a collection of EDMs for each API version, and then map a set of routes for them.
+Service API versioning using OData v4.0 is similar to the normal configuration with a few slight variations. Each implemented OData controller has an associated entity set and each entity set is defined in an Entity Data Model (EDM). Once we introduce API versioning, each versioned OData controller now needs an EDM per API version. To satisfy this requirement, we'll use the new **[VersionedODataModelBuilder](Versioned-ODataModelBuilder)**, build a collection of EDMs for each API version, and then map a set of routes for them.
 
 ## ASP.NET Web API and OData v4.0 with OWIN
 ```c#
@@ -26,8 +26,29 @@ public class Startup
 }
  ```
 
-In ASP.NET Web API, OData defines route prefixes when the routes are mapped. To use a route prefix, you need to either explicitly build up an EDM for a specific API version 
+ ## ASP.NET Core and OData v4.0
+```c#
+public class Startup
+{
+    public void ConfigureServices( IServiceCollection services )
+    {
+        services.AddMvcCore();
+        services.AddApiVersioning();
+        services.AddOData().EnableApiVersioning();
+    }
 
+    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+    {
+        var models = modelBuilder.GetEdmModels();
+        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "api", models  ) );
+    }
+}
+ ```
+
+OData defines route prefixes when the routes are mapped. To use a route prefix, you need to either explicitly build up an EDM for a specific API version. In earlier versions of API versioning, the route constraint name **must** be `apiVersion`. Beginning in 3.0, you can customize the route constraint name in the [ApiVersioningOptions](API-Versioning-Options
+).
+
+ ## ASP.NET Web API and OData v4.0
 ```c#
 public class Startup
 {
@@ -55,8 +76,37 @@ public class Startup
 }
 ```
 
+## ASP.NET Core and OData v4.0
+ ```c#
+public class Startup
+{
+    public void ConfigureServices( IServiceCollection services )
+    {
+        services.AddMvcCore();
+        services.AddApiVersioning();
+        services.AddOData().EnableApiVersioning();
+    }
+
+    public void Configure( IApplicationBuilder app )
+    {
+        var modelBuilder = new ODataConventionModelBuilder();
+        var modelConfigurations = new[] { new PersonModelConfiguration() };
+        var apiVersion = new ApiVersion( 1, 0 );
+
+        foreach ( var modelConfiguration in modelConfigurations )
+        {
+            modelConfiguration.Apply( modelBuilder, apiVersion );
+        }
+
+        var model = modelBuilder.GetEdmModel();
+        app.UseMvc( routes => routes.MapVersionedODataRoute( "odata", "v{version:apiVersion}", model, apiVersion ) );
+    }
+}
+ ```
+
 or build the EDMs for all API versions.
 
+## ASP.NET Web API and OData v4.0
 ```c#
 public class Startup
 {
@@ -81,5 +131,31 @@ public class Startup
     }
 }
 ```
+
+## ASP.NET Core and OData v4.0
+ ```c#
+public class Startup
+{
+    public void ConfigureServices( IServiceCollection services )
+    {
+        services.AddMvcCore();
+        services.AddApiVersioning();
+        services.AddOData().EnableApiVersioning();
+    }
+
+    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+    {
+        var modelBuilder = new VersionedODataModelBuilder()
+        {
+            ModelConfigurations =
+            {
+                new PersonModelConfiguration()
+            }
+        };
+        var models = modelBuilder.GetEdmModels();
+        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "v{version:apiVersion}", models ) );
+    }
+}
+ ```
 
 The remainder of the OData configuration and setup remains unchanged.
