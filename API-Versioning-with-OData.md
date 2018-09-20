@@ -37,9 +37,15 @@ public class Startup
         services.AddOData().EnableApiVersioning();
     }
 
-    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+    public void Configure( IApplicationBuilder app )
     {
-        var models = modelBuilder.GetEdmModels();
+        var modelBuilder = new VersionedODataModelBuilder()
+        {
+            ModelConfigurations =
+            {
+                new PersonModelConfiguration()
+            }
+        };
         app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "api", models  ) );
     }
 }
@@ -143,7 +149,7 @@ public class Startup
         services.AddOData().EnableApiVersioning();
     }
 
-    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
+    public void Configure( IApplicationBuilder app )
     {
         var modelBuilder = new VersionedODataModelBuilder()
         {
