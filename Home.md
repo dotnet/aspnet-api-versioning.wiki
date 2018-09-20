@@ -6,7 +6,7 @@ The goal of the ASP.NET API versioning project is to adhere to the [Microsoft RE
 
 Everything you need to add service API versioning to your Web API applications and ApiControllers.
 
-**[ASP.NET Web API and OData](https://www.nuget.org/packages/Microsoft.AspNet.OData.Versioning)**
+**[ASP.NET Core and OData](https://www.nuget.org/packages/Microsoft.AspNet.OData.Versioning)**
 
 Expands upon the service API versioning for Web API and adds OData-specific features for your OData v4.0 applications and ODataControllers, including support for versioned EDM models.
 
