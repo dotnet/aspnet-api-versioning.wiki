@@ -89,3 +89,6 @@ public class PersonModelConfiguration : IModelConfiguration
     "phone": "555-555-5555"
  }
  ```
+
+## ASP.NET Core and OData
+ _Dependency Injection_ is a first-class concept in ASP.NET Core. This intrinsic capability enables API versioning to automatically register all discovered implementations of **IModelConfiguration**. API versioning also registers a single, but replaceable mapping for **VersionedODataModelBuilder**. This enables you to declare **VersionedODataModelBuilder** as a _dependent_ parameter wherever you would like ASP.NET Core to inject the configured instance. The injected instance will always have all of the discovered **IModelConfiguration** instances, but you can continue to modify the builder until you are ready to create all of the EDMs via `VersionedODataModelBuilder.GetEdmModels()`.
