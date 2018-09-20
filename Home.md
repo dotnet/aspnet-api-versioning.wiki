@@ -13,3 +13,7 @@ Expands upon the service API versioning for Web API and adds OData-specific feat
 **[ASP.NET Core](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Versioning)**
 
 Everything you need to add service API versioning to your ASP.NET Core applications and Controllers.
+
+**[ASP.NET Web API and OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData.Versioning)**
+
+Expands upon the service API versioning for ASP.NET Core and adds OData-specific features for your OData v4.0 applications and ODataControllers, including support for versioned EDM models.
