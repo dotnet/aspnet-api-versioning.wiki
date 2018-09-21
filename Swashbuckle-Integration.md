@@ -84,3 +84,4 @@ There are end-to-end examples using API versioning and Swashbuckle:
 * [ASP.NET Web API with API Versioning and Swashbuckle](../tree/master/samples/webapi/SwaggerWebApiSample)
 * [ASP.NET Web API with OData, API Versioning, and Swashbuckle](../tree/master/samples/webapi/SwaggerODataWebApiSample)
 * [ASP.NET Core with API Versioning and Swashbuckle](../tree/master/samples/aspnetcore/SwaggerSample)
+* [ASP.NET Core with OData, API Versioning, and Swashbuckle](../tree/master/samples/aspnetcore/SwaggerODataSample)
