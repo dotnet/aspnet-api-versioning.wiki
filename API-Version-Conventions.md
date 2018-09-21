@@ -91,7 +91,7 @@ options.Conventions.Controller<MyController>()
                    .HasDeprecatedApiVersion( 1, 0 )
                    .HasApiVersion( 2, 0 )
                    .Action( c => c.GetV2() ).MapToApiVersion( 2, 0 )
-                   .Action( c => c.GetV2( default( int ) ) ).MapToApiVersion( 2, 0 );
+                   .Action( c => c.GetV2( default ) ).MapToApiVersion( 2, 0 );
 ```
 
 If you use API version conventions and .NET attributes, then the constructed **ApiVersionModel** for the corresponding controller will be an aggregated union of the two sets of information.
