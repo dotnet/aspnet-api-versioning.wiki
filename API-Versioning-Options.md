@@ -12,6 +12,8 @@ The **ApiVersioningOptions** class has the following configuration settings:
 * ReportApiVersions
 * [Conventions](API-Version-Conventions)
 * [ErrorResponses](Error-Response-Provider)
+* RouteConstraintName
+* RegisterMiddleware (ASP.NET Core only)
 
 ## Assume Default Version When Unspecified
 This option enables support for clients to make requests with implicit API versioning. This option is disabled by default, which means that all clients must send requests with an explicit API version. Services will respond to client requests that do not specify an API version with either HTTP status code 400 (Bad Request) or HTTP status code 404 (Not Found), depending whether the requested route exists.
@@ -38,3 +40,11 @@ services.AddApiVersioning( o => o.ReportApiVersions = true );
 
 ## Conventions
 This option allows you to construct API version conventions for each of your services as opposed to using .NET attributes. You can also choose to additionally use .NET attributes and the union of both sets of defined API version information will be applied. The default convention builders can be extended and/or replaced in this option. For more information on using conventions see the [API version conventions](API-Version-Conventions) topic.
+
+## Route Constraint Name
+This option allows you to change the name of the API version route constraint. The default name is **apiVersion**.
+> This option is available in 3.0+
+
+## Register Middleware
+This option controls whether API versioning automatically registers the necessary middleware in the ASP.NET Core pipeline. The default value is **true**. By setting this property to **false**, you must also invoke `app.UseApiVersioning()` in the `Startup.Configure` method. This option is meant for advanced scenarios where you need full control over when middleware is registered and the order in which it is executed in.
+> This option is available in ASP.NET Core 3.0+
