@@ -12,7 +12,16 @@ configuration.AddODataApiExplorer( options => { /* configure options */ } );
 
 **ASP.NET Core**
 ```c#
+services.AddVersionedApiExplorer( options => { /* configure options */ } );
+```
+> Prior to 3.0, the setup is:
+```c#
 services.AddMvcCore().AddVersionedApiExplorer( options => { /* configure options */ } );
+```
+
+**ASP.NET Core with OData**
+```c#
+services.AddODataApiExplorer( options => { /* configure options */ } );
 ```
 
 The **ApiExplorerOptions** class has the following configuration settings:
@@ -23,9 +32,7 @@ The **ApiExplorerOptions** class has the following configuration settings:
 * DefaultApiVersionParameterDescription
 * AssumeDefaultVersionWhenUnspecified
 * ApiVersionParameterSource
-* UseApiExplorerSettings\*
-
-> \* Applies to ASP.NET Web API with OData only
+* UseApiExplorerSettings (OData only)
 
 ### Group Name Format
 The group name format is the format string that is applied to the current API version being explored. This resultant, formatted string is used as the group name for the explored API. The group name is often used in tools such as Swagger and Swashbuckle to logically group APIs together. For more information and examples on the format specifiers for an API version, see the [Custom API Version Format Strings](Version-Format#custom-api-version-format-strings) topic.
@@ -49,4 +56,4 @@ This option enables support for clients to make requests with implicit API versi
 This option configures how the API exploration process discovers API version parameters. The default value derives from [ApiVersioningOptions.ApiVersionReader](API-Versioning-Options) and should not be changed.
 
 ### Use API Explorer Settings
-This option only applies to ASP.NET Web API with OData. OData controllers are not explored by default. The API explorer for OData services does not initially honor this setting so that OData APIs will be discovered. You might decide, however, to use the API explorer settings to explicitly define which OData services should be explored. You must set this property to a value of **true** in order for the API explorer to respect API explorer settings.
+This option only applies to OData. OData controllers are not explored by default. The API explorer for OData services does not initially honor this setting so that OData APIs will be discovered. You might decide, however, to use the API explorer settings to explicitly define which OData services should be explored. You must set this property to a value of **true** in order for the API explorer to respect API explorer settings.
