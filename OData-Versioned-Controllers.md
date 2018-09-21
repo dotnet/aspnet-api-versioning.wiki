@@ -8,16 +8,16 @@ public class PeopleController : ODataController
 {
   // GET ~/people?api-version=[1.0|2.0]
   [ODataRoute]
-  public async Task<IHttpActionResult> Get() => Ok( new[] { new Person() } );
+  public async Task<IActionResult> Get() => Ok( new[] { new Person() } );
 
   // GET ~/people(1)?api-version=[1.0|2.0]
   [ODataRoute( "({id})" )]
-  public async Task<IHttpActionResult> Get( [FromODataUri] int id ) => Ok( new Person() );
+  public async Task<IActionResult> Get( [FromODataUri] int id ) => Ok( new Person() );
 
   // PATCH ~/people(1)?api-version=2.0
   [MapToApiVersion( "2.0" )]
   [ODataRoute( "({id})" )]
-  public async Task<IHttpActionResult> Patch( [FromODataUri] int id, Delta<Person> delta )
+  public async Task<IActionResult> Patch( [FromODataUri] int id, Delta<Person> delta )
   {
       if ( !ModelState.IsValid )
       {
@@ -60,15 +60,15 @@ public class People2Controller : ODataController
 {
     // GET ~/people?api-version=3.0
     [ODataRoute]
-    public IHttpActionResult Get() => Ok( new[] { new Person() } );
+    public IActionResult Get() => Ok( new[] { new Person() } );
 
     // GET ~/people(1)?api-version=3.0
     [ODataRoute( "({key})" )]
-    public IHttpActionResult Get( [FromODataUri] int id ) => Ok( new Person() );
+    public IActionResult Get( [FromODataUri] int id ) => Ok( new Person() );
 
     // PATCH ~/people(1)?api-version=3.0
     [ODataRoute( "({id})" )]
-    public IHttpActionResult Patch( [FromODataUri] int id, Delta<Person> delta )
+    public IActionResult Patch( [FromODataUri] int id, Delta<Person> delta )
     {
         if ( !ModelState.IsValid )
         {
