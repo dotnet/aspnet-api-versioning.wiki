@@ -95,3 +95,77 @@ options.Conventions.Controller<MyController>()
 ```
 
 If you use API version conventions and .NET attributes, then the constructed **ApiVersionModel** for the corresponding controller will be an aggregated union of the two sets of information.
+
+## Custom Conventions
+Beginning in 3.0+, you can define custom conventions via the **IControllerConvention** interface and add them to the builder:
+
+**ASP.NET Web API**
+```c#
+public interface IControllerConvention
+{
+    bool Apply( IControllerConventionBuilder controller, HttpControllerDescriptor controllerDescriptor );
+}
+```
+
+**ASP.NET Core**
+```c#
+public interface IControllerConvention
+{
+    bool Apply( IControllerConventionBuilder controller, ControllerModel controllerModel );
+}
+```
+
+Custom conventions are added to the convention builder through the API versioning options:
+
+```c#
+options.Conventions.Add( new MyCustomConvention() );
+```
+
+### Version By Namespace Convention
+This built-in convention allows you to version your controllers by the namespace they reside in when applied.
+
+```c#
+options.Conventions.Add( new VersionByNamespaceConvention() );
+```
+
+The defined namespace name must conform to the API version format so that it can be parsed. The language-neutral syntax in BNF is:
+
+`'v' | 'V' : [<year> : ['_'] : <month> : ['_'] : <day>] : [<major['_' : minor]>] : [<status>]`
+
+The `.` character is considered a namespace delimiter in many programming languages. This character _must_ be changed to `_` so that newly added files have the correct format. In addition, most languages do not allow the name of a namespace to start with a number. Since a leading character is required, the first character **must** be `v` or `V`. There is no requirement as to where the API version must appear in the namespace.
+
+By default, API versions derived from a namespace will be considered _supported_. If the controller is decorated with the **ObsoleteAttribute**, then the API version inferred from the containing namespace will be considered _deprecated_.
+
+**Examples**
+
+* `Contoso.Api.v1.Controllers` → 1.0
+* `Contoso.Api.v1_1.Controllers` → 1.1
+* `Contoso.Api.v0_9_Beta.Controllers` → 0.9-Beta
+* `Contoso.Api.v20180401.Controllers` → 2018-04-01
+* `Contoso.Api.v2018_04_01.Controllers` → 2018-04-01
+* `Contoso.Api.v2018_04_01_Beta.Controllers` → 2018-04-01-Beta
+* `Contoso.Api.v2018_04_01_1_0_Beta.Controllers` → 2018-04-01.1.0-Beta
+
+```
+Contoso
+└ Api
+  ├─ v1
+  │  └ Controllers
+  ├─ v2
+  │  └ Controllers
+  └─ v2_5
+     └ Controllers
+```
+> _Figure 1:_ Sample folder layout with numeric API versions
+
+```
+Contoso
+└ Api
+  ├─ v2018_07_01
+  │  └ Controllers
+  ├─ v2018_08_01
+  │  └ Controllers
+  └─ v2018_09_01
+     └ Controllers
+```
+> _Figure 2:_ Sample folder layout with date API versions
