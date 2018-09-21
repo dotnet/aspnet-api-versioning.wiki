@@ -3,7 +3,6 @@ The **VersionedODataModelBuilder** is a builder of builders, which enables creat
 ```c#
 public class VersionedODataModelBuilder
 {
-    public VersionedODataModelBuilder( HttpConfiguration configuration ) { }
     public Func<ODataModelBuilder> ModelBuilderFactory { get; set; }
     public Action<ODataModelBuilder, ApiVersion> DefaultModelConfiguration { get; set; }
     public IList<IModelConfiguration> ModelConfigurations { get; }
@@ -14,7 +13,7 @@ public class VersionedODataModelBuilder
 
 ## Model Builder Factory
 
-The **ModelBuilderFactory** property defines a factory function used to initial a new **ODataModelBuilder** for each service API version. The default value creates a new instance of the **ODataConventionModelBuilder**.  You can update this property to substitute your own **ODataModelBuilder** or provide a custom initialization setup.
+The **ModelBuilderFactory** property defines a factory function used to initialize a new **ODataModelBuilder** for each service API version. The default value creates a new instance of the **ODataConventionModelBuilder**.  You can update this property to substitute your own **ODataModelBuilder** or provide a custom initialization setup.
 
 ```c#
 var modelBuilder = new VersionedODataModelBuilder( configuration )
@@ -22,10 +21,11 @@ var modelBuilder = new VersionedODataModelBuilder( configuration )
     ModelBuilderFactory = () => new ODataConventionModelBuilder().EnableLowerCamelCase()
 };
 ```
+> Using camel-casing for JSON documents is very common. Beginning 3.0, `EnableLowerCamelCase()` is automatically called.
 
 ## Model Configurations
 
-The **ModelConfigurations** property is a collection of **[IModelConfiguration](OData-Model-Configurations)** objects which define the configuration of one or more models to be apply for each API version. Although it's not required, it's recommended that you create one **[IModelConfiguration](OData-Model-Configurations)** per entity model.
+The **ModelConfigurations** property is a collection of **[IModelConfiguration](OData-Model-Configurations)** objects which define the configuration of one or more models to be applied for each API version. Although it's not required, it's recommended that you create one **[IModelConfiguration](OData-Model-Configurations)** per entity model.
 
 ```c#
 var modelBuilder = new VersionedODataModelBuilder( configuration )
@@ -36,6 +36,7 @@ var modelBuilder = new VersionedODataModelBuilder( configuration )
     }
 };
 ```
+> In ASP.NET Core, **IModelConfiguration** instances are automatically discovered through _Dependency Injection_ when you declare **IEnumerable\<IModelConfiguration\>** or **VersionedODataModelBuilder** as a dependent parameter. The **ModelConfigurations** property can be modified after injection, if required.
 
 ## Default Model Configuration
 
@@ -57,12 +58,12 @@ The **OnModelCreated** property is a callback that serves the same purpose as **
 
 ## Get EDM Models
 
-The **GetEdmModels** method behavior similar to the **ODataModelBuilder.GetEdmModel** method. This method performs the following actions:
+The **GetEdmModels** method behavior is similar to the **ODataModelBuilder.GetEdmModel** method. This method performs the following actions:
  
  * Discover and enumerate each service API version
  * For each service API version:
-   * Create an **ODataModelBuidler** via the **ModelBuilderFactory**
-   * Invoke **[IModelConfiguration.Apply](OData-Model-Configurations)** for each item defined in **ModelConfigurations** with the current model builder and API version
+   * Create an **ODataModelBuilder** via the **ModelBuilderFactory**
+   * Invoke **[IModelConfiguration.Apply](OData-Model-Configurations)** for each item defined in **ModelConfigurations**, including the **DefaultModelConfiguration**, with the current model builder and API version
    * Invoke **ODataModelBuilder.GetEdmModel** to generate the current EDM model
    * Apply the **ApiVersionAnnotation** with the current API version to the generated EDM model
    * Invoke **OnModelCreated** with the current current model builder and generated EDM model, if defined
