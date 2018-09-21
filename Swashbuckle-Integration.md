@@ -38,7 +38,7 @@ public class SwaggerDefaultValues : IOperationFilter
 }
 ```
 
-## ASP.NET Core
+## ASP.NET Core or ASP.NET Core with OData
 
 ```c#
 public class SwaggerDefaultValues : IOperationFilter
