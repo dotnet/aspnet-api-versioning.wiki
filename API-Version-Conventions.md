@@ -103,7 +103,8 @@ Beginning in 3.0+, you can define custom conventions via the **IControllerConven
 ```c#
 public interface IControllerConvention
 {
-    bool Apply( IControllerConventionBuilder controller, HttpControllerDescriptor controllerDescriptor );
+    bool Apply( IControllerConventionBuilder controller,
+                HttpControllerDescriptor controllerDescriptor );
 }
 ```
 
