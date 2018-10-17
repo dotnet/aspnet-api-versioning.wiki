@@ -16,7 +16,9 @@ services.AddVersionedApiExplorer( options => { /* configure options */ } );
 ```
 > Prior to 3.0, the setup is:
 ```c#
-services.AddMvcCore().AddVersionedApiExplorer( options => { /* configure options */ } );
+services.AddMvcCore()
+        .AddApiExplorer()
+        .AddVersionedApiExplorer( options => { /* configure options */ } );
 ```
 
 **ASP.NET Core with OData**
