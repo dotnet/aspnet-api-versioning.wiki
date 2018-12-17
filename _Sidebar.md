@@ -30,6 +30,7 @@
 * [Standard Error Responses](Error-Responses)
 * [API Documentation](API-Documentation)
   * [API Explorer Options](API-Explorer-Options)
+  * [OData Query Options](OData-Query-Options)
   * [Swashbuckle Integration](Swashbuckle-Integration)
 * [Extensions and Customizations](Extensions-and-Customizations)
 * [Known Limitations](Known-Limitations)
