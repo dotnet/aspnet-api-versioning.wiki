@@ -403,7 +403,9 @@ While each OData query option has a default provided description, the descriptio
 ```c#
 public interface IODataQueryOptionDescriptionProvider
 {
-    string Describe( AllowedQueryOptions queryOption, ODataQueryOptionDescriptionContext context );
+    string Describe(
+        AllowedQueryOptions queryOption,
+        ODataQueryOptionDescriptionContext context );
 }
 ```
 
