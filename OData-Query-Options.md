@@ -52,14 +52,14 @@ public class OrdersController : ODataController
     [EnableQuery( MaxTop = 100, AllowedQueryOptions = Select | Top | Skip | Count )]
     public IQueryable<Order> Get()
     {
-        var orders = new[]
-        {
-            new Order(){ Id = 1, Customer = "John Doe" },
-            new Order(){ Id = 2, Customer = "John Doe" },
-            new Order(){ Id = 3, Customer = "Jane Doe", EffectiveDate = UtcNow.AddDays( 7d ) }
-        };
+      var orders = new[]
+      {
+        new Order(){ Id = 1, Customer = "John Doe" },
+        new Order(){ Id = 2, Customer = "John Doe" },
+        new Order(){ Id = 3, Customer = "Jane Doe", EffectiveDate = UtcNow.AddDays( 7d ) }
+      };
 
-        return orders.AsQueryable();
+      return orders.AsQueryable();
     }
 
     [ODataRoute( "({key})" )]
