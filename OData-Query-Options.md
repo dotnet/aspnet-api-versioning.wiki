@@ -67,8 +67,11 @@ public class OrdersController : ODataController
     [ProducesResponseType( typeof( Order ), Status200OK )]
     [ProducesResponseType( Status404NotFound )]
     [EnableQuery( AllowedQueryOptions = Select )]
-    public SingleResult<Order> Get( int key ) =>
-        SingleResult.Create( new[] { new Order(){ Id = key, Customer = "John Doe" }}.AsQueryable() );
+    public SingleResult<Order> Get( int key )
+    {
+      var orders = new[] { new Order(){ Id = key, Customer = "John Doe" } };
+      return SingleResult.Create( orders.AsQueryable() );
+    }
 }
 ```
 
@@ -95,14 +98,14 @@ public class OrdersController : ODataController
     [EnableQuery( MaxTop = 100, AllowedQueryOptions = Select | Top | Skip | Count )]
     public IQueryable<Order> Get()
     {
-        var orders = new[]
-        {
-          new Order(){ Id = 1, Customer = "John Doe" },
-          new Order(){ Id = 2, Customer = "John Doe" },
-          new Order(){ Id = 3, Customer = "Jane Doe", EffectiveDate = UtcNow.AddDays(7d) }
-        };
+      var orders = new[]
+      {
+        new Order(){ Id = 1, Customer = "John Doe" },
+        new Order(){ Id = 2, Customer = "John Doe" },
+        new Order(){ Id = 3, Customer = "Jane Doe", EffectiveDate = UtcNow.AddDays(7d) }
+      };
 
-        return orders.AsQueryable();
+      return orders.AsQueryable();
     }
 
     [ODataRoute( "({key})" )]
@@ -110,8 +113,11 @@ public class OrdersController : ODataController
     [ProducesResponseType( typeof( Order ), Status200OK )]
     [ProducesResponseType( Status404NotFound )]
     [EnableQuery( AllowedQueryOptions = Select )]
-    public SingleResult<Order> Get( int key ) =>
-      SingleResult.Create( new[] { new Order(){ Id = key, Customer = "John Doe" }}.AsQueryable() );
+    public SingleResult<Order> Get( int key )
+    {
+      var orders = new[] { new Order(){ Id = key, Customer = "John Doe" } };
+      return SingleResult.Create( orders.AsQueryable() );
+    }
 }
 ```
 
@@ -262,7 +268,8 @@ public class PeopleController : ODataController
             }
         };
 
-        return this.SuccessOrNotFound( options.ApplyTo( people.AsQueryable() ).SingleOrDefault() );
+        var query = options.ApplyTo( people.AsQueryable();
+        return this.SuccessOrNotFound( query ).SingleOrDefault() );
     }
 }
 ```
