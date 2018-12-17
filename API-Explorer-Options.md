@@ -34,7 +34,12 @@ The **ApiExplorerOptions** class has the following configuration settings:
 * DefaultApiVersionParameterDescription
 * AssumeDefaultVersionWhenUnspecified
 * ApiVersionParameterSource
-* UseApiExplorerSettings (OData only)
+
+**OData-Specific Options**
+
+* UseApiExplorerSettings
+* UseQualifiedOperationNames
+* QueryOptions
 
 ### Group Name Format
 The group name format is the format string that is applied to the current API version being explored. This resultant, formatted string is used as the group name for the explored API. The group name is often used in tools such as Swagger and Swashbuckle to logically group APIs together. For more information and examples on the format specifiers for an API version, see the [Custom API Version Format Strings](Version-Format#custom-api-version-format-strings) topic.
@@ -57,5 +62,15 @@ This option enables support for clients to make requests with implicit API versi
 ### API Version Parameter Source
 This option configures how the API exploration process discovers API version parameters. The default value derives from [ApiVersioningOptions.ApiVersionReader](API-Versioning-Options) and should not be changed.
 
+## OData-Specific Options
+
 ### Use API Explorer Settings
-This option only applies to OData. OData controllers are not explored by default. The API explorer for OData services does not initially honor this setting so that OData APIs will be discovered. You might decide, however, to use the API explorer settings to explicitly define which OData services should be explored. You must set this property to a value of **true** in order for the API explorer to respect API explorer settings.
+OData controllers are not explored by default. The API explorer for OData services does not initially honor this setting so that OData APIs will be discovered. You might decide, however, to use the API explorer settings to explicitly define which OData services should be explored. You must set this property to a value of **true** in order for the API explorer to respect API explorer settings.
+
+### UseQualifiedOperationNames
+The OData API Explorer is responsible for building URLs that refer to your entity sets, functions, and actions. This property determines whether the constructed URLs use qualified names. The default value is **false**. The **ODataUriResolver** instance configured for your application must be configured to match the generated URLs (ex: **UnqualifiedCallAndEnumPrefixFreeResolver**).
+
+### Query Options
+This option allows you to configure OData query options. The configuration for query options can be expressed purely by convention, through the use of supported OData query attribute, or both. The default behavior will always apply conventions from OData query attributes without additional configuration. For more information see the [OData query options](OData-Query-Options) topic.
+
+>This option is available in 3.0+
