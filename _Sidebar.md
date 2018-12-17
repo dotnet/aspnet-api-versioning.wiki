@@ -17,6 +17,7 @@
   * [Existing Services](Existing-Services)
 * [API Versioning with OData](API-Versioning-with-OData)
   * [Model Configurations](OData-Model-Configurations)
+  * [Model Substitution](OData-Model-Substitution)
   * [Versioned Model Builder](Versioned-ODataModelBuilder)
   * [Versioned Controllers](OData-Versioned-Controllers)
   * [Versioned Metadata](OData-Versioned-Metadata)
