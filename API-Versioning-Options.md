@@ -65,7 +65,7 @@ This options determines whether _API behaviors_ should be observed to filter _AP
 #### Behavior in 3.0
 In 3.0, `ApiVersioningOptions.UseApiBehavior` was defaulted to `false`. By setting this value to `true`, controllers would be filtered to any controller with `[ApiController]` applied to it. The **ApiControllerAttribute** was introduced in ASP.NET Core 2.1.
 
-#### Behavior in 3.1
+#### Behavior in 3.1+
 Starting in 3.1, `ApiVersioningOptions.UseApiBehavior` defaults to `true`. _API controllers_ are now identified and filtered according to:
 
 ```c#
