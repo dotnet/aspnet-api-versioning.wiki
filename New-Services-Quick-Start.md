@@ -69,6 +69,7 @@ public class Startup
 }
 
 [ApiVersion( "1.0" )]
+[ApiController]
 [Route( "[controller]" )]
 public class PeopleController : ControllerBase
 {
