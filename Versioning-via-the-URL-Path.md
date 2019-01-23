@@ -87,16 +87,18 @@ services.AddApiVersioning();
 // ...
 
 [ApiVersion( "1.0" )]
+[ApiController]
 [Route( "api/v{version:apiVersion}/[controller]" )]
-public class HelloWorldController : Controller
+public class HelloWorldController : ControllerBase
 {
     public string Get() => "Hello world!";
 }
 
 [ApiVersion( "2.0" )]
 [ApiVersion( "3.0" )]
+[ApiController]
 [Route( "api/v{version:apiVersion}/helloworld" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world v2!";
