@@ -26,7 +26,7 @@ The **ConstantApiVersionReader** always selects a user-defined API version, rega
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionSelector =
+    options => options.ApiVersionSelector =
         new ConstantApiVersionSelector(
             new ApiVersion( new DateTime( 2016, 7, 1 ) ) );
 ```
@@ -36,8 +36,8 @@ The **CurrentImplementationApiVersionSelector** selects the maximum API version 
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionSelector =
-        new CurrentImplementationApiVersionSelector( o ) );
+    options => options.ApiVersionSelector =
+        new CurrentImplementationApiVersionSelector( options ) );
 ```
 
 ## Lowest Implemented API Selector
@@ -45,6 +45,6 @@ The **LowestImplementedApiVersionSelector** selects the minimum API version avai
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionSelector =
-        new LowestImplementedApiVersionSelector( o ) );
+    options => options.ApiVersionSelector =
+        new LowestImplementedApiVersionSelector( options ) );
 ```
