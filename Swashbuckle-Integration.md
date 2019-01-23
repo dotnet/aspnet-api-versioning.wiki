@@ -9,37 +9,37 @@ swagger.OperationFilter<SwaggerDefaultValues>();
 ```c#
 public class SwaggerDefaultValues : IOperationFilter
 {
-    public void Apply(
-        Operation operation,
-        SchemaRegistry schemaRegistry,
-        ApiDescription apiDescription )
+  public void Apply(
+    Operation operation,
+    SchemaRegistry schemaRegistry,
+    ApiDescription apiDescription )
+  {
+    if ( apiDescription is VersionedApiDescription versionedApiDescription )
     {
-        if ( apiDescription is VersionedApiDescription versionedApiDescription )
-        {
-            operation.deprecated = versionedApiDescription.IsDeprecated;
-        }
-
-        if ( operation.parameters == null )
-        {
-            return;
-        }
-
-        foreach ( var parameter in operation.parameters )
-        {
-            var description = apiDescription.ParameterDescriptions
-                                            .First( p => p.Name == parameter.name );
-
-            if ( parameter.description == null )
-            {
-                parameter.description = description.Documentation;
-            }
-
-            if ( parameter.@default == null )
-            {
-                parameter.@default = description.ParameterDescriptor?.DefaultValue;
-            }
-        }
+      operation.deprecated = versionedApiDescription.IsDeprecated;
     }
+
+    if ( operation.parameters == null )
+    {
+      return;
+    }
+
+    foreach ( var parameter in operation.parameters )
+    {
+      var description = apiDescription.ParameterDescriptions
+                                      .First( p => p.Name == parameter.name );
+
+      if ( parameter.description == null )
+      {
+        parameter.description = description.Documentation;
+      }
+
+      if ( parameter.@default == null )
+      {
+        parameter.@default = description.ParameterDescriptor?.DefaultValue;
+      }
+    }
+  }
 }
 ```
 
@@ -50,37 +50,37 @@ using static Microsoft.AspNetCore.Mvc.Versioning.ApiVersionMapping;
 
 public class SwaggerDefaultValues : IOperationFilter
 {
-    public void Apply( Operation operation, OperationFilterContext context )
+  public void Apply( Operation operation, OperationFilterContext context )
+  {
+    var apiDescription = context.ApiDescription;
+    var apiVersion = apiDescription.GetApiVersion();
+    var model = apiDescription.ActionDescriptor.GetApiVersionModel( Explicit | Implicit );
+
+    operation.Deprecated = model.DeprecatedApiVersions.Contains( apiVersion );
+
+    if ( operation.Parameters == null )
     {
-        var apiDescription = context.ApiDescription;
-        var apiVersion = apiDescription.GetApiVersion();
-        var model = apiDescription.ActionDescriptor.GetApiVersionModel( Explicit | Implicit );
-
-        operation.Deprecated = model.DeprecatedApiVersions.Contains( apiVersion );
-
-        if ( operation.Parameters == null )
-        {
-            return;
-        }
-
-        foreach ( var parameter in operation.Parameters.OfType<NonBodyParameter>() )
-        {
-            var description = apiDescription.ParameterDescriptions
-                                            .First( p => p.Name == parameter.Name );
-            
-            if ( parameter.Description == null )
-            {
-                parameter.Description = description.ModelMetadata?.Description;
-            }
-
-            if ( parameter.Default == null )
-            {
-                parameter.Default = description.DefaultValue;
-            }
-
-            parameter.Required |= description.IsRequired;
-        }
+      return;
     }
+
+    foreach ( var parameter in operation.Parameters.OfType<NonBodyParameter>() )
+    {
+      var description = apiDescription.ParameterDescriptions
+                                      .First( p => p.Name == parameter.Name );
+            
+      if ( parameter.Description == null )
+      {
+        parameter.Description = description.ModelMetadata?.Description;
+      }
+
+      if ( parameter.Default == null )
+      {
+        parameter.Default = description.DefaultValue;
+      }
+
+      parameter.Required |= description.IsRequired;
+    }
+  }
 }
 ```
 
