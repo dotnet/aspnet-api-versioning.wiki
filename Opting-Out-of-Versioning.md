@@ -22,8 +22,9 @@ public class HealthController : ApiController
 ### ASP.NET Core
 ```c#
 [ApiVersionNeutral]
+[ApiController]
 [Route( "api/[controller]/[action]" )]
-public class HealthController : Controller
+public class HealthController : ControllerBase
 {
     [HttpGet]
     public IActionResult Ping() => Ok();
@@ -47,8 +48,9 @@ public class HealthController : ApiController
 ### ASP.NET Core
 ```c#
 [ApiVersionNeutral]
+[ApiController]
 [Route( "api/v{version:apiVersion}/[controller]/[action]" )]
-public class HealthController : Controller
+public class HealthController : ControllerBase
 {
     [HttpGet]
     public IActionResult Ping() => Ok();
