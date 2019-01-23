@@ -20,8 +20,9 @@ public class MyController : ApiController
 ### ASP.NET Core
 
 ```c#
+[ApiController]
 [Route( "[controller]" )]
-public class MyController : Controller
+public class MyController : ControllerBase
 {
     [HttpGet]
     public IActionResult Get() => Ok();
@@ -70,8 +71,9 @@ public class MyController : ApiController
 ### ASP.NET Core
 
 ```c#
+[ApiController]
 [Route( "[controller]" )]
-public class MyController : Controller
+public class MyController : ControllerBase
 {
     [HttpGet]
     public IActionResult Get() => Ok();
