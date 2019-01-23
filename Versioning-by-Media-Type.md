@@ -35,8 +35,9 @@ namespace Services.V2
 namespace Services.V1
 {
     [ApiVersion( "1.0" )]
+    [ApiController]
     [Route( "api/[controller]" )]
-    public class HelloWorldController : Controller
+    public class HelloWorldController : ControllerBase
     {
         [HttpGet]
         public string Get() => "Hello world!";
@@ -46,8 +47,9 @@ namespace Services.V1
 namespace Services.V2
 {
     [ApiVersion( "2.0" )]
+    [ApiController]
     [Route( "api/[controller]" )]
-    public class HelloWorldController : Controller
+    public class HelloWorldController : ControllerBase
     {
         [HttpGet]
         public string Get() => "Hello world!";
