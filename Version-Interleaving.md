@@ -39,7 +39,7 @@ public class People2Controller : ODataController
 [ApiVersion( "3.0" )]
 [ApiController]
 [Route( "api/helloworld" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world v2.0!";
