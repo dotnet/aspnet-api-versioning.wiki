@@ -80,7 +80,10 @@ Everything you need to add versioned documentation to your ControllerBase servic
 public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
 {
   readonly IApiVersionDescriptionProvider provider;
-  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) => this.provider = provider;
+
+  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) =>
+    this.provider = provider;
+
   public void Configure( SwaggerGenOptions options )
   {
     foreach ( var description in provider.ApiVersionDescriptions )
@@ -133,7 +136,10 @@ Everything you need to add versioned documentation to your ODataController servi
 public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
 {
   readonly IApiVersionDescriptionProvider provider;
-  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) => this.provider = provider;
+
+  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) =>
+    this.provider = provider;
+
   public void Configure( SwaggerGenOptions options )
   {
     foreach ( var description in provider.ApiVersionDescriptions )
