@@ -39,17 +39,16 @@ This set of controllers produce the following semantics for the *Orders* service
 The configuration required to support this type of scenario will be:
 
 ```c#
-configuration.AddApiVersioning();
+config.AddApiVersioning();
 
-var modelBuilder = new VersionedODataModelBuilder( configuration )
+var modelBuilder = new VersionedODataModelBuilder( config )
 {
-    ModelBuilderFactory = () => new ODataConventionModelBuilder().EnableLowerCamelCase(),
     ModelConfigurations = { new OrderModelConfiguration() }
 };
 var models = modelBuilder.GetEdmModels();
 
-configuration.MapVersionedODataRoutes( "odata", "api", models );
-configuration.Routes.MapHttpRoute( "orders", "api/{controller}/{id}", new { id = Optional } );
+config.MapVersionedODataRoutes( "odata", "api", models );
+config.Routes.MapHttpRoute( "orders", "api/{controller}/{id}", new { id = Optional } );
 ```
 
 You can see a complete end-to-end implementation of this scenario in the [advanced OData Web API sample](../tree/master/samples/webapi/AdvancedODataWebApiSample).
