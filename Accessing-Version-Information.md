@@ -1,4 +1,4 @@
-All of the service API version information is accessible via extension methods. These features allow you to determine which API version was requested by a client as well as determine which versions are supported and deprecated.  The API versions provided are automatically aggregated across all service implementations.
+All of the service API version information is accessible via extension methods. Beginning in version 3.0, _Model Binding_ is also supported. These features allow you to determine which API version was requested by a client as well as determine which versions are supported and deprecated.  The API versions provided are automatically aggregated across all service implementations.
 
 The most common usage is the current, client requested API version:
 
@@ -8,7 +8,14 @@ The most common usage is the current, client requested API version:
 [ApiVersion( "2.0" )]
 public class MyController : ApiController
 {
-    protected ApiVersion RequestedApiVersion => Request.GetRequestedApiVersion();
+    public IHttpActionResult Get()
+    {
+        var apiVersion = Request.GetRequestedApiVersion();
+        return Ok();
+    }
+
+    // supported in 3.0+
+    public IHttpActionResult Get( int id, ApiVersion apiVersion ) => Ok();
 }
 ```
 
@@ -16,8 +23,16 @@ public class MyController : ApiController
 ```c#
 [ApiVersion( "1.0" )]
 [ApiVersion( "2.0" )]
-public class Controller : Controller
+[ApiController]
+public class Controller : ControllerBase
 {
-    protected ApiVersion RequestedApiVersion => HttpContext.GetRequestedApiVersion();
+    public IActionResult Get()
+    {
+        var apiVersion = HttpContext.GetRequestedApiVersion();
+        return Ok();
+    }
+
+    // supported in 3.0+
+    public IActionResult Get( int id, ApiVersion apiVersion ) => Ok();
 }
 ```
