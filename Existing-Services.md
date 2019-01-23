@@ -10,7 +10,7 @@ The bare minimum requirement to enable backward compatibility is to assume the d
 ### ASP.NET WEB API
 
 ```c#
-configurtion.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
+configurtion.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 ```
 
 ### ASP.NET Core
