@@ -8,8 +8,9 @@ This example demonstrates API versioning using non-URL segment methods.
 ```c#
 [ApiVersion( "2.0" )]
 [ApiVersion( "1.0", Deprecated = true )]
+[ApiController]
 [Route( "api/[controller]" )]
-public class HelloWorldController : Controller
+public class HelloWorldController : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world!"
@@ -23,8 +24,9 @@ This example demonstrates API versioning using the URL segment method.
 ```c#
 [ApiVersion( "2.0" )]
 [ApiVersion( "1.0", Deprecated = true )]
+[ApiController]
 [Route( "api/v{version:apiVersion}/[controller]" )]
-public class HelloWorldController : Controller
+public class HelloWorldController : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world!"
