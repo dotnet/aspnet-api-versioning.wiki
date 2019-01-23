@@ -77,29 +77,33 @@ Everything you need to add versioned documentation to your ControllerBase servic
 > Prior to 3.0, the setup was:<br />services.AddMvcCore().AddApiExplorer().AddVersionedApiExplorer( options => { /* config */ } );
 
 ```c#
+public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
+{
+  readonly IApiVersionDescriptionProvider provider;
+  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) => this.provider = provider;
+  public void Configure( SwaggerGenOptions options )
+  {
+    foreach ( var description in provider.ApiVersionDescriptions )
+    {
+      options.SwaggerDoc(
+        description.GroupName,
+          new Info()
+          {
+            Title = $"Sample API {description.ApiVersion}",
+            Version = description.ApiVersion.ToString(),
+          } );
+    }
+  }
+}
+
 public void ConfigureServices( IServiceCollection services )
 {
   // format the version as "'v'major[.minor][-status]"
   services.AddMvc();
-  services.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
   services.AddApiVersioning();
-  services.AddSwaggerGen(
-    options =>
-    {
-      var provider = services.BuildServiceProvider()
-                             .GetRequiredService<IApiVersionDescriptionProvider>();
-
-      foreach ( var description in provider.ApiVersionDescriptions )
-      {
-        options.SwaggerDoc(
-          description.GroupName,
-            new Info()
-            {
-              Title = $"Sample API {description.ApiVersion}",
-              Version = description.ApiVersion.ToString()
-            } );
-     }
-   } );
+  services.AddVersionedApiExplorer( options => options.GroupNameFormat = "'v'VVV" );
+  services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
+  services.AddSwaggerGen();
 }
 
 public void Configure( IApplicationBuilder app, IApiVersionDescriptionProvider provider )
@@ -126,30 +130,34 @@ Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/mast
 Everything you need to add versioned documentation to your ODataController services.
 
 ```c#
-public void ConfigureServices( IServiceCollection services )
+public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
 {
-  // format the version as "'v'major[.minor][-status]"
-  services.AddMvc();
-  services.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
-  services.AddApiVersioning();
-  services.AddOData().EnableApiVersioning();
-  services.AddSwaggerGen(
-    options =>
+  readonly IApiVersionDescriptionProvider provider;
+  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) => this.provider = provider;
+  public void Configure( SwaggerGenOptions options )
+  {
+    foreach ( var description in provider.ApiVersionDescriptions )
     {
-      var provider = services.BuildServiceProvider()
-                             .GetRequiredService<IApiVersionDescriptionProvider>();
-
-      foreach ( var description in provider.ApiVersionDescriptions )
-      {
-        options.SwaggerDoc(
-          description.GroupName,
+      options.SwaggerDoc(
+        description.GroupName,
           new Info()
           {
             Title = $"Sample API {description.ApiVersion}",
-            Version = description.ApiVersion.ToString()
+            Version = description.ApiVersion.ToString(),
           } );
-      }
-   } );
+    }
+  }
+}
+
+public void ConfigureServices( IServiceCollection services )
+{
+  // format the version as "'v'major[.minor][-status]"
+  services.AddMvc( options => options.EnableEndpointRouting = false );
+  services.AddApiVersioning();
+  services.AddOData().EnableApiVersioning();
+  services.AddVersionedApiExplorer( options => options.GroupNameFormat = "'v'VVV" );
+  services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
+  services.AddSwaggerGen();
 }
 
 public void Configure(
