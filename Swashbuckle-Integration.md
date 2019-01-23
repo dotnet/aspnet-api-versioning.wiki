@@ -14,6 +14,11 @@ public class SwaggerDefaultValues : IOperationFilter
         SchemaRegistry schemaRegistry,
         ApiDescription apiDescription )
     {
+        if ( apiDescription is VersionedApiDescription versionedApiDescription )
+        {
+            operation.deprecated = versionedApiDescription.IsDeprecated;
+        }
+
         if ( operation.parameters == null )
         {
             return;
@@ -41,10 +46,18 @@ public class SwaggerDefaultValues : IOperationFilter
 ## ASP.NET Core or ASP.NET Core with OData
 
 ```c#
+using static Microsoft.AspNetCore.Mvc.Versioning.ApiVersionMapping;
+
 public class SwaggerDefaultValues : IOperationFilter
 {
     public void Apply( Operation operation, OperationFilterContext context )
     {
+        var apiDescription = context.ApiDescription;
+        var apiVersion = apiDescription.GetApiVersion();
+        var model = apiDescription.ActionDescriptor.GetApiVersionModel( Explicit | Implicit );
+
+        operation.Deprecated = model.DeprecatedApiVersions.Contains( apiVersion );
+
         if ( operation.Parameters == null )
         {
             return;
@@ -52,27 +65,20 @@ public class SwaggerDefaultValues : IOperationFilter
 
         foreach ( var parameter in operation.Parameters.OfType<NonBodyParameter>() )
         {
-            var description = context.ApiDescription
-                                     .ParameterDescriptions
-                                     .First( p => p.Name == parameter.Name );
-            var routeInfo = description.RouteInfo;
+            var description = apiDescription.ParameterDescriptions
+                                            .First( p => p.Name == parameter.Name );
             
             if ( parameter.Description == null )
             {
                 parameter.Description = description.ModelMetadata?.Description;
             }
 
-            if ( routeInfo == null )
-            {
-                continue;
-            }
-
             if ( parameter.Default == null )
             {
-                parameter.Default = routeInfo.DefaultValue;
+                parameter.Default = description.DefaultValue;
             }
 
-            parameter.Required |= !routeInfo.IsOptional;
+            parameter.Required |= description.IsRequired;
         }
     }
 }
