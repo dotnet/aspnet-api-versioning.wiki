@@ -16,7 +16,7 @@ configurtion.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true
 ### ASP.NET Core
 
 ```c#
-services.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
+services.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 ```
 
 The assumed  API version is 1.0 by default. From a client's perspective, the default API version is inconsequential. As a service author, however, you may want to choose a different default API version so that it aligns with your overall API versioning scheme and instrumentation requirements.
@@ -25,10 +25,10 @@ The assumed  API version is 1.0 by default. From a client's perspective, the def
 
 ```c#
 configurtion.AddApiVersioning(
-    o =>
+    options =>
     {
-        o.AssumeDefaultVersionWhenUnspecified = true );
-        o.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
+        options.AssumeDefaultVersionWhenUnspecified = true );
+        options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
     } );
 ```
 
@@ -36,10 +36,10 @@ configurtion.AddApiVersioning(
 
 ```c#
 services.AddApiVersioning(
-    o =>
+    options =>
     {
-        o.AssumeDefaultVersionWhenUnspecified = true );
-        o.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
+        options.AssumeDefaultVersionWhenUnspecified = true );
+        options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
     } );
 ```
 
