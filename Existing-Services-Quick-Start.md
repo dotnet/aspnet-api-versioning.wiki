@@ -104,6 +104,7 @@ public class Startup
 }
 
 [ApiVersion( "1.0" )] // this attribute isn't required, but it's easier to understand
+[ApiController]
 [Route( "[controller]" )]
 public class PeopleController : Controller
 {
@@ -112,6 +113,7 @@ public class PeopleController : Controller
 }
 
 [ApiVersion( "2.0" )]
+[ApiController]
 [Route( "people" )]
 public class People2Controller : Controller
 {
