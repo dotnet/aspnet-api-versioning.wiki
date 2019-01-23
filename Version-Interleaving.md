@@ -37,6 +37,7 @@ public class People2Controller : ODataController
 ```c#
 [ApiVersion( "2.0" )]
 [ApiVersion( "3.0" )]
+[ApiController]
 [Route( "api/helloworld" )]
 public class HelloWorld2Controller : Controller
 {
