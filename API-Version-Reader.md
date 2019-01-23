@@ -21,12 +21,13 @@ The **QueryStringApiVersionReader** reads the requested API version from the req
 
 ```c#
 // svc?api-version=2.0
-services.AddApiVersioning( o => o.ApiVersionReader = new QueryStringApiVersionReader() );
+services.AddApiVersioning(
+    options => options.ApiVersionReader = new QueryStringApiVersionReader() );
 ```
 ```c#
 // svc?v=2.0
 services.AddApiVersioning(
-    o => o.ApiVersionReader = new QueryStringApiVersionReader( "v" ) );
+    options => options.ApiVersionReader = new QueryStringApiVersionReader( "v" ) );
 ```
 
 ## Header API Version Reader
@@ -34,7 +35,7 @@ The **HeaderApiVersionReader** reads the requested API version from a HTTP reque
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionReader = new HeaderApiVersionReader( "api-version" ) );
+    options => options.ApiVersionReader = new HeaderApiVersionReader( "api-version" ) );
 ```
 
 ## Media Type API Version Reader
@@ -42,13 +43,14 @@ The **MediaTypeApiVersionReader** reads the requested API version from a HTTP me
 
 ```c#
 // Content-Type: application/json;v=2.0
-services.AddApiVersioning( o => o.ApiVersionReader = new MediaTypeApiVersionReader() );
+services.AddApiVersioning(
+    options => options.ApiVersionReader = new MediaTypeApiVersionReader() );
 ```
 
 ```c#
 // Content-Type: application/json;version=2.0
 services.AddApiVersioning(
-    o => o.ApiVersionReader = new MediaTypeApiVersionReader( "version" ) );
+    options => options.ApiVersionReader = new MediaTypeApiVersionReader( "version" ) );
 ```
 
 ## Query String or Header API Version Reader (< 1.1.0-*)
@@ -56,7 +58,7 @@ The **QueryStringOrHeaderApiVersionReader** reads the requested API version from
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionReader =
+    options => options.ApiVersionReader =
         new QueryStringOrHeaderApiVersionReader()
         {
             Headers = { "x-ms-version" }
@@ -68,7 +70,7 @@ Beginning in release 1.1.0 and later, multiple **IApiVersionReader** implementat
 
 ```c#
 services.AddApiVersioning(
-    o => o.ApiVersionReader = ApiVersionReader.Combine(
+    options => options.ApiVersionReader = ApiVersionReader.Combine(
         new QueryStringApiVersionReader(),
         new HeaderApiVersionReader()
         {
