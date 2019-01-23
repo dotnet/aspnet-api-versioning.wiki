@@ -74,7 +74,7 @@ Review the [sample](https://github.com/Microsoft/aspnet-api-versioning/tree/mast
 
 Everything you need to add versioned documentation to your ControllerBase services.
 
-> Prior to 3.0, the setup was:<br />services.AddMvcCore().AddApiExplorer().AddVersionedApiExplorer( options => { /* configuration */ } );
+> Prior to 3.0, the setup was:<br />services.AddMvcCore().AddApiExplorer().AddVersionedApiExplorer( options => { /* config */ } );
 
 ```c#
 public void ConfigureServices( IServiceCollection services )
