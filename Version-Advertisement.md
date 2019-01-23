@@ -18,8 +18,9 @@ The following is an example of a service with API version 2.0 hosted at another 
 ```c#
 [ApiVersion( "2.0" )]
 [AdvertiseApiVersions( "1.0" )]
+[ApiController]
 [Route( "api/[controller]" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world v2.0!" );
@@ -29,8 +30,9 @@ public class HelloWorld2Controller : Controller
 ```c#
 [ApiVersion( "2.0" )]
 [AdvertiseApiVersions( "1.0" )]
+[ApiController]
 [Route( "api/v{version:apiVersion}/helloworld" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world v2.0!" );
