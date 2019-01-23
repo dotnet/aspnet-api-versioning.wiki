@@ -81,9 +81,10 @@ public class Values2Controller : ApiController
 
 ```c#
 [ApiVersion("1.0")]
+[ApiController]
 [Route("api/[controller]")]
 [Route("api/v{version:apiVersion}/[controller]")]
-public class ValuesController : Controller
+public class ValuesController : ControllerBase
 {
   // ~/api/values
   // ~/api/v1/values
@@ -92,8 +93,9 @@ public class ValuesController : Controller
 }
 
 [ApiVersion("2.0")]
+[ApiController]
 [Route("api/v{version:apiVersion}/values")]
-public class Values2Controller : Controller
+public class Values2Controller : ControllerBase
 {
   // ~/api/v2/values
   [HttpGet]
