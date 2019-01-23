@@ -99,7 +99,7 @@ options.Conventions.Controller<MyController>()
 If you use API version conventions and .NET attributes, then the constructed **ApiVersionModel** for the corresponding controller will be an aggregated union of the two sets of information.
 
 ## Custom Conventions
-Beginning in 3.0+, you can define custom conventions via the **IControllerConvention** interface and add them to the builder:
+Beginning in 3.0, you can define custom conventions via the **IControllerConvention** interface and add them to the builder:
 
 **ASP.NET Web API**
 ```c#
