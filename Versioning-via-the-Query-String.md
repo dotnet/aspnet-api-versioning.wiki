@@ -23,8 +23,9 @@ public class PeopleController : ODataController
 
 ### ASP.NET Core
 ```c#
+[ApiController]
 [Route( "api/helloworld" )]
-public class HelloWorldController : Controller
+public class HelloWorldController : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world!";
@@ -60,8 +61,9 @@ public class People2Controller : ODataController
 ### ASP.NET Core
 ```c#
 [ApiVersion( "2.0" )]
+[ApiController]
 [Route( "api/helloworld" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world!";
