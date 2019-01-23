@@ -25,8 +25,9 @@ public sealed class V1Attribute : ApiVersionAttribute
 }
 
 [V1]
+[ApiController]
 [Route( "api/[controller]" )]
-public class HelloWorldController : Controller
+public class HelloWorldController : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world!";
