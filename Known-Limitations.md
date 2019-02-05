@@ -105,3 +105,6 @@ public class Values2Controller : ControllerBase
 
 ### ASP.NET Web API Alternate Solution
 If you're using ASP.NET Web API, you can also choose to implement a custom **IDirectRouteProvider** as suggested in [Issue #73](../issues/73).
+
+### ASP.NET Core Alternate Solution
+If you're using ASP.NET Core, you can use middleware or other customizations to simplify your implementation. [This Gist post](https://gist.github.com/fernando-almeida/2b1f59e5f7f99a2f31d95471b895f625) provides one such implementation that allows URL versioning to external clients, but allows simplified URL mapping internally. For example, `api/v1/values` becomes `api/values` internally, captures the `1.0` API version, and sets the requested API version via the **IApiVersioningFeature**.
