@@ -46,6 +46,8 @@ public class Startup
                 new PersonModelConfiguration()
             }
         };
+        var models = modelBuilder.GetEdmModels();
+
         app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "api", models  ) );
     }
 }
