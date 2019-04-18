@@ -1,4 +1,4 @@
-A model configuration enables OData service authors to apply model setups that are specific to a service API version. The **[VersionedODataModelBuilder](Versioned-OData-Model-Builder)** will call **Apply** for each discovered API version with the current **ODataModelBuilder**.
+A model configuration enables OData service authors to apply model setups that are specific to a service API version. The **[VersionedODataModelBuilder](Versioned-ODataModelBuilder)** will call **Apply** for each discovered API version with the current **ODataModelBuilder**.
 
  ```c#
 public interface IModelConfiguration
