@@ -24,10 +24,10 @@ The assumed  API version is 1.0 by default. From a client's perspective, the def
 ### ASP.NET WEB API
 
 ```c#
-configurtion.AddApiVersioning(
+configuration.AddApiVersioning(
     options =>
     {
-        options.AssumeDefaultVersionWhenUnspecified = true );
+        options.AssumeDefaultVersionWhenUnspecified = true;
         options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
     } );
 ```
@@ -38,7 +38,7 @@ configurtion.AddApiVersioning(
 services.AddApiVersioning(
     options =>
     {
-        options.AssumeDefaultVersionWhenUnspecified = true );
+        options.AssumeDefaultVersionWhenUnspecified = true;
         options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
     } );
 ```
