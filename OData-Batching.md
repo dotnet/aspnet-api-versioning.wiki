@@ -16,14 +16,14 @@ Register the API Versioning middleware after the OData batching middleware.
 ```c#
 public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
 {
-    app.UseODataBatching();
-    app.UseApiVersioning();
-    app.UseMvc(
-        routeBuilder =>
-        {
-            var models = modelBuilder.GetEdmModels();
-            Func<ODataBatchHandler> batchHandlerFactory = () => new DefaultODataBatchHandler();
-            routeBuilder.MapVersionedODataRoutes( "odata", "api", models, batchHandlerFactory );
-        } );
+  app.UseODataBatching();
+  app.UseApiVersioning();
+  app.UseMvc(
+    routeBuilder =>
+    {
+      var models = modelBuilder.GetEdmModels();
+      Func<ODataBatchHandler> batchHandlerFactory = () => new DefaultODataBatchHandler();
+      routeBuilder.MapVersionedODataRoutes( "odata", "api", models, batchHandlerFactory );
+    } );
 }
 ```
