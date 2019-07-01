@@ -22,6 +22,7 @@
   * [Versioned Controllers](OData-Versioned-Controllers)
   * [Versioned Metadata](OData-Versioned-Metadata)
   * [Protocol Transitions](OData-Protocol-Transitions)
+  * [Batching](OData-Batching)
 * [Configuring Your Application](Configuring-Your-Application)
   * [API Versioning Options](API-Versioning-Options)
   * [API Version Reader](API-Version-Reader)
