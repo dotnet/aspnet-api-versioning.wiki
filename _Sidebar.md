@@ -15,6 +15,7 @@
   * [Version Advertisement](Version-Advertisement)
   * [Version Information](Accessing-Version-Information)
   * [Existing Services](Existing-Services)
+  * [Controller Conventions](Controller-Conventions)
 * [API Versioning with OData](API-Versioning-with-OData)
   * [Model Configurations](OData-Model-Configurations)
   * [Model Substitution](OData-Model-Substitution)
