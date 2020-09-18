@@ -90,7 +90,7 @@ public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
     {
       options.SwaggerDoc(
         description.GroupName,
-          new Info()
+          new OpenApiInfo()
           {
             Title = $"Sample API {description.ApiVersion}",
             Version = description.ApiVersion.ToString(),
