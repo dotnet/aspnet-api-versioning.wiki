@@ -22,3 +22,61 @@ requires template parsing to understand them.
 .NET only allows a single, unique type name per namespace. You can use the same name by
 splitting your controllers into different namespaces. You can also explicitly define
 the controller name using the **ControllerNameAttribute** (ex: `[ControllerName("Values")]`).
+
+## API Controllers
+
+>Applies to ASP.NET Core only
+
+A controller is just a controller in ASP.NET Core; there is no distinction between a _UI
+Controller_ and an _API Controller_. Some applications mix UI controllers and API
+controllers together. This will result in all controllers requiring an API version, which
+is undesirable for UI controllers. The advent of the **ApiControllerAttribute** made it
+possible to disambiguate the two types of controllers.
+
+API Versioning 3.0 introduced two new interfaces:
+
+```c#
+interface IApiControllerFilter
+{
+    IList<ControllerModel> Apply( IList<ControllerModel> controllers );
+}
+
+interface IApiControllerSpecification
+{
+    bool IsSatisifedBy( ControllerModel controller );
+}
+```
+
+The **IApiControllerFilter** filters which controllers should be considered API
+controllers. The default implementation typically does not need to be replaced.
+
+The **IApiControllerSpecification** defines a specification as to whether a particular
+controller is an API controller.
+
+There are two built-in specifications:
+
+- **ApiBehaviorSpecification** - matches controllers decorated by `[ApiController]`
+- **ODataControllerSpecification** - matches controllers decorated by `[ODataRouting]`
+
+ An _API controller_ will be considered any controller that matches at least one specification. If a built-in specification does not meet your specific needs, you can create your own:
+
+```c#
+// considers controllers inheriting from Controller to be a UI controller
+public class NonUIControllerSpecification : IApiControllerSpecification
+{
+    readonly Type UIControllerType = typeof( Controller ).GetTypeInfo();
+
+    public bool IsSatisfiedBy( ControllerModel controller ) =>
+        !UIControllerType.IsAssignableFrom( controller.ControllerType )
+}
+```
+
+Register your specification in the services configuration:
+
+```c#
+services.TryAddEnumerable(
+    ServiceDescriptor.Transient<IApiControllerSpecification,
+                                NonUIControllerSpecification>() );
+```
+
+To disable this feature, change [ApiVersioningOptions.UseApiBehavior](API-Versioning-Options#use-api-behavior) to `false`.
