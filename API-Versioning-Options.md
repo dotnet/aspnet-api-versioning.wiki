@@ -66,36 +66,4 @@ This options determines whether _API behaviors_ should be observed to filter _AP
 In 3.0, `ApiVersioningOptions.UseApiBehavior` was defaulted to `false`. By setting this value to `true`, controllers would be filtered to any controller with `[ApiController]` applied to it. The **ApiControllerAttribute** was introduced in ASP.NET Core 2.1.
 
 #### Behavior in 3.1+
-Starting in 3.1, `ApiVersioningOptions.UseApiBehavior` defaults to `true`. _API controllers_ are now identified and filtered according to:
-
-```c#
-interface IApiControllerSpecification
-{
-    bool IsSatisifedBy( ControllerModel controller );
-}
-```
-
-There are two built-in specifications:
-* **ApiBehaviorSpecification** - matches controllers decorated by `[ApiController]`
-* **ODataControllerSpecification** - matches controllers decorated by `[ODataRouting]`
-
-An _API controller_ will be considered any controller that matches at least one specification. If a built-in specification does not meet your specific needs, you can create your own:
-
-```c#
-// considers controllers inheriting from Controller to be a UI controller
-public class NonUIControllerSpecification : IApiControllerSpecification
-{
-    readonly Type UIControllerType = typeof( Controller ).GetTypeInfo();
-
-    public bool IsSatisfiedBy( ControllerModel controller ) =>
-        !UIControllerType.IsAssignableFrom( controller.ControllerType )
-}
-```
-
-Register your specification in the services configuration:
-
-```c#
-services.TryAddEnumerable(
-    ServiceDescriptor.Transient<IApiControllerSpecification,
-                                NonUIControllerSpecification>() );
-```
+Starting in 3.1, `ApiVersioningOptions.UseApiBehavior` defaults to `true`.
