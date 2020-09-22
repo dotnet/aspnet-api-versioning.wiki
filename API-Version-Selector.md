@@ -1,5 +1,7 @@
 The **IApiVersionSelector** interface defines the behavior of how an API version is selected for a given request context. This service is typically only used when a client has not requested an explicit API version and the **AssumeDefaultVersionWhenUnspecified** option is enabled. The role of the API version selector is to select the appropriate API version given the current request and a model of available API versions.
 
+>Although the **IApiVersionSelector** _can_ be used for other scenarios, it is currently only utilized when no API version is requested by a client and the server allows this behavior. The selector provides the rules that _select_ the most appropriate API version according to the server. There is no built-in capability to ignore an API version explicitly requested by a client.
+
 There are four API version selectors provided out-of-the-box or you can implement your own. The default, configured API version selector is an instance of the **DefaultApiVersionReader** class.
 
 **ASP.NET Web API**
