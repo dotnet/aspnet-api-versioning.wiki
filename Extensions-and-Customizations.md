@@ -35,3 +35,11 @@ public class HelloWorldController : ControllerBase
 ```
 
 This approach can help centralize API version management and avoid developer typographical errors when implementing a set of services that all use the same API version.
+
+## Third-Party Extensions
+
+The following are external, third-party extensions that showcase extensibility.
+
+### Custom Version Ranges
+
+https://github.com/purplebricks/PB.ITOps.AspNetCore.Versioning
