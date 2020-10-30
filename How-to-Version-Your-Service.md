@@ -46,7 +46,7 @@ namespace My.Services.V2
 Several API versioning methods are supported out-of-the-box:
 * [Query String Versioning](Versioning-via-the-Query-String) (default)
 * [URL Path Versioning](Versioning-via-the-URL-Path)
-* Header Versioning
+* [Header Versioning](Versioning-by-Header)
 * [Media Type Versioning](Versioning-by-Media-Type)
 
 Multiple methods of API versioning can be supported simultaneously. Use the **ApiVersionReader.Combine** method to compose two or more [IApiVersionReader](API-Version-Reader) together. You can also implement your own method of extracting the requested API version using a custom [IApiVersionReader](API-Version-Reader).
