@@ -9,6 +9,7 @@
   * [Version Interleaving](Version-Interleaving)
   * [Query String Versioning](Versioning-via-the-Query-String)
   * [URL Path Versioning](Versioning-via-the-URL-Path)
+  * [Header Versioning](Versioning-by-Header)
   * [Media Type Versioning](Versioning-by-Media-Type)
   * [Deprecating Versions](Deprecating-a-Service-Version)
   * [Opting Out of Versioning](Opting-Out-of-Versioning)
