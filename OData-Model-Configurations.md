@@ -3,7 +3,7 @@ A model configuration enables OData service authors to apply model setups that a
  ```c#
 public interface IModelConfiguration
 {
-    void Apply( ODataModelBuilder builder, ApiVersion apiVersion );
+    void Apply( ODataModelBuilder builder, ApiVersion apiVersion, string routePrefix );
 }
  ```
 
@@ -40,7 +40,7 @@ public class PersonModelConfiguration : IModelConfiguration
         return person;
     }
 
-    public void Apply( ODataModelBuilder builder, ApiVersion apiVersion )
+    public void Apply( ODataModelBuilder builder, ApiVersion apiVersion, string routePrefix )
     {
         switch ( apiVersion.MajorVersion )
         {
@@ -58,7 +58,7 @@ public class PersonModelConfiguration : IModelConfiguration
 }
 ```
 
- Even through we have a single **Person** object, the EDM associated with the service API version will render the model according the requested API version.
+Even through we have a single **Person** object, the EDM associated with the service API version will render the model according the requested API version.
 
  **~/people(1)?api-version=1.0**
  ```json
