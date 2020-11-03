@@ -145,7 +145,7 @@ public class Person
 
 public class PersonModelConfiguration : IModelConfiguration
 {
-    public void Apply( ODataModelBuilder builder, ApiVersion apiVersion )
+    public void Apply( ODataModelBuilder builder, ApiVersion apiVersion, string routePrefix )
     {
         var person = builder.EntitySet<Person>( "People" ).EntityType;
 
