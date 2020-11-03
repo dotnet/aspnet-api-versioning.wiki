@@ -18,9 +18,8 @@ public class Startup
                 new PersonModelConfiguration()
             }
         };
-        var models = modelBuilder.GetEdmModels();
 
-        configuration.MapVersionedODataRoutes( "odata", "api", models );
+        configuration.MapVersionedODataRoute( "odata", "api", modelBuilder );
         appBuilder.UseWebApi( httpServer );
     }
 }
@@ -32,23 +31,27 @@ public class Startup
 {
     public void ConfigureServices( IServiceCollection services )
     {
-        services.AddMvcCore();
+        services.AddControllers();
         services.AddApiVersioning();
         services.AddOData().EnableApiVersioning();
     }
 
     public void Configure( IApplicationBuilder app )
     {
-        var modelBuilder = new VersionedODataModelBuilder()
-        {
-            ModelConfigurations =
+        app.UseRouting();
+        app.UseEndpoints(
+            endpoints =>
             {
-                new PersonModelConfiguration()
-            }
-        };
-        var models = modelBuilder.GetEdmModels();
-
-        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "api", models  ) );
+                var modelBuilder = new VersionedODataModelBuilder()
+                {
+                    ModelConfigurations =
+                    {
+                        new PersonModelConfiguration()
+                    }
+                };
+                endpoints.MapControllers();
+                endpoints.MapVersionedODataRoute( "odata", "api", modelBuilder );
+            });
     }
 }
  ```
@@ -76,9 +79,9 @@ public class Startup
             modelConfiguration.Apply( modelBuilder, apiVersion );
         }
 
-        var model = modelBuilder.GetEdmModel();
+        var models = new[] { modelBuilder.GetEdmModel() };
 
-        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", model, apiVersion );
+        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", models );
         appBuilder.UseWebApi( httpServer );
     }
 }
@@ -90,24 +93,31 @@ public class Startup
 {
     public void ConfigureServices( IServiceCollection services )
     {
-        services.AddMvcCore();
+        services.AddControllers();
         services.AddApiVersioning();
         services.AddOData().EnableApiVersioning();
     }
 
     public void Configure( IApplicationBuilder app )
     {
-        var modelBuilder = new ODataConventionModelBuilder();
-        var modelConfigurations = new[] { new PersonModelConfiguration() };
-        var apiVersion = new ApiVersion( 1, 0 );
+        app.UseRouting();
+        app.UseEndpoints(
+            endpoints =>
+            {
+                var modelBuilder = new ODataConventionModelBuilder();
+                var modelConfigurations = new[] { new PersonModelConfiguration() };
+                var apiVersion = new ApiVersion( 1, 0 );
 
-        foreach ( var modelConfiguration in modelConfigurations )
-        {
-            modelConfiguration.Apply( modelBuilder, apiVersion );
-        }
+                foreach ( var modelConfiguration in modelConfigurations )
+                {
+                    modelConfiguration.Apply( modelBuilder, apiVersion );
+                }
 
-        var model = modelBuilder.GetEdmModel();
-        app.UseMvc( routes => routes.MapVersionedODataRoute( "odata", "v{version:apiVersion}", model, apiVersion ) );
+                var models = new[] { modelBuilder.GetEdmModel() };
+
+                endpoints.MapControllers();
+                endpoints.MapVersionedODataRoute( "odata", "v{version:apiVersion}", models );
+            });
     }
 }
  ```
@@ -132,9 +142,8 @@ public class Startup
                 new PersonModelConfiguration()
             }
         };
-        var models = modelBuilder.GetEdmModels();
 
-        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", models );
+        configuration.MapVersionedODataRoute( "odata-bypath", "v{apiVersion}", modelBuilder );
         appBuilder.UseWebApi( httpServer );
     }
 }
@@ -146,22 +155,28 @@ public class Startup
 {
     public void ConfigureServices( IServiceCollection services )
     {
-        services.AddMvcCore();
+        services.AddControllers();
         services.AddApiVersioning();
         services.AddOData().EnableApiVersioning();
     }
 
     public void Configure( IApplicationBuilder app )
     {
-        var modelBuilder = new VersionedODataModelBuilder()
-        {
-            ModelConfigurations =
+        app.UseRouting();
+        app.UseEndpoints(
+            endpoints =>
             {
-                new PersonModelConfiguration()
-            }
-        };
-        var models = modelBuilder.GetEdmModels();
-        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", "v{version:apiVersion}", models ) );
+                var modelBuilder = new VersionedODataModelBuilder()
+                {
+                    ModelConfigurations =
+                    {
+                        new PersonModelConfiguration()
+                    }
+                };
+
+                endpoints.MapControllers();
+                endpoints.MapVersionedODataRoute( "odata", "v{version:apiVersion}", modelBuilder );
+            });
     }
 }
  ```
