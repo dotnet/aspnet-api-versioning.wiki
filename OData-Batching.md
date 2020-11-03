@@ -18,12 +18,15 @@ public void Configure( IApplicationBuilder app, VersionedODataModelBuilder model
 {
   app.UseODataBatching();
   app.UseApiVersioning();
-  app.UseMvc(
-    routeBuilder =>
+  app.UseRouting();
+  app.UseEndpoints(
+    endpoints =>
     {
-      var models = modelBuilder.GetEdmModels();
-      Func<ODataBatchHandler> batchHandlerFactory = () => new DefaultODataBatchHandler();
-      routeBuilder.MapVersionedODataRoutes( "odata", "api", models, batchHandlerFactory );
+        var models = modelBuilder.GetEdmModels( "api" );
+        var batchHandler = new DefaultODataBatchHandler();
+
+        endpoints.MapControllers();
+        endpoints.MapVersionedODataRoute( "odata", "api", models, batchHandler );
     } );
 }
 ```
