@@ -16,7 +16,7 @@ public class SwaggerDefaultValues : IOperationFilter
   {
     if ( apiDescription is VersionedApiDescription versionedApiDescription )
     {
-      operation.deprecated = versionedApiDescription.IsDeprecated;
+      operation.deprecated |= versionedApiDescription.IsDeprecated;
     }
 
     if ( operation.parameters == null )
@@ -53,10 +53,8 @@ public class SwaggerDefaultValues : IOperationFilter
   public void Apply( Operation operation, OperationFilterContext context )
   {
     var apiDescription = context.ApiDescription;
-    var apiVersion = apiDescription.GetApiVersion();
-    var model = apiDescription.ActionDescriptor.GetApiVersionModel( Explicit | Implicit );
 
-    operation.Deprecated = model.DeprecatedApiVersions.Contains( apiVersion );
+    operation.Deprecated |= apiDescription.IsDeprecated();
 
     if ( operation.Parameters == null )
     {
