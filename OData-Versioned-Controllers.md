@@ -10,14 +10,14 @@ public class PeopleController : ODataController
   [ODataRoute]
   public async Task<IActionResult> Get() => Ok( new[] { new Person() } );
 
-  // GET ~/people(1)?api-version=[1.0|2.0]
-  [ODataRoute( "({id})" )]
-  public async Task<IActionResult> Get( [FromODataUri] int id ) => Ok( new Person() );
+  // GET ~/people/1?api-version=[1.0|2.0]
+  [ODataRoute( "{key}" )]
+  public async Task<IActionResult> Get( [FromODataUri] int key ) => Ok( new Person() );
 
-  // PATCH ~/people(1)?api-version=2.0
+  // PATCH ~/people/1?api-version=2.0
   [MapToApiVersion( "2.0" )]
-  [ODataRoute( "({id})" )]
-  public async Task<IActionResult> Patch( [FromODataUri] int id, Delta<Person> delta )
+  [ODataRoute( "{key}" )]
+  public async Task<IActionResult> Patch( [FromODataUri] int key, Delta<Person> delta )
   {
       if ( !ModelState.IsValid )
       {
@@ -36,7 +36,7 @@ The PATCH operation is only supported in API version "2.0" of the service. To be
 If you reviewed the **Person** model and configuration example for the **[IModelConfiguration](OData-Model-Configurations)**, you'll know what we configured a single **Person** object with different properties available in different API versions. The default OData model validation does some automatic heavy lifting for us using the defined EDM model. In addition to the other normal validation you might have from **Data Annotations**, the current EDM model will provide further validation. For example, even though the **Person** object has a "Phone" property, it was not defined until API version "3.0".  If you try to send a PATCH like this:
 
 ```http
-PATCH /people(1)?api-version=2.0 HTTP/1.1
+PATCH /people/1?api-version=2.0 HTTP/1.1
 Content-Type: application/json
 Content-Length: 27
 
@@ -62,13 +62,13 @@ public class People2Controller : ODataController
     [ODataRoute]
     public IActionResult Get() => Ok( new[] { new Person() } );
 
-    // GET ~/people(1)?api-version=3.0
-    [ODataRoute( "({key})" )]
-    public IActionResult Get( [FromODataUri] int id ) => Ok( new Person() );
+    // GET ~/people/1?api-version=3.0
+    [ODataRoute( "{key}" )]
+    public IActionResult Get( [FromODataUri] int key ) => Ok( new Person() );
 
-    // PATCH ~/people(1)?api-version=3.0
-    [ODataRoute( "({id})" )]
-    public IActionResult Patch( [FromODataUri] int id, Delta<Person> delta )
+    // PATCH ~/people/1?api-version=3.0
+    [ODataRoute( "{key}" )]
+    public IActionResult Patch( [FromODataUri] int key, Delta<Person> delta )
     {
         if ( !ModelState.IsValid )
         {
