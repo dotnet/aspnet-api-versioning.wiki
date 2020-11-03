@@ -4,10 +4,11 @@ The **VersionedODataModelBuilder** is a builder of builders, which enables creat
 public class VersionedODataModelBuilder
 {
     public Func<ODataModelBuilder> ModelBuilderFactory { get; set; }
-    public Action<ODataModelBuilder, ApiVersion> DefaultModelConfiguration { get; set; }
+    public Action<ODataModelBuilder, ApiVersion, string> DefaultModelConfiguration { get; set; }
     public IList<IModelConfiguration> ModelConfigurations { get; }
     public Action<ODataModelBuilder, IEdmModel> OnModelCreated { get; set; }
-    public virtual IEnumerable<IEdmModel> GetEdmModels();
+    public IEnumerable<IEdmModel> GetEdmModels();
+    public virtual IEnumerable<IEdmModel> GetEdmModels(string routePrefix);
 }
 ```
 
@@ -45,7 +46,7 @@ The **DefaultModelConfiguration** property defines a callback that can be used t
 ```c#
 var modelBuilder = new VersionedODataModelBuilder( configuration )
 {
-    DefaultModelConfiguration = ( builder, apiVersion )
+    DefaultModelConfiguration = ( builder, apiVersion, routePrefix )
     {
         // TODO: default configuration for all models
     }
