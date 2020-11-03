@@ -34,7 +34,7 @@ public void Configure( IApplicationBuilder app )
 A similar configuration may be required for your scenario. For a lengthy discussion on why things must be setup and behave this way, please refer to [Issue #146](../issues/146).
 
 ## ASP.NET Core with OData Routing
-The current support for OData on ASP.NET Core uses the _legacy_ routing system based on **IRouter** and does not support _Endpoint Routing_. To use ASP.NET Core 2.2 or above with OData, you must configure your application to disable _Endpoint Routing_:
+Prior to version 7.4.0, OData on ASP.NET Core uses the _legacy_ routing system based on **IRouter** and does not support _Endpoint Routing_. To use ASP.NET Core 2.2 or above with an OData version less than 7.4.0, you must configure your application to disable _Endpoint Routing_:
 
 ```c#
 services.AddMvc( options => options.EnableEndpointRouting = false );
