@@ -74,6 +74,6 @@ services.AddApiVersioning(
         new QueryStringApiVersionReader(),
         new HeaderApiVersionReader()
         {
-            Headers = { "api-version" }
+            HeaderNames = { "api-version" }
         } ) );
 ```
