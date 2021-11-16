@@ -1,10 +1,15 @@
-Although the API explorers for API versioning provide all of the necessary information, there is select information that Swagger and Swashbuckle will not wire up for you. Fortunately, bridging this gap is really easy to achieve using Swashbuckle's extensibility model. The following are simple **IOperationFilter** implementations that leverage the metadata provided by the corresponding API explorer to fill in these gaps. You can then add this filter to your configuration, according to the platform you're using, with:
+Although the API explorers for API versioning provide all of the necessary information, there is select information that OpenAPI (formerly Swagger) and Swashbuckle will not wire up for you. Fortunately, bridging this gap is really easy to achieve using Swashbuckle's extensibility model. The following are simple **IOperationFilter** implementations that leverage the metadata provided by the corresponding API explorer to fill in these gaps. You can then add this filter to your configuration, according to the platform you're using, with:
 
 ```c#
 swagger.OperationFilter<SwaggerDefaultValues>();
 ```
 
 ## ASP.NET Web API or ASP.NET Web API with OData
+
+Remember to add the necessary references to one or both of the following:
+
+- [API Explorer Extensions for ASP.NET Web API](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Versioning.ApiExplorer) (Microsoft.AspNet.WebApi.Versioning.ApiExplorer)
+- [API Explorer Extensions for ASP.NET Web API with OData](https://www.nuget.org/packages/Microsoft.AspNet.OData.Versioning.ApiExplorer) (Microsoft.AspNet.OData.Versioning.ApiExplorer)
 
 ```c#
 public class SwaggerDefaultValues : IOperationFilter
@@ -44,6 +49,11 @@ public class SwaggerDefaultValues : IOperationFilter
 ```
 
 ## ASP.NET Core or ASP.NET Core with OData
+
+Remember to add the necessary references to one or both of the following:
+
+- [API Explorer Extensions for ASP.NET Core](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer) (Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer)
+- [API Explorer Extensions for ASP.NET Core with OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData.Versioning.ApiExplorer) (Microsoft.AspNetCore.OData.Versioning.ApiExplorer)
 
 ```c#
 using static Microsoft.AspNetCore.Mvc.Versioning.ApiVersionMapping;
