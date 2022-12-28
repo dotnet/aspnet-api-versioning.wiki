@@ -14,8 +14,8 @@ public static class WebApiConfig
     }
 }
 
-[ApiVersion( "1.0" )]
-[RoutePrefix( "people" )]
+[ApiVersion( 1.0 )]
+[RoutePrefix( "People" )]
 public class PeopleController : ApiController
 {
     [Route]
@@ -23,7 +23,7 @@ public class PeopleController : ApiController
 }
 ```
 
-### ASP.NET Web API with OData v4.0
+### ASP.NET Web API with OData
 
 ```c#
 public static class WebApiConfig
@@ -34,41 +34,47 @@ public static class WebApiConfig
 
         var modelBuilder = new VersionedODataModelBuilder( configuration )
         {
-            DefaultModelConfiguration = ( builder, apiVersion ) =>
+            DefaultModelConfiguration = ( builder, apiVersion, routePrefix ) =>
             {
                 builder.EntitySet<Person>( "People" );
             }
         };
-        var models = modelBuilder.GetEdmModels();
 
-        configuration.MapVersionedODataRoutes( "odata", null, models );
+        configuration.MapVersionedODataRoutes( "odata", null, modelBuilder );
         // remaining configuration omitted for brevity
     }
 }
 
-[ApiVersion( "1.0" )]
+[ApiVersion( 1.0 )]
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
 {
+    [EnableQuery]
     [ODataRoute]
     public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
-### ASP.NET Core
+### ASP.NET Core with Minimal APIs
 
 ```c#
-public class Startup
-{
-    public void ConfigureServices( IServiceCollection services )
-    {
-        services.AddMvcCore();
-        services.AddApiVersioning();
-        // remaining configuration omitted for brevity
-    }
-}
+var builder = WebApplication.CreateBuilder( args );
 
-[ApiVersion( "1.0" )]
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning();
+
+var app = builder.Build();
+var people = app.NewVersionedApi();
+
+people.MapGet( "/people", () => new[] { new Person() } ).HasApiVersion( 1.0 );
+
+app.Run();
+```
+
+### ASP.NET Core with MVC (Core)
+
+```c#
+[ApiVersion( 1.0 )]
 [ApiController]
 [Route( "[controller]" )]
 public class PeopleController : ControllerBase
@@ -78,31 +84,47 @@ public class PeopleController : ControllerBase
 }
 ```
 
-### ASP.NET Core with OData v4.0
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning().AddMvc();
+
+var app = builder.Build();
+
+app.MapController();
+app.Run();
+```
+
+### ASP.NET Core with OData
 
 ```c#
-public class Startup
-{
-  public void ConfigureServices( IServiceCollection services )
-  {
-      services.AddMvcCore();
-      services.AddApiVersioning();
-      services.AddOData().EnableApiVersioning();
-      // remaining configuration omitted for brevity
-  }
-
-  public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
-  {
-      var models = modelBuilder.GetEdmModels();
-      app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models  ) );
-  }
-}
-
-[ApiVersion( "1.0" )]
-[ODataRoutePrefix( "People" )]
+[ApiVersion( 1.0 )]
 public class PeopleController : ODataController
 {
-  [ODataRoute]
-  public IHttpActionResult Get() => Ok( new[] { new Person() } );
+    [EnableQuery]
+    public IActionResult Get() => Ok( new[] { new Person() } );
 }
+```
+
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddControllers().AddOData();
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning().AddOData(
+    options =>
+    {
+        options.ModelBuilder.DefaultModelConfiguration = ( builder, apiVersion, routePrefix ) =>
+        {
+            builder.EntitySet<Person>( "People" );
+        };
+        options.AddRouteComponents();
+    } );
+
+var app = builder.Build();
+
+app.MapController();
+app.Run();
 ```
