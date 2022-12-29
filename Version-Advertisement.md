@@ -73,5 +73,6 @@ hello.MapGet( "/api/helloworld", () => "Hello world v2.0!" )
      .HasApiVersion( 2.0 )
      .AdvertisesApiVersion( 1.0 );
 ```
+_Figure 1: a minimal API in 2.0_
 
 When **[ApiVersioningOptions.ReportApiVersions](API-Versioning-Options)** is enabled the controller and _Minimal API_ implementations will both return `api-supported-versions: 1.0, 2.0`.
