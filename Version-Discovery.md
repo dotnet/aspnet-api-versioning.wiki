@@ -4,7 +4,7 @@ To facilitate this need, services should respond with the **api-supported-versio
 
 Reporting API versions is disabled by default. Service authors can enable this behavior by setting the **[ApiVersioningOptions.ReportApiVersions](API-Versioning-Options)** to true.
 
-Service authors might also choose to implement the OPTIONS verb so that clients and tooling can interrogate which API versions their service supports. For example, in ASP.NET Web API this would look like:
+Service authors might also choose to implement the `OPTIONS` method so that clients and tooling can interrogate which API versions their service supports. An example in ASP.NET Web API this would look like:
 
 ```c#
 // OPTIONS ~/api/myservice?api-version=[1.0|2.0|3.0]
