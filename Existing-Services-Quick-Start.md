@@ -2,7 +2,7 @@ While it's great to plan for an API versioning story for your services upfront, 
 
 Unless a service is API version-neutral, existing services have some logical, yet undefined, API version that is not formally declared by the service or known to a client. In order to prevent existing clients from breaking, they must be able to make requests to the original URL without specifying any API version information.
 
-When API versioning is applied, all of the existing services now have an explicit API version on the service side. The initial, default API version is **1.0**, but that can be configured to be a different API version. All existing controller definitions that do not have explicit API version definitions will now be implicitly bound to the default API version. Once a controller has any API version attribution or conventions, it will never be implicitly matched. This enables service authors to permanently sunset API versions over time. Controllers that have an implicit API version can be confusing to service authors; especially, in a team environment. It is recommended that you explicitly apply API versions to all of your existing services when you introduce formal API versioning.
+When API versioning is applied, all of the existing services now have an explicit API version on the service side. The initial, default API version is `1.0`, but that can be configured to be a different API version. All existing controller definitions that do not have explicit API version definitions will now be implicitly bound to the default API version. Once a controller has any API version attribution or conventions, it will never be implicitly matched. This enables service authors to permanently sunset API versions over time. Controllers that have an implicit API version can be confusing to service authors; especially, in a team environment. It is recommended that you explicitly apply API versions to all of your existing services when you introduce formal API versioning.
 
 ### ASP.NET Web API
 
@@ -13,14 +13,14 @@ public static class WebApiConfig
     {
         // allow a client to call you without specifying an api version
         // since we haven't configured it otherwise, the assumed api version will be 1.0
-        configuration.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
+        configuration.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 
         // remaining configuration omitted for brevity
     }
 }
 
-[ApiVersion( "1.0" )] // this attribute isn't required, but it's easier to understand
-[RoutePrefix( "people" )]
+[ApiVersion( 1.0 )] // ← this attribute isn't required, but it's easier to understand
+[RoutePrefix( "People" )]
 public class PeopleController : ApiController
 {
     // GET ~/people
@@ -29,8 +29,8 @@ public class PeopleController : ApiController
     public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 
-[ApiVersion( "2.0" )]
-[RoutePrefix( "people" )]
+[ApiVersion( 2.0 )]
+[RoutePrefix( "People" )]
 public class People2Controller : ApiController
 {
     // GET ~/people?api-version=2.0
@@ -39,7 +39,7 @@ public class People2Controller : ApiController
 }
 ```
 
-### ASP.NET Web API with OData v4.0
+### ASP.NET Web API with OData
 
 ```c#
 public static class WebApiConfig
@@ -48,62 +48,71 @@ public static class WebApiConfig
     {
         // allow a client to call you without specifying an api version
         // since we haven't configured it otherwise, the assumed api version will be 1.0
-        configuration.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
+        configuration.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 
         var modelBuilder = new VersionedODataModelBuilder( configuration )
         {
-            DefaultModelConfiguration = ( builder, apiVersion ) =>
+            DefaultModelConfiguration = ( builder, apiVersion, routePrefix ) =>
             {
                 builder.EntitySet<Person>( "People" );
             }
         };
-        var models = modelBuilder.GetEdmModels();
 
-        configuration.MapVersionedODataRoutes( "odata", null, models );
+        configuration.MapVersionedODataRoutes( "odata", null, modelBuilder );
 
         // remaining configuration omitted for brevity
     }
 }
 
-[ApiVersion( "1.0" )] // this attribute isn't required, but it's easier to understand
+[ApiVersion( 1.0 )] // ← this attribute isn't required, but it's easier to understand
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
 {
     // GET ~/people
     // GET ~/people?api-version=1.0
+    [EnableQuery]
     [ODataRoute]
     public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ControllerName( "People" )]
 [ODataRoutePrefix( "People" )]
 public class People2Controller : ODataController
 {
     // GET ~/people?api-version=2.0
+    [EnableQuery]
     [ODataRoute]
     public IHttpActionResult Get() => Ok( new[] { new Person() } );
 }
 ```
 
-### ASP.NET Core
+### ASP.NET Core with Minimal APIs
 
 ```c#
-public class Startup
-{
-    public void ConfigureServices( IServiceCollection services )
-    {
-        services.AddMvc();
+var builder = WebApplication.CreateBuilder( args );
 
-        // allow a client to call you without specifying an api version
-        // since we haven't configured it otherwise, the assumed api version will be 1.0
-        services.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
+builder.Services.AddProblemDetails();
 
-        // remaining configuration omitted for brevity
-    }
-}
+// allow a client to call you without specifying an api version
+// since we haven't configured it otherwise, the assumed api version will be 1.0
+builder.Services.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
+        
+var app = builder.Build();
+var people = app.NewVersionedApi();
+var v1 = people.MapGroup( "/people" ).HasApiVersion( 1.0 );
+var v2 = people.MapGroup( "/people" ).HasApiVersion( 2.0 );
 
-[ApiVersion( "1.0" )] // this attribute isn't required, but it's easier to understand
+v1.MapGet( "/", () => new[] { new Person() } );
+v2.MapGet( "/", () => new[] { new Person() } );
+
+app.Run();
+```
+
+### ASP.NET Core with MVC (Core)
+
+```c#
+[ApiVersion( 1.0 )] // ← this attribute isn't required, but it's easier to understand
 [ApiController]
 [Route( "[controller]" )]
 public class PeopleController : ControllerBase
@@ -112,9 +121,9 @@ public class PeopleController : ControllerBase
     public IActionResult Get() => Ok( new[] { new Person() } );
 }
 
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ApiController]
-[Route( "people" )]
+[Route( "People" )]
 public class People2Controller : ControllerBase
 {
     [HttpGet]
@@ -122,47 +131,66 @@ public class People2Controller : ControllerBase
 }
 ```
 
-### ASP.NET Core with OData v4.0
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
+
+// allow a client to call you without specifying an api version
+// since we haven't configured it otherwise, the assumed api version will be 1.0
+builder.Services.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true )
+                .AddMvc();
+        
+var app = builder.Build();
+
+app.MapController();
+app.Run();
+```
+
+### ASP.NET Core with OData
 
 ```c#
-public class Startup
-{
-    public void ConfigureServices( IServiceCollection services )
-    {
-        services.AddMvc();
-
-        // allow a client to call you without specifying an api version
-        // since we haven't configured it otherwise, the assumed api version will be 1.0
-        services.AddApiVersioning( o => o.AssumeDefaultVersionWhenUnspecified = true );
-        services.AddOData().EnableApiVersioning();
-
-        // remaining configuration omitted for brevity
-    }
-
-    public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
-    {
-        var models = modelBuilder.GetEdmModels();
-        app.UseMvc( routes => routes.MapVersionedODataRoutes( "odata", null, models  ) );
-    }
-}
-
-[ApiVersion( "1.0" )] // this attribute isn't required, but it's easier to understand
-[ODataRoutePrefix( "People" )]
+[ApiVersion( 1.0 )] // ← this attribute isn't required, but it's easier to understand
 public class PeopleController : ODataController
 {
     // GET ~/people
     // GET ~/people?api-version=1.0
-    [ODataRoute]
+    [EnableQuery]
     public IActionResult Get() => Ok( new[] { new Person() } );
 }
 
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ControllerName( "People" )]
-[ODataRoutePrefix( "People" )]
 public class People2Controller : ODataController
 {
     // GET ~/people?api-version=2.0
-    [ODataRoute]
+    [EnableQuery]
     public IActionResult Get() => Ok( new[] { new Person() } );
 }
+```
+
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddControllers().AddOData();
+builder.Services.AddProblemDetails();
+
+// allow a client to call you without specifying an api version
+// since we haven't configured it otherwise, the assumed api version will be 1.0
+builder.Services
+       .AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true )
+       .AddOData( options =>
+        {
+            options.ModelBuilder.DefaultModelConfiguration = ( builder, apiVersion, routePrefix ) =>
+            {
+                builder.EntitySet<Person>( "People" );
+            };
+            options.AddRouteComponents();
+        } );
+
+var app = builder.Build();
+
+app.MapController();
+app.Run();
 ```
