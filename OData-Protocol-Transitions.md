@@ -5,13 +5,13 @@ The particulars and limitations of protocol transition only apply to ASP.NET Web
 Consider the following partial ASP.NET Web API controllers implementations:
 
 ```c#
-[ApiVersion( "1.0" )]
+[ApiVersion( 1.0 )]
 public class OrdersController : ApiController
 {
     public IHttpActionResult Get() => Ok();
 }
 
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ControllerName( "Orders" )]
 [ODataRoutePrefix( "Orders" )]
 public class Orders2Controller : ODataController
@@ -20,7 +20,7 @@ public class Orders2Controller : ODataController
     public IHttpActionResult Get() => Ok();
 }
 
-[ApiVersion( "3.0" )]
+[ApiVersion( 3.0 )]
 [ControllerName( "Orders" )]
 public class Orders3Controller : ApiController
 {
@@ -45,10 +45,9 @@ var modelBuilder = new VersionedODataModelBuilder( config )
 {
     ModelConfigurations = { new OrderModelConfiguration() }
 };
-var models = modelBuilder.GetEdmModels();
 
-config.MapVersionedODataRoutes( "odata", "api", models );
+config.MapVersionedODataRoutes( "odata", "api", modelBuilder );
 config.Routes.MapHttpRoute( "orders", "api/{controller}/{id}", new { id = Optional } );
 ```
 
-You can see a complete end-to-end implementation of this scenario in the [advanced OData Web API sample](../tree/master/samples/webapi/AdvancedODataWebApiSample).
+You can see a complete end-to-end implementation of this scenario in the [advanced OData Web API sample](../tree/main/examples/AspNet/OData/AdvancedODataWebApiExample).
