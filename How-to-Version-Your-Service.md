@@ -13,6 +13,7 @@ The following table outlines the various supported routing methods:
 | Attribute-based routing                        | Yes       |
 | Convention-based routing                       | Yes       |
 | Attribute and convention-based routing (mixed) | Yes*      |
+
 _\* Due to limitations in the routing infrastructure in ASP.NET Web API, API versioning is not guaranteed to work for controllers that define both attribute and convention-based routes for the same route_
 
 ## Naming and Collation
