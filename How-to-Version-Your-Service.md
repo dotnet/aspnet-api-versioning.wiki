@@ -83,7 +83,7 @@ public interface IControllerNameConvention
 
 ### Default
 
-`ControllerNameConvention.Default` provides the default configuration which extends the original convention to have the form: `<Name><#>Controller`. This means that if you already have a `HelloWorldController`, you can now have a `HelloWorld2Controller` and `HelloWorld3Controller`. Each type name removes the `Controller` suffix as well as any trailing numbers. All of these controllers would end up named and grouped `HelloWorld`.
+`ControllerNameConvention.Default` provides the default configuration which extends the original convention to have the form: `[Name][#]Controller`. This means that if you already have a `HelloWorldController`, you can now have a `HelloWorld2Controller` and `HelloWorld3Controller`. Each type name removes the `Controller` suffix as well as any trailing numbers. All of these controllers would end up named and grouped `HelloWorld`.
 
 ### Original
 
