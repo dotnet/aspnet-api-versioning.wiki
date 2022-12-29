@@ -97,7 +97,7 @@ builder.Services.AddApiVersioning().AddMvc();
 
 var app = builder.Build();
 
-app.MapController();
+app.MapControllers();
 app.Run();
 ```
 
@@ -129,6 +129,6 @@ builder.Services.AddApiVersioning().AddOData(
 
 var app = builder.Build();
 
-app.MapController();
+app.MapControllers();
 app.Run();
 ```
