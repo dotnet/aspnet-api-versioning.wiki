@@ -69,7 +69,7 @@ _Figure 1: the controller-based API in 1.0_
 ```c#
 var hello = app.NewVersionedApi();
 
-hello.MapGet( "/api/helloworld", () => "Hello world!" )
+hello.MapGet( "/api/helloworld", () => "Hello world v2.0!" )
      .HasApiVersion( 2.0 )
      .AdvertisesApiVersion( 1.0 );
 ```
