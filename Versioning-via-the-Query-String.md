@@ -1,6 +1,7 @@
-The initial version of a controller may not have any API version attribution and will implicitly become the configured default API version. The default configuration uses the value **1.0**.
+The initial version of a controller may not have any API version attribution and will implicitly become the configured default API version. The default configuration uses the value `1.0`.
 
 ### ASP.NET Web API
+
 ```c#
 [RoutePrefix( "api/helloworld" )]
 public class HelloWorldController : ApiController
@@ -10,7 +11,8 @@ public class HelloWorldController : ApiController
 }
 ```
 
-### ASP.NET Web API and OData v4.0
+### ASP.NET Web API and OData
+
 ```c#
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
@@ -21,10 +23,11 @@ public class PeopleController : ODataController
 }
 ```
 
-### ASP.NET Core
+### ASP.NET Core with MVC (Core)
+
 ```c#
 [ApiController]
-[Route( "api/helloworld" )]
+[Route( "api/[controller]" )]
 public class HelloWorldController : ControllerBase
 {
     [HttpGet]
@@ -32,11 +35,23 @@ public class HelloWorldController : ControllerBase
 }
 ```
 
-To create the next version of the controller, you can choose to create a new controller with the same route, but decorated it as API version 2.0. For example:
+### ASP.NET Core and OData
+
+```c#
+public class PeopleController : ODataController
+{
+    [HttpGet]
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+}
+```
+
+To create the next version of the controller, you can choose to create a new controller with the same route, but decorated it as API version `2.0`. For example:
 
 ### ASP.NET Web API
+
 ```c#
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [RoutePrefix( "api/helloworld" )]
 public class HelloWorldController : ApiController
 {
@@ -45,9 +60,10 @@ public class HelloWorldController : ApiController
 }
 ```
 
-### ASP.NET Web API and OData v4.0
+### ASP.NET Web API and OData
+
 ```c#
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ControllerName( "People" )]
 [ODataRoutePrefix( "People" )]
 public class People2Controller : ODataController
@@ -58,9 +74,10 @@ public class People2Controller : ODataController
 }
 ```
 
-### ASP.NET Core
+### ASP.NET Core with MVC (Core)
+
 ```c#
-[ApiVersion( "2.0" )]
+[ApiVersion( 2.0 )]
 [ApiController]
 [Route( "api/helloworld" )]
 public class HelloWorld2Controller : ControllerBase
@@ -68,6 +85,38 @@ public class HelloWorld2Controller : ControllerBase
     [HttpGet]
     public string Get() => "Hello world!";
 }
+```
+
+### ASP.NET Core and OData
+
+```c#
+[ApiVersion( 2.0 )]
+[ControllerName( "People" )]
+public class People2Controller : ODataController
+{
+    [HttpGet]
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+}
+```
+
+### ASP.NET Core with Minimal APIs
+
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning();
+
+var app = builder.Build();
+var hello = app.NewVersionedApi();
+var v1 = hello.MapGroup( "/helloworld" ).HasApiVersion( 1.0 );
+var v2 = hello.MapGroup( "/helloworld" ).HasApiVersion( 2.0 );
+
+v1.MapGet( "/", () => "Hello world!" );
+v2.MapGet( "/", () => "Hello world!" );
+
+app.Run();
 ```
 
 The effect of this attribution is that the following requests match different controller implementations:
