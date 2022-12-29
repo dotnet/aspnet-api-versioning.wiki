@@ -1,24 +1,43 @@
 API versions do not have to be split across different controller classes.  A service author might choose to have a controller implement multiple API versions simultaneously. Controller actions can subsequently be mapped to specific API versions. This approach is useful for small version differences, but should be used sparingly to prevent developer confusion and complicate code maintenance. For example:
 
 ### ASP.NET Web API
+
 ```c#
-[ApiVersion( "2.0" )]
-[ApiVersion( "3.0" )]
+[ApiVersion( 1.0 )]
+[RoutePrefix( "api/helloworld" )]
+public class HelloWorldController : ApiController
+{
+    [Route]
+    public string Get() => "Hello world v1.0!";
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
 [RoutePrefix( "api/helloworld" )]
 public class HelloWorld2Controller : ApiController
 {
     [Route]
     public string Get() => "Hello world v2.0!";
 
-    [Route, MapToApiVersion( "3.0" )]
+    [Route, MapToApiVersion( 3.0 )]
     public string GetV3() => "Hello world v3.0!";
 }
 ```
 
-### ASP.NET Web API and OData v4.0
+### ASP.NET Web API and OData
+
 ```c#
-[ApiVersion( "2.0" )]
-[ApiVersion( "3.0" )]
+[ApiVersion( 1.0 )]
+[ODataRoutePrefix( "People" )]
+public class PeopleController : ODataController
+{
+    [ODataRoute]
+    public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
 [ControllerName( "People" )]
 [ODataRoutePrefix( "People" )]
 public class People2Controller : ODataController
@@ -27,16 +46,26 @@ public class People2Controller : ODataController
     public IHttpActionResult Get( ODataQueryOptions<Person> options ) =>
         Ok( new[]{ new Person() } );
 
-    [ODataRoute, MapToApiVersion( "3.0" )]
+    [ODataRoute, MapToApiVersion( 3.0 )]
     public IHttpActionResult GetV3( ODataQueryOptions<Person> options ) =>
         Ok( new[]{ new Person() } );
 }
 ```
 
-### ASP.NET Core
+### ASP.NET Core with MVC (Core)
+
 ```c#
-[ApiVersion( "2.0" )]
-[ApiVersion( "3.0" )]
+[ApiVersion( 1.0 )]
+[ApiController]
+[Route( "api/[controller]" )]
+public class HelloWorldController : ControllerBase
+{
+    [HttpGet]
+    public string Get() => "Hello world v1.0!";
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
 [ApiController]
 [Route( "api/helloworld" )]
 public class HelloWorld2Controller : ControllerBase
@@ -44,9 +73,55 @@ public class HelloWorld2Controller : ControllerBase
     [HttpGet]
     public string Get() => "Hello world v2.0!";
 
-    [HttpGet, MapToApiVersion( "3.0" )]
+    [HttpGet, MapToApiVersion( 3.0 )]
     public string GetV3() => "Hello world v3.0!";
 }
+```
+
+### ASP.NET Core and OData
+
+```c#
+[ApiVersion( 1.0 )]
+public class PeopleController : ODataController
+{
+    public IActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
+[ControllerName( "People" )]
+public class People2Controller : ODataController
+{
+    public IActionResult Get( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+
+    [MapToApiVersion( 3.0 )]
+    public IActionResult GetV3( ODataQueryOptions<Person> options ) =>
+        Ok( new[]{ new Person() } );
+}
+```
+
+### ASP.NET Core with Minimal APIs
+
+```c#
+var builder = WebApplication.CreateBuilder( args );
+
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning();
+
+var app = builder.Build();
+var hello = app.NewVersionedApi();
+var v1 = hello.MapGroup( "/helloworld" ).HasApiVersion( 1.0 );
+var v2_v3 = hello.MapGroup( "/helloworld" )
+                 .HasApiVersion( 2.0 )
+                 .HasApiVersion( 3.0 );
+
+v1.MapGet( "/", () => "Hello world v1.0!" );
+v2_v3.MapGet( "/", () => "Hello world v2.0!" ).MapToApiVersion( 2.0 );
+v2_v3.MapGet( "/", () => "Hello world v3.0!" ).MapToApiVersion( 3.0 );
+
+app.Run();
 ```
 
 Although not illustrated in this example, it’s important to note that different versions of a service action might have different return values. The effect of the API versioning attribution is that the following requests match different controller and action implementations:
