@@ -13,7 +13,7 @@
   * [Header Versioning](Versioning-by-Header)
   * [Media Type Versioning](Versioning-by-Media-Type)
   * [Deprecating Versions](Deprecating-a-Service-Version)
-  * [Version-Neutral](Opting-Out-of-Versioning)
+  * [Version-Neutral](Version-Neutral)
   * [Version Advertisement](Version-Advertisement)
   * [Version Information](Accessing-Version-Information)
   * [Existing Services](Existing-Services)
