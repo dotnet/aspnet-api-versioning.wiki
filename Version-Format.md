@@ -9,6 +9,8 @@ A version group has the format of *YYYY-MM-DD*.  This component can be used in y
 ## Requesting a Version of a Service
 By default, clients must explicitly request the version of a service via the **api-version** query string parameter or URL path segment per the [Microsoft REST Guidelines for versioning](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#12-versioning). It is possible to customize this behavior for legacy and other non-compliant services, which will be covered in the **Advanced Versioning** topic.
 
+>When versioning by URL segment, the `v` prefix is neither required nor part of the API version.
+
 ## Versioning Examples
 The following outlines examples of various service version formats:
 * /api/foo?api-version=1.0
