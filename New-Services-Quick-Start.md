@@ -13,7 +13,9 @@ public static class WebApiConfig
         // remaining configuration omitted for brevity
     }
 }
+```
 
+```c#
 [ApiVersion( 1.0 )]
 [RoutePrefix( "People" )]
 public class PeopleController : ApiController
@@ -44,7 +46,9 @@ public static class WebApiConfig
         // remaining configuration omitted for brevity
     }
 }
+```
 
+```c#
 [ApiVersion( 1.0 )]
 [ODataRoutePrefix( "People" )]
 public class PeopleController : ODataController
