@@ -94,13 +94,13 @@ public interface IControllerNameConvention
 
 ### Attribute
 
-If you do not want to rely on a convention, you can explicitly provide a name using the `ControllerNameAttribute`. The name provided will be used verbatim for the `[controller]` token, the controller name, and for grouping.
+If you do not want to rely on a convention, you can explicitly provide a name using the `ControllerNameAttribute`. The name provided will be used verbatim for the `[controller]` token, the controller name, and for grouping. This attribute is particularly useful with OData because the name of the controller must also exactly match the name of the associated entity set.
 
 ```c#
 [ApiVersion( 2.0 )]
 [ControllerName( "HelloWorld" )]
 [Route( "[controller]" )]
-public class HelloWorld2Controller : Controller
+public class HelloWorld2Controller : ControllerBase
 {
     [HttpGet]
     public string Get() => "Hello world v2.0!";
