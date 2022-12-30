@@ -1,19 +1,16 @@
-The `ApiVersioningOptions` class allows you to configure, customize, and extend the default behaviors when you add API versioning to your application.  The configuration options are specified by providing a callback to the `AddApiVersioning` method.
+The API Versioning options allows you to configure, customize, and extend the default behaviors when you add API versioning to your application.
 
-```c#
-services.AddApiVersioning( options => { /* configure options */ } );
-```
+`ApiVersioningOptions` has the following configuration settings:
 
-The `ApiVersioningOptions` class has the following configuration settings:
-* [ApiVersionReader](API-Version-Reader)
-* [ApiVersionSelector](API-Version-Selector)
-* DefaultApiVersion
-* AssumeDefaultVersionWhenUnspecified
-* ReportApiVersions
-* [Policies](Versioning-Policies)
-* [Conventions](API-Version-Conventions)<sup>1</sup>
-* RouteConstraintName
-* UnsupportedApiVersionStatusCode
+- [ApiVersionReader](API-Version-Reader)
+- [ApiVersionSelector](API-Version-Selector)
+- [DefaultApiVersion](#default-api-version)
+- [AssumeDefaultVersionWhenUnspecified](#assume-default-version-when-unspecified)
+- [ReportApiVersions](#report-api-versions)
+- [Policies](Versioning-Policies)
+- [Conventions](API-Version-Conventions)<sup>1</sup>
+- [RouteConstraintName](#route-constraint-name)
+- [UnsupportedApiVersionStatusCode](#unsupported-api-version-status-code)
 
 ><sub>1: This member is on `MvcApiVersioningOptions` in ASP.NET Core because _Minimal APIs_ do not require it</sub>
 
