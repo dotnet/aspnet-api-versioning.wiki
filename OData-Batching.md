@@ -1,32 +1,21 @@
 OData batch operations are meant to execute the same way that other requests do; however, there may be some minor, but crucial differences required in the setup configuration depending on your target platform.
 
-## ASP.NET Core and OData v4.0
-OData batch operations are facilitated by the OData batching middleware in ASP.NET Core. API Versioning also has its own middleware that is automatically registered for you. When combining API Versioning and OData batching, the order of middleware registration becomes important. In order for OData batching to work properly, automatic middleware registration for API Versioning must be disabled and imperatively registered at the appropriate time.
+## ASP.NET Core and OData
 
-### Step 1
-Disable automatic registration of the API Versioning middleware.
+OData batch operations are facilitated by the OData batching middleware in ASP.NET Core. The built-in OData middleware only allows a single `ODataBatchHandler` and cannot be extended. In theory, there should only be a single `ODataBatchHandler` for the entire application, but there is no guarantee that is what a developer has done or wants. API Versioning, therefore, provides alternate OData batch middleware that allows a version-specific `ODataBatchHandler` if that is what you have configured. Additionally, API Versioning always registers a default `ODataBatchHandler` in `AddRouteComponents` so you don't have to, which is something OData does **not** do by default.
 
 ```c#
-services.AddApiVersioning( options => options.RegisterMiddleware = false );
-```
+var builder = WebApplication.CreateBuilder( args );
 
-### Step 2
-Register the API Versioning middleware after the OData batching middleware.
+builder.Services.AddControllers().AddOData();
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning()
+                .AddOData( options => options.AddRouteComponents( "api" ) );
 
-```c#
-public void Configure( IApplicationBuilder app, VersionedODataModelBuilder modelBuilder )
-{
-  app.UseODataBatching();
-  app.UseApiVersioning();
-  app.UseRouting();
-  app.UseEndpoints(
-    endpoints =>
-    {
-        var models = modelBuilder.GetEdmModels( "api" );
-        var batchHandler = new DefaultODataBatchHandler();
+var app = builder.Build();
 
-        endpoints.MapControllers();
-        endpoints.MapVersionedODataRoute( "odata", "api", models, batchHandler );
-    } );
-}
+app.UseVersionedODataBatching();
+app.UseRouting()
+app.UseEndpoints( endpoints => endpoints.MapControllers() );
+app.Run();
 ```
