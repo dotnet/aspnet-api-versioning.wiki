@@ -41,8 +41,8 @@
 - [FAQ](FAQ)
 - Examples
   - ASP.NET
-    - [Web API](../tree/main/examples/AspNet/WebAPI)
+    - [Web API](../tree/main/examples/AspNet/WebApi)
     - [OData](../tree/main/examples/AspNet/OData)
   - ASP.NET Core
-    - [Web API](../tree/main/examples/AspNetCore/WebAPI)
+    - [Web API](../tree/main/examples/AspNetCore/WebApi)
     - [OData](../tree/main/examples/AspNetCore/OData)
