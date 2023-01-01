@@ -17,10 +17,10 @@ Model substitution supports the following features:
   * Defined on the original .NET type (ex: class or structure)
   * Defined on the original .NET type property
 * Action parameters
-* IEnumerable\<T\> response types
-* SingleResult\<T\> response types
-* ODataValue\<T\> response types
-* Delta\<T\> parameters
+* `IEnumerable<T>` response types
+* `SingleResult<T>` response types
+* `ODataValue<T>` response types
+* `Delta<T>` parameters
 
 The OData API Explorer generates substitution types using the **IModelTypeBuilder**.
 
@@ -41,7 +41,13 @@ public interface IModelTypeBuilder
 }
 ```
 
-The default **IModelTypeBuilder** can only be changed by extending or replacing the **ODataApiExplorer**. For examples of model substitution at work, review the OData Swagger sample projects:
+## Partial OData
 
-* [ASP.NET Web API for OData with Swagger](../tree/master/samples/webapi/SwaggerODataWebApiSample)
-* [ASP.NET Core for OData with Swagger](../tree/master/samples/aspnetcore/SwaggerODataSample)
+The `DefaultModelTypeBuilder` does **not** enable support for ad hoc models using using only part of the OData stack. This is the default behavior because without an EDM and the OData response writers, no filtering of model members is performed. This mostly likely means that you have a different model per API version, which would negate the usefulness of model substitution.
+
+If you have a way to filter you models to match what you have configured in an ad hoc EDM, you can re-enable model substitution by re-registering `IModelTypeBuilder` with `new DefaultModelTypeBuilder(includeAdHocModels: true)`.
+
+## Example Projects
+
+- [ASP.NET Web API with OData and OpenAPI](../tree/main/examples/AspNet/OData/OpenApiODataWebApiExample)
+- [ASP.NET Core with OData and OpenAPI](../tree/main/examples/AspNetCore/OData/ODataOpenApiExample)
