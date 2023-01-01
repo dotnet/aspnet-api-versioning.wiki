@@ -1,14 +1,14 @@
-OData query option conventions allow you to specify information for your OData services without having to rely solely on .NET attributes. There are a number of reasons why you might uses these conventions. The most common reasons are:
+ query option conventions allow you to specify information for your OData services without having to rely solely on .NET attributes. There are a number of reasons why you might uses these conventions. The most common reasons are:
 
-* Centralized management and application of all OData query options
-* Define OData query options that cannot be expressed with any OData query attributes
-* Apply OData query options to services defined by controllers in external .NET assemblies
+- Centralized management and application of all OData query options
+- Define OData query options that cannot be expressed with any OData query attributes
+- Apply OData query options to services defined by controllers in external .NET assemblies
 
-The parameter names generated are based on the name of the OData query option and the configuration of the **ODataUriResolver**. OData supports query options without the system `$` prefix. This is enabled or disabled by the `ODataUriResolver.EnableNoDollarQueryOptions` property.
+The parameter names generated are based on the name of the OData query option and the configuration of the `ODataUriResolver`. OData supports query options without the system `$` prefix. This is enabled or disabled by the `ODataUriResolver.EnableNoDollarQueryOptions` property.
 
 ## Attribute Model
 
-The attribute model relies on _Model Bound_ attributes and the **EnableQueryAttribute**. The **EnableQueryAttribute** indicates options that cannot otherwise be set such as `MaxTop`, `MaxSkip`, allowed functions, and so on. Consider the following model and controller definitions.
+The attribute model relies on _Model Bound_ settings attributes and the `EnableQueryAttribute`. The `EnableQueryAttribute` indicates API-specific options that might be too restrictive or unapplicable to specific models. Consider the following model and controller definitions.
 
 ```c#
 using System;
@@ -30,19 +30,18 @@ public class Order
 ### ASP.NET Web API with OData
 
 ```c#
+using Asp.Versioning;
+using Asp.Versioning.OData;
 using Microsoft.AspNet.OData;
 using Microsoft.AspNet.OData.Routing;
 using Microsoft.Web.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web.Http;
 using System.Web.Http.Description;
 using static Microsoft.AspNet.OData.Query.AllowedQueryOptions;
 using static System.Net.HttpStatusCode;
 using static System.DateTime;
 
-[ApiVersion( "1.0" )]
+[ApiVersion( 1.0 )]
 [ODataRoutePrefix( "Orders" )]
 public class OrdersController : ODataController
 {
@@ -62,7 +61,7 @@ public class OrdersController : ODataController
       return orders.AsQueryable();
     }
 
-    [ODataRoute( "({key})" )]
+    [ODataRoute( "{key}" )]
     [Produces( "application/json" )]
     [ProducesResponseType( typeof( Order ), Status200OK )]
     [ProducesResponseType( Status404NotFound )]
@@ -78,21 +77,19 @@ public class OrdersController : ODataController
 ### ASP.NET Core with OData
 
 ```c#
-using Microsoft.AspNet.OData;
-using Microsoft.AspNet.OData.Routing;
+using Asp.Versioning;
+using Asp.Versioning.OData;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using static Microsoft.AspNet.OData.Query.AllowedQueryOptions;
+using Microsoft.AspNetCore.OData.Query;
+using Microsoft.AspNetCore.OData.Results;
+using Microsoft.AspNetCore.OData.Routing.Controllers;
 using static Microsoft.AspNetCore.Http.StatusCodes;
+using static Microsoft.AspNetCore.OData.Query.AllowedQueryOptions;
 using static System.DateTime;
 
-[ApiVersion( "1.0" )]
-[ODataRoutePrefix( "Orders" )]
+[ApiVersion( 1.0 )]
 public class OrdersController : ODataController
 {
-    [ODataRoute]
     [Produces( "application/json" )]
     [ProducesResponseType( typeof( ODataValue<IEnumerable<Order>> ), Status200OK )]
     [EnableQuery( MaxTop = 100, AllowedQueryOptions = Select | Top | Skip | Count )]
@@ -108,7 +105,6 @@ public class OrdersController : ODataController
       return orders.AsQueryable();
     }
 
-    [ODataRoute( "({key})" )]
     [Produces( "application/json" )]
     [ProducesResponseType( typeof( Order ), Status200OK )]
     [ProducesResponseType( Status404NotFound )]
@@ -131,7 +127,7 @@ The OData API Explorer will discover and add add the following parameters for an
 
 ## Convention Model
 
-The convention model relies on _Model Bound_ attributes and the new _Query Option_ conventions. The query option conventions configure options that cannot otherwise be set such as `MaxTop`, `MaxSkip`, allowed functions, and so on. Consider the following model and controller definitions.
+The convention model relies on _Model Bound_ settings via the fluent API of the `ODataModelBuilder`and the `EnableQueryAttribute`. The `EnableQueryAttribute` indicates API-specific options that might be too restrictive or unapplicable to specific models. Consider the following model and controller definitions.
 
 ```c#
 public class Person
@@ -183,12 +179,11 @@ public class PersonModelConfiguration : IModelConfiguration
 ### ASP.NET Web API with OData
 
 ```c#
+using Asp.Versioning;
+using Asp.Versioning.OData;
 using Microsoft.AspNet.OData;
 using Microsoft.AspNet.OData.Routing;
 using Microsoft.Web.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web.Http;
 using System.Web.Http.Description;
 using static Microsoft.AspNet.OData.Query.AllowedQueryOptions;
@@ -277,14 +272,14 @@ public class PeopleController : ODataController
 ### ASP.NET Core with OData
 
 ```c#
-using Microsoft.AspNet.OData;
-using Microsoft.AspNet.OData.Routing;
+using Asp.Versioning;
+using Asp.Versioning.OData;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using static Microsoft.AspNet.OData.Query.AllowedQueryOptions;
+using Microsoft.AspNetCore.OData.Query;
+using Microsoft.AspNetCore.OData.Results;
+using Microsoft.AspNetCore.OData.Routing.Controllers;
 using static Microsoft.AspNetCore.Http.StatusCodes;
+using static Microsoft.AspNetCore.OData.Query.AllowedQueryOptions;
 using static System.DateTime;
 
 public class PeopleController : ODataController
@@ -374,23 +369,23 @@ public class PeopleController : ODataController
 ```
 
 ### Conventions
-OData does not provide a mechanism to express some OData query options by convention; for example `MaxTop`. These conventions, however, can be expressed in the OData API Explorer options:
+
+If you only define OData query options imperatively using `ODataQuerySettings` and `ODataValidationSettings`, then there are no attributes or Entity Data Model (EDM) data annotations to explore the query options from. In this scenario, you can use the conventions in the API Explorer extensions to document any query option setting that can be defined by `ODataQuerySettings` or `ODataValidationSettings`.
 
 ```c#
-using static Microsoft.AspNet.OData.Query.AllowedQueryOptions;
-
 .AddODataApiExplorer( options =>
 {
     var queryOptions = options.QueryOptions;
 
-    // configure query options (which cannot otherwise be configured by OData conventions)
     queryOptions.Controller<V2.PeopleController>()
                 .Action( c => c.Get( default( ODataQueryOptions<Person> ) ) )
-                    .Allow( Skip | Count ).AllowTop( 100 );
+                    .Allow( Skip | Count )
+                    .AllowTop( 100 );
 
     queryOptions.Controller<V3.PeopleController>()
                 .Action( c => c.Get( default( ODataQueryOptions<Person> ) ) )
-                    .Allow( Skip | Count ).AllowTop( 100 );
+                    .Allow( Skip | Count )
+                    .AllowTop( 100 );
 } );
 ```
 
@@ -405,7 +400,7 @@ The OData API Explorer will discover and add add the following parameters for an
 
 ### Parameter Descriptions
 
-While each OData query option has a default provided description, the description can be changed by providing a custom description. Descriptions are generated by the **IODataQueryOptionDescriptionProvider**:
+While each OData query option has a default provided description, the description can be changed by providing a custom description. Descriptions are generated by the `IODataQueryOptionDescriptionProvider`:
 
 ```c#
 public interface IODataQueryOptionDescriptionProvider
@@ -416,32 +411,87 @@ public interface IODataQueryOptionDescriptionProvider
 }
 ```
 
->Note: Although **AllowedQueryOptions** is a bitwise enumeration, only a single query option value is ever passed
+>Note: Although `AllowedQueryOptions` is a bitwise enumeration, only a single query option value is ever passed
 
-You can change the default description by implementing your own **IODataQueryOptionDescriptionProvider** or extending the built-in **DefaultODataQueryOptionDescriptionProvider**. The implementation is updated in the OData API Explorer options using:
+You can change the default description by implementing your own `IODataQueryOptionDescriptionProvider` or extending the built-in `DefaultODataQueryOptionDescriptionProvider`. The implementation is updated in the OData API Explorer options using:
 
 ```c#
-.AddODataApiExplorer( options =>
-{
-    var queryOptions = options.QueryOptions;
-    queryOptions.DescriptionProvider = new MyODataQueryOptionDescriptionProvider();
-} );
+AddODataApiExplorer( options => options.QueryOptions.DescriptionProvider = new MyQueryOptionDescriptor() );
 ```
 
 ### Custom Conventions
 
-You can also define custom conventions via the **IODataQueryOptionsConvention** interface and add them to the builder:
+You can also define custom conventions via the `IODataQueryOptionsConvention` interface and add them to the builder:
 
 ```c#
 public interface IODataQueryOptionsConvention
-
+{
     void ApplyTo( ApiDescription apiDescription );
 }
 ```
 
 ```c#
-.AddODataApiExplorer( options =>
-{
-    options.QueryOptions.Add( new MyODataQueryOptionsConvention() );
-} );
+AddODataApiExplorer( options => options.QueryOptions.Add( new MyODataQueryOptionsConvention() ) );
 ```
+
+## Query Options with Partial OData
+
+OData supports query capabilities without using the full OData stack. Consider the following controller, which is not an OData controller, but uses OData query options:
+
+```c#
+[ApiVersion( 1.0 )]
+[ApiController]
+[Route( "[controller]" )]
+public class BooksController : ControllerBase
+{
+    [HttpGet]
+    [Produces( "application/json" )]
+    [ProducesResponseType( typeof( IEnumerable<Book> ), 200 )]
+    public IActionResult Get( ODataQueryOptions<Book> options ) =>
+        Ok( options.ApplyTo( books.AsQueryable() ) );
+}
+```
+
+When OData query capabilities are used this way, query options can be discovered via `EnableQueryAttribute` or via the API Explorer extensions. Unfortunately, these are both ultimately limited to what can be expressed via `ODataQuerySettings` and `ODataValidationSettings`, which does not cover the gambit of all possible OData query options; for example, the allowable `$filter` properties. These other properties can be configured via _Model Bound_ settings, but without using the full OData stack there is no Entity Data Model (EDM) to retrieve these annotations from.
+
+To address this limitation, OData query options can now also be explored using an ad hoc EDM. This EDM only exists for the purposes of query option exploration. Using an ad hoc EDM does not opt into other OData feature and only exists during exploration. Applying _Model Bound_ settings to an ad hoc model is almost identical to the normal method. If you want to use attributes, just apply them to your model.
+
+```c#
+[Filter( "author", "published" )]
+public class Book
+{
+    public string Id { get; set; }
+    public string Author { get; set; }
+    public string Title { get; set; }
+    public int Published { get; set; }
+}
+```
+
+Every action that appears to be _OData-like_ will automatically be discovered and its model explored. Discovered models are registered as a complex type by default. If you prefer to use entities or need additional control over the applied settings, you can use conventions as well.
+
+```c#
+AddODataApiExplorer(
+    options =>
+    {
+        options.AdHocModelBuilder.DefaultModelConfiguration = (builder, version, prefix) =>
+        {
+            builder.ComplexType<Book>().Filter( "author", "published" );
+        };
+    } 
+)
+```
+
+Note that the **AdHocModelBuilder** is part of the `ODataApiExplorerOptions` as opposed to `ODataApiVersioningOptions`. If you have numerous models and would like to break the settings into different configurations, you can still use `IModelConfiguration`. `IModelConfiguration` instances are automatically discovered and injected the same way as they are when using the full OData stack.
+
+```c#
+public class BookConfiguration : IModelConfiguration
+{
+    public void Apply( ODataModelBuilder builder, ApiVersion apiVersion, string? routePrefix )
+    {
+        builder.EntitySet<Book>( "Books" ).EntityType.Filter( "author", "published" );
+    }
+}
+```
+_Model configuration for an ad hoc model; the `routePrefix` will always be `null`._
+
+There is no distinction between an `IModelConfiguration` that is used for ad hoc EDM exploration versus normal model registration. It is unlikely that you would be mixing the full and partial OData stack. If you are mixing use cases, then you can tell the difference between models from the provided API version. There should be no scenario where a model is registered two different ways for the same API version.
