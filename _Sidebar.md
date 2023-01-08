@@ -37,6 +37,10 @@
   - [OData Query Options](OData-Query-Options)
   - [Swashbuckle Integration](Swashbuckle-Integration)
 - [Extensions and Customizations](Extensions-and-Customizations)
+  - [Attributes]()
+  - [Version Format]()
+  - [Versioned Clients]()
+  - [Third-Party]()
 - [Known Limitations](Known-Limitations)
 - [FAQ](FAQ)
 - Examples
