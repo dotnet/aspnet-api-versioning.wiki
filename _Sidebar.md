@@ -36,7 +36,7 @@
   - [API Explorer Options](API-Explorer-Options)
   - [OData Query Options](OData-Query-Options)
   - [Swashbuckle Integration](Swashbuckle-Integration)
-- [Extensions and Customizations](Extensions-and-Customizations)
+- Extensions and Customizations
   - [Attributes](Custom-Attributes)
   - [Version Format](Custom-API-Version-Format)
   - [Versioned Clients](Versioned-Clients)
