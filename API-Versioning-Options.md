@@ -64,4 +64,8 @@ While any HTTP status code can be used, the following are the most sensible:
 | 404         | Not Found       | The API doesn't exist |
 | 501         | Not Implemented | The API isn't implemented |
 
->**Note**: When versioning by URL segment, `404` is always returned; regardless of this option.
+#### Remarks
+Regardless of the configured option, when versioning by:
+
+- URL segment, `404` is always returned
+- media type, `406` or `415` is always returned
