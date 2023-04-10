@@ -46,6 +46,7 @@ The **ApiVersion** implements **IFormattable** and uses the **ApiVersionFormatPr
 | VV     | Major and minor version | 1-RC -> 1<br>1.1-RC -> 1.1<br>1.1 -> 1.1 |
 | VVV    | Major, optional minor version, and status | 1-RC -> 1-RC<br>1.1 -> 1.1 |
 | VVVV   | Major, minor version, and status | 1-RC -> 1.0-RC<br>1.1 -> 1.1<br>1 -> 1.0 |
+| S      | Status | 1.0-Beta -> Beta |
 | p      | Padded minor version with default of two digits | 1.1 -> 01<br>1 -> 00 |
 | p[_n_] | Padded minor version with _N_ digits | **p2**: 1.1 -> 01<br>**p3**: 1.1 -> 001 |
 | P      | Padded major version with default of two digits | 2.1 -> 02<br>2 -> 02 |
