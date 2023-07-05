@@ -2,7 +2,7 @@ The `IApiVersionSelector` interface defines the behavior of how an API version i
 
 >Although the `IApiVersionSelector` _can_ be used for other scenarios, it is currently only utilized when no API version is requested by a client and the server allows this behavior. The selector provides the rules that _select_ the most appropriate API version according to the server. There is no built-in capability to ignore an API version explicitly requested by a client.
 
-There are four API version selectors provided out-of-the-box or you can implement your own. The default, configured API version selector is `DefaultApiVersionReader`.
+There are four API version selectors provided out-of-the-box or you can implement your own. The default, configured API version selector is `DefaultApiVersionSelector`.
 
 ### ASP.NET Web API
 
@@ -24,11 +24,11 @@ public interface IApiVersionSelector
 
 ## Default API Version Selector
 
-The `DefaultApiVersionReader` always selects the configured **DefaultApiVersion**, regardless of the request or available API version information.
+The `DefaultApiVersionSelector` always selects the configured **DefaultApiVersion**, regardless of the request or available API version information.
 
 ## Constant API Version Selector
 
-The `ConstantApiVersionReader` always selects a user-defined API version, regardless of the request or available API version information.
+The `ConstantApiVersionSelector` always selects a user-defined API version, regardless of the request or available API version information.
 
 ```c#
 services.AddApiVersioning(
