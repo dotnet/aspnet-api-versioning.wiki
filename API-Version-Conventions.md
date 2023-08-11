@@ -43,10 +43,11 @@ configuration.AddApiVersioning( options =>
 ### ASP.NET Core
 
 ```c#
-services.AddApiVersioning( options =>
-{
-    options.Conventions.Controller<MyController>().HasApiVersion( 1.0 );
-} );
+services.AddApiVersioning()
+        .AddMvc( options =>
+        {
+            options.Conventions.Controller<MyController>().HasApiVersion( 1.0 );
+        } );
 ```
 
 All of the semantics that can be expressed with .NET attributes can be defined using conventions. Consider what version `2.0` of the previous controller with interleaved API versions might look like:
