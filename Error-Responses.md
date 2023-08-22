@@ -96,6 +96,8 @@ RFC 7807 was ratified after active development on ASP.NET Web API ceased. There 
 
 ### ASP.NET Core
 
+>Applies to .NET 7+
+
 In ASP.NET Core, you must opt into using problem details via:
 
 ```c#
@@ -105,3 +107,9 @@ services.AddProblemDetails();
 If problem details are not added, clients will receive an error response which only has the HTTP status code. You might choose this approach if you don't want a response body or your error responses do not comply with RFC 7807.
 
 To modify the way a problem is written to clients, you can implement and register a your own `IProblemDetailsWriter` implementation. Each registered implementation is injected into the `IProblemDetailsService`. The first matching writer is used to write the response body. For more information see the ASP.NET Core [Problem Details](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling#problem-details) documentation.
+
+>Applies to .NET 6
+
+The `IProblemDetailsService` was not added to support `ProblemDetails` in _Minimal APIs_ and MVC Core until .NET 7. In API Versioning `6.x`, the `IProblemDetailsFactory` interface was used to bridge this gap. Contrary to the opt-in behavior of `AddProblemDetails()`, a default implementation of `IProblemDetailsFactory` is automatically registered for _Minimal APIs_. If MVC Core is added, then a decorated adapter is automatically provided over `ProblemDetailsFactory`. You have the choice of replacing the entire `IProblemDetailsFactory` service or the MVC Core specific `ProblemDetailsFactory`.
+
+The `IProblemDetailsFactory` interface was completely removed in .NET 7+ because it is no longer used in any way.
