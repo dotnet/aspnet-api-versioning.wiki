@@ -2,7 +2,7 @@ There are several built-in error responses. The body of each error response comp
 
 >In earlier versions, the error responses bodies complied with the [Microsoft REST Guidelines error response format](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md#710-response-formats), which is itself the error response format used by the OData protocol (see [OData JSON Format §21.1](https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html#_Toc38457793)). There wasn't a broad standard at that time, which made any common error response format sensible.
 
-Each problem detail also contains a `code` extension to retain a level of backward compatibility for clients that may have relied on that value.
+Each problem detail also contains a `code` extension to retain a level of backward compatibility for clients that may have relied on that value. If you need to retain the old functionality, refer to [backward compatibility](#Backward-Compatibility) below.
 
 ### API Version Unspecified
 
@@ -113,3 +113,51 @@ To modify the way a problem is written to clients, you can implement and registe
 The `IProblemDetailsService` was not added to support `ProblemDetails` in _Minimal APIs_ and MVC Core until .NET 7. In API Versioning `6.x`, the `IProblemDetailsFactory` interface was used to bridge this gap. Contrary to the opt-in behavior of `AddProblemDetails()`, a default implementation of `IProblemDetailsFactory` is automatically registered for _Minimal APIs_. If MVC Core is added, then a decorated adapter is automatically provided over `ProblemDetailsFactory`. You have the choice of replacing the entire `IProblemDetailsFactory` service or the MVC Core specific `ProblemDetailsFactory`.
 
 The `IProblemDetailsFactory` interface was completely removed in .NET 7+ because it is no longer used in any way.
+
+## Backward Compatibility
+
+While it is possible to customize error responses and retain the previous **Error Object** format, there is considerable work required to enable this behavior and may block adoption of new library versions. Additional extensions have been added to retain backward compatibility or continue to use **Error Objects** if you so desire.
+
+### ASP.NET Web API
+
+>Applies to 7.1.0+
+
+ASP.NET Web API does not provide an out-of-the-box dependency injection container; however, the following extension method will wire up the necessary changes without having to add one of your own.
+
+```c#
+configuration.ConvertProblemDetailsToErrorObject();
+```
+
+### ASP.NET Core
+
+>Applies to 7.1.0+
+
+Using **Error Object** responses is as simple as registering the `ErrorObjectWriter` to emit them. The critical part of each setup is the order in which the writer is registered. If the writer is not registered in the correct order, it will not be selected. Each configuration **must** occur before `AddApiVersioning()`.
+
+The default implementation of the `ErrorObjectWriter` **only** writes **Error Objects** for API versioning related errors. The default ASP.NET Core behavior provided by `AddProblemDetails()` is used for writing other types of errors. If you want to use **Error Objects** for other error responses, you can extend `ErrorObjectWriter` and override which types of _Problem Details_ it should match - perhaps all of them.
+
+#### Using Minimal APIs
+
+```c#
+builder.Services.AddProblemDetails();
+builder.Services.TryAddEnumerable( ServiceDescriptor.Singleton<IProblemDetailsWriter, ErrorObjectWriter>() );
+builder.Services.ApiVersioning();
+```
+
+#### Using Controllers
+
+```c#
+builder.Services.AddControllers();
+builder.Services.TryAddEnumerable( ServiceDescriptor.Singleton<IProblemDetailsWriter, ErrorObjectWriter>() );
+builder.Services.AddProblemDetails();
+builder.Services.ApiVersioning().AddMvc();
+```
+
+>Applies to .NET 6 and 6.5.0+
+
+Since `IProblemDetailsService` did not exist in .NET 6, you must instead replace `IProblemDetailsFactory` with the `ErrorObjectFactory` service. The configuration process and order are the same regardless of whether you are using _Minimal APIs_ or controllers. The replaced service _should_ occur before `AddApiVersioning()`.
+
+```c#
+builder.Services.AddSingleton<IProblemDetailsFactory, ErrorObjectFactory>();
+builder.Services.ApiVersioning();
+```
