@@ -2,6 +2,7 @@
 - Quick Starts
   - [New Services](New-Services-Quick-Start)
   - [Existing Services](Existing-Services-Quick-Start)
+  - [Migration From Previous Versions](Migration)
 - [Version Format](Version-Format)
 - [Version Discovery](Version-Discovery)
 - [Version Policies](Version-Policies)
