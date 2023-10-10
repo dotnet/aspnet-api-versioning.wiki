@@ -100,7 +100,7 @@ var builder = WebApplication.CreateBuilder( args );
 var services = builder.Services;
 
 services.AddApiVersioning()     // Core API Versioning services with support for Minimal APIs
-        .AddMvc()               // API version-aware extensions for MVC Core with controllers (only; not the full MVC stack)
+        .AddMvc()               // API version-aware extensions for MVC Core with controllers (not full MVC)
         .AddApiExplorer()       // API version-aware API Explorer extensions
         .AddOData()             // API versioning extensions for OData
         .AddODataApiExplorer(); // API version-aware API Explorer extensions for OData
