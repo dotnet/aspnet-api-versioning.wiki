@@ -53,6 +53,24 @@ The format and default implementation has not changed, but parsing has been brok
 
 `IApiVersionReader.Read` now returns `IReadOnlyList<string>` instead of `string?`. There are a few reasons for this change. First, the _Null Mistake_ is removed as an empty list is completely acceptable. Second, it was entirely possible for a particular reader implementation to return more than one value. Consider that `?api-version=1.0&api-version=2.0` would return both `1.0` and `2.0`. In previous versions, the implementation would instead throw `AmbiguousApiVersionException` that would have to be handled. That behavior becomes problematic for the server to correctly report the response to the client. Reading multiple API version values in and of itself isn't _exceptional_, it's just an invalid client request. `ApiVersionReader.Combine` also enables combining different types of readers through composition. Readers for different parts of a request are even more likely to return different values. Refactoring to return a list makes it very simple to return all of the raw API versions provided without any exceptions and regardless of where they were read from.
 
+## API Behaviors
+
+In versions `>= 2.1.0 && < 6.0.0`, the `ApiVersioningOptions` provided the property `UseApiBehavior`. This setting was a bridge to the _API Behaviors_ feature introduced in ASP.NET Core 2.1. In earlier versions of ASP.NET Core, there was not a clear way to disambiguate between a UI and API controller. Adding _API Behaviors_ via `[ApiController]` to a controller or assembly provided a way to solve that problem. API Versioning subsequently added two new services that align to it:
+
+- `IApiControllerFilter` - filters out non-API controllers
+- `IApiControllerSpecification` - determines whether a controller is for an API
+
+The default filter is an aggregation over all specifications. The default specifications look for _API Behaviors_ and OData routing.
+
+In the `2.1.x` timeframe, this was a behavioral breaking change. To facilitate a smoother transition, the `UseApiBehavior` option was introduced with a value of `false`, which maintained the existing behavior. Starting in `3.0`, the value defaulted to `true`, which only considers controllers with _API Behaviors_ applied. Starting in `6.0`, the property has been completely removed as it is no longer necessary.
+
+`IApiControllerFilter` and any of the `IApiControllerSpecification` services can be modified through dependency injection. To align with the legacy behavior of `UseApiBehavior = false`, you can use the `NoControllerFilter` implementation:
+
+```c#
+builder.Services.AddTransient<IApiControllerFilter, NoControllerFilter>();
+builder.Services.AddApiVersioning().AddMvc();
+```
+
 ## API Version Reporting
 
 `IReportApiVersions.Report` now accepts the entire HTTP response as opposed to just the headers. Accepting only the headers was an over-normalization that wasn't really necessary. Additional information was also necessary to support [Sunset Policies](../wiki/Version-Policies). The `Report` overload that accepts `Lazy<ApiVersionModel>` has been removed as it's no longer used or necessary.
