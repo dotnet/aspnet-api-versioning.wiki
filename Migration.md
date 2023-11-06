@@ -123,3 +123,11 @@ services.AddApiVersioning()     // Core API Versioning services with support for
         .AddOData()             // API versioning extensions for OData
         .AddODataApiExplorer(); // API version-aware API Explorer extensions for OData
 ```
+
+### Changes
+
+- As noted above, `ApiVersioningOptions.UseApiBehaviors` has been removed
+- `ApiVersioningOptions.Conventions` has been moved to `MvcApiVersioningOptions.Conventions` as API Versioning no longer requires MVC Core
+  - To configure conventions, use `.AddMvc(options => options.Conventions = ?)` via the `IApiVersioningBuilder` extension method
+- `ApiVersioningOptions.ControllerNameConvention` has been removed as an explicit option, but can be changed via dependency injection
+  - To configure a different naming convention, use `builder.Services.AddSingleton<IControllerNameConvention, OriginalControllerNameConvention>()`
