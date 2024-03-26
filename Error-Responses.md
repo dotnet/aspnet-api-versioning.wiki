@@ -130,11 +130,30 @@ configuration.ConvertProblemDetailsToErrorObject();
 
 ### ASP.NET Core
 
->Applies to 7.1.0+
-
 Using **Error Object** responses is as simple as registering the `ErrorObjectWriter` to emit them. The critical part of each setup is the order in which the writer is registered. If the writer is not registered in the correct order, it will not be selected. Each configuration **must** occur before `AddApiVersioning()`.
 
 The default implementation of the `ErrorObjectWriter` **only** writes **Error Objects** for API versioning related errors. The default ASP.NET Core behavior provided by `AddProblemDetails()` is used for writing other types of errors. If you want to use **Error Objects** for other error responses, you can extend `ErrorObjectWriter` and override which types of _Problem Details_ it should match - perhaps all of them.
+
+>Applies to 8.1.0+
+
+#### Using Minimal APIs
+
+`AddErrorObjects()` adds the default behavior; however, you can register a custom `ErrorObjectWriter` via `AddErrorObject<TWriter>()`. Both methods allow a custom `Action<JsonOptions>` setup and will configure the default behavior if not otherwise specified.
+
+```c#
+builder.Services.AddProblemDetails().AddErrorObjects();
+builder.Services.ApiVersioning();
+```
+
+#### Using Controllers
+
+```c#
+builder.Services.AddControllers();
+builder.Services.AddErrorObjects().AddProblemDetails();
+builder.Services.ApiVersioning().AddMvc();
+```
+
+>Applies to 7.1.0+
 
 #### Using Minimal APIs
 
