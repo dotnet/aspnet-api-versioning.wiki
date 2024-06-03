@@ -7,7 +7,7 @@ The API Versioning options allows you to configure, customize, and extend the de
 - [DefaultApiVersion](#default-api-version)
 - [AssumeDefaultVersionWhenUnspecified](#assume-default-version-when-unspecified)
 - [ReportApiVersions](#report-api-versions)
-- [Policies](Versioning-Policies)
+- [Policies](Version-Policies)
 - [Conventions](API-Version-Conventions)<sup>1</sup>
 - [RouteConstraintName](#route-constraint-name)
 - [UnsupportedApiVersionStatusCode](#unsupported-api-version-status-code)
@@ -50,7 +50,7 @@ This option allows you to change the name of the API version route constraint. T
 
 ### Policies
 
-This option allows you to define [API versioning policies](Versioning-Policies). This is primarily used to define _sunset policies_ about when an API version will be completely sunset. Related links, such as to a public policy web page, can also be reported that may be useful to clients for more information about your API policies.
+This option allows you to define [API versioning policies](Version-Policies). This is primarily used to define _sunset policies_ about when an API version will be completely sunset. Related links, such as to a public policy web page, can also be reported that may be useful to clients for more information about your API policies.
 
 ### Unsupported API Version Status Code
 
