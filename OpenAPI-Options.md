@@ -12,7 +12,7 @@ The description provides the `ApiVersionDescription` for the current OpenAPI doc
 
 ## Document
 
-This provides access to the current `OpenApiOptions`. These are the same options you would configure when you document an unversioned API. You configuration can be the same for all versions or vary version by version.
+This provides access to the current `OpenApiOptions`. These are the same options you would configure when you document an unversioned API. Your configuration can be the same for all versions or vary version by version.
 
 ## Document Description
 
@@ -29,7 +29,7 @@ The `OpenApiDocumentDescriptionOptions` provide the following configuration sett
 This setting controls whether deprecation or sunset policy links are displayed. The default value is `false`, which means any defined policies links are displayed as bulleted list of hyperlinks. Policy links rendered for user interface purposes must have the link type `text/html`.
 
 Policies may define other types of links, but these are not shown in the user interface. These links are rendered in
-OpenAPI document in the `x-api-versioning` document extension.
+OpenAPI documents in the `x-api-versioning` document extension.
 
 ### Deprecation Notice
 
