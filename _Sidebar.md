@@ -35,7 +35,9 @@
 - [Error Responses](Error-Responses)
 - [API Documentation](API-Documentation)
   - [API Explorer Options](API-Explorer-Options)
+  - [OpenAPI Options](OpenAPI-Options)
   - [OData Query Options](OData-Query-Options)
+  - [Scalar Integration](Scalar-Integration)
   - [Swashbuckle Integration](Swashbuckle-Integration)
 - Extensions and Customizations
   - [Attributes](Custom-Attributes)
