@@ -2,16 +2,16 @@ Adding documentation is often the final, pivotal step in making your versioned s
 
 The ASP.NET API versioning project provides several new API explorer implementations that make it easy to add versioning into your OpenAPI configurations. Each of these API explorers do all of the heavy lifting to discover and collate your REST services by API version. They do not directly rely on nor use any external OpenAPI libraries so that you can use them for other scenarios as well.
 
-Any OpenAPI generator such as NSwag or Swashbuckle that uses the API Explorer can be used; however, most examples use Swashbuckle for historical reasons.
+Any OpenAPI generator such as [Microsoft][openapi-ms], [Swashbuckle][openapi-swashbuckle-old], or [NSwag][openapi-nswag] that leverage the API Explorer can be used.
 
-## [ASP.NET Web API](https://www.nuget.org/packages/Asp.Versioning.WebApi.ApiExplorer)
+## ASP.NET Web API [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.WebApi.svg)](https://www.nuget.org/packages/Asp.Versioning.WebApi)
 
-Everything you need to add versioned documentation to your API controllers.
+Everything you need to add versioned documentation to your API controllers using [API Explorer extensions](https://www.nuget.org/packages/Asp.Versioning.WebApi.ApiExplorer) with [Swashbuckle][openapi-swashbuckle-old].
 
 ```c#
 config.AddApiVersioning();
 
-// format the version as "'v'major[.minor][-status]"
+// (optional) format the version as "'v'major[.minor][-status]"
 var apiExplorer = config.AddVersionedApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
 
 config.EnableSwagger(
@@ -33,9 +33,9 @@ config.EnableSwagger(
 
 Review the [example](../tree/main/examples/AspNet/WebApi/OpenApiWebApiExample) project for additional setup and configuration options.
 
-## [ASP.NET Web API with OData](https://www.nuget.org/packages/Asp.Versioning.WebApi.OData.ApiExplorer)
+## ASP.NET Web API with OData [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.WebApi.OData.svg)](https://www.nuget.org/packages/Asp.Versioning.WebApi.OData)
 
-Everything you need to add versioned documentation to your OData controllers.
+Everything you need to add versioned documentation to your OData controllers using the [OData API Explorer extensions](https://www.nuget.org/packages/Asp.Versioning.OData.ApiExplorer) with [Swashbuckle][openapi-swashbuckle-old].
 
 ```c#
 configuration.AddApiVersioning();
@@ -47,7 +47,7 @@ var modelBuilder = new VersionedODataModelBuilder( configuration )
 
 configuration.MapVersionedODataRoutes( "odata", "api", modelBuilder );
 
-// format the version as "'v'major[.minor][-status]"
+// (optional) format the version as "'v'major[.minor][-status]"
 var apiExplorer = configuration.AddODataApiExplorer( o => o.GroupNameFormat = "'v'VVV" );
 
 configuration.EnableSwagger(
@@ -74,63 +74,50 @@ Review the following example projects for additional setup and configuration opt
 
 **Note:** This API explorer does not directly tie into [Swashbuckle with OData](https://github.com/rbeauchamp/Swashbuckle.OData) because that project also prescribes how API versioning is performed, which is incompatible with this project.
 
-## [ASP.NET Core](https://www.nuget.org/packages/Asp.Versioning.Mvc.ApiExplorer)
+## ASP.NET Core [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.Mvc.ApiExplorer.svg)](https://www.nuget.org/packages/Asp.Versioning.Mvc.ApiExplorer) [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.OpenApi.svg)](https://www.nuget.org/packages/Asp.Versioning.OpenApi)
 
-Everything you need to add versioned documentation to your _Minimal_ and controller-based APIs.
+>Applies to ASP.NET Core 10.0+. For earlier versions, see the [previous examples](../tree/release/8.1/examples/AspNetCore/WebApi) with [Swashbuckle][openapi-swashbuckle].
 
-```c#
-public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
-{
-  readonly IApiVersionDescriptionProvider provider;
-
-  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) =>
-    this.provider = provider;
-
-  public void Configure( SwaggerGenOptions options )
-  {
-    foreach ( var description in provider.ApiVersionDescriptions )
-    {
-      options.SwaggerDoc(
-        description.GroupName,
-          new OpenApiInfo()
-          {
-            Title = $"Example API {description.ApiVersion}",
-            Version = description.ApiVersion.ToString(),
-          } );
-    }
-  }
-}
-```
+Everything you need to add versioned documentation to your Minimal and controller-based APIs using the [API Explorer extensions](https://www.nuget.org/packages/Asp.Versioning.Mvc.ApiExplorer), [OpenAPI extensions](https://www.nuget.org/packages/Asp.Versioning.OpenApi), and [Scalar].
 
 ```c#
 var builder = WebApplication.CreateBuilder( args );
 
+// only required if you're using controllers
 builder.Services.AddControllers();
+
 builder.Services.AddProblemDetails();
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddApiVersioning()
                 .AddMvc() // ← bring in MVC (Core); not required for Minimal APIs
                 .AddApiExplorer(
-                     // format the version as "'v'major[.minor][-status]"
-                     options => options.GroupNameFormat = "'v'VVV" );
-
-services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
-services.AddSwaggerGen();
+                     // (optional) format the version as "'v'major[.minor][-status]"
+                     options => options.GroupNameFormat = "'v'VVV" )
+                .AddOpenApi(
+                     // (optional) apply Scalar-specific transformers
+                     options => options.Document.AddScalarTransformers()
+                );
 
 var app = builder.Build();
 
-app.UseSwagger();
-app.UseSwaggerUI(
+// configure OpenAPI and Scalar to use a document per version
+app.MapOpenApi().WithDocumentPerVersion();
+app.MapScalarApiReference(
     options =>
     {
-        foreach ( var description in app.DescribeApiVersions() )
+        var descriptions = app.DescribeApiVersions();
+
+        for ( var i = 0; i < descriptions.Count; i++ )
         {
-            var url = $"/swagger/{description.GroupName}/swagger.json";
-            var name = description.GroupName.ToUpperInvariant();
-            options.SwaggerEndpoint( url, name );
+            var description = descriptions[i];
+            var isDefault = i == descriptions.Count - 1;
+
+            options.AddDocument( description.GroupName, description.GroupName, isDefault: isDefault );
         }
     } );
+
+// only required if you're using controllers
 app.MapControllers();
+
 app.Run();
 ```
 
@@ -139,62 +126,43 @@ Review the following example projects for additional setup and configuration opt
 - [OpenAPI Example](../tree/main/examples/AspNetCore/WebApi/OpenApiExample)
 - [Minimal OpenAPI Example](../tree/main/examples/AspNetCore/WebApi/MinimalOpenApiExample)
 
-## [ASP.NET Core with OData](https://www.nuget.org/packages/Asp.Versioning.OData.ApiExplorer)
+## ASP.NET Core with OData [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.OData.ApiExplorer.svg)](https://www.nuget.org/packages/Asp.Versioning.OData.ApiExplorer) [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.OpenApi.svg)](https://www.nuget.org/packages/Asp.Versioning.OpenApi)
 
-Everything you need to add versioned documentation to your OData controllers.
-
-```c#
-public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
-{
-  readonly IApiVersionDescriptionProvider provider;
-
-  public ConfigureSwaggerOptions( IApiVersionDescriptionProvider provider ) =>
-    this.provider = provider;
-
-  public void Configure( SwaggerGenOptions options )
-  {
-    foreach ( var description in provider.ApiVersionDescriptions )
-    {
-      options.SwaggerDoc(
-        description.GroupName,
-          new OpenApiInfo()
-          {
-            Title = $"Example API {description.ApiVersion}",
-            Version = description.ApiVersion.ToString(),
-          } );
-    }
-  }
-}
-```
+Everything you need to add versioned documentation to your OData controllers using the [API Explorer extensions](https://www.nuget.org/packages/Asp.Versioning.OData.ApiExplorer), [OpenAPI extensions](https://www.nuget.org/packages/Asp.Versioning.OpenApi), and [Scalar].
 
 ```c#
 var builder = WebApplication.CreateBuilder( args );
 
 builder.Services.AddControllers().AddOData();
 builder.Services.AddProblemDetails();
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddApiVersioning()
                 .AddOData( options => options.AddRouteComponents() )
                 .AddODataApiExplorer(
-                     // format the version as "'v'major[.minor][-status]"
-                     options => options.GroupNameFormat = "'v'VVV" );
-
-services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
-services.AddSwaggerGen();
+                     // (optional) format the version as "'v'major[.minor][-status]"
+                     options => options.GroupNameFormat = "'v'VVV" )
+                .AddOpenApi(
+                     // (optional) apply Scalar-specific transformers
+                     options => options.Document.AddScalarTransformers()
+                );
 
 var app = builder.Build();
 
-app.UseSwagger();
-app.UseSwaggerUI(
+// configure OpenAPI and Scalar to use a document per version
+app.MapOpenApi().WithDocumentPerVersion();
+app.MapScalarApiReference(
     options =>
     {
-        foreach ( var description in app.DescribeApiVersions() )
+        var descriptions = app.DescribeApiVersions();
+
+        for ( var i = 0; i < descriptions.Count; i++ )
         {
-            var url = $"/swagger/{description.GroupName}/swagger.json";
-            var name = description.GroupName.ToUpperInvariant();
-            options.SwaggerEndpoint( url, name );
+            var description = descriptions[i];
+            var isDefault = i == descriptions.Count - 1;
+
+            options.AddDocument( description.GroupName, description.GroupName, isDefault: isDefault );
         }
     } );
+
 app.MapControllers();
 app.Run();
 ```
@@ -203,3 +171,10 @@ Review the following example projects for additional setup and configuration opt
 
 - [OData OpenAPI Example](../tree/main/examples/AspNetCore/OData/ODataOpenApiExample)
 - [Partial OData OpenAPI Example](../tree/main/examples/AspNetCore/OData/SomeODataOpenApiExample)
+
+
+[openapi-ms]: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview
+[openapi-swashbuckle-old]: https://github.com/domaindrivendev/Swashbuckle.WebApi
+[openapi-swashbuckle]: https://github.com/domaindrivendev/Swashbuckle.AspNetCore
+[openapi-nswag]: https://github.com/RicoSuter/NSwag
+[Scalar]: https://scalar.com/
