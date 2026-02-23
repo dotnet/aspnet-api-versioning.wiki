@@ -177,7 +177,7 @@ There are end-to-end examples using API versioning and Swashbuckle:
   - [OData, API Versioning, and Swashbuckle](../tree/main/examples/AspNet/OData/OpenApiODataWebApiExample)
   - [Partial OData, API Versioning, and Swashbuckle](../tree/main/examples/AspNet/OData/SomeOpenApiODataWebApiExample)
 - ASP.NET Core
-  - [Minimal APIs, API Versioning and Swashbuckle](../tree/main/examples/AspNetCore/WebApi/MinimalOpenApiExample)
-  - [MVC (Core), API Versioning and Swashbuckle](../tree/main/examples/AspNetCore/WebApi/OpenApiExample)
-  - [OData, API Versioning, and Swashbuckle](../tree/main/examples/AspNetCore/OData/ODataOpenApiExample)
-  - [Partial OData, API Versioning, and Swashbuckle](../tree/main/examples/AspNetCore/OData/SomeODataOpenApiExample)
+  - [Minimal APIs, API Versioning and Swashbuckle](../tree/release/8.1/examples/AspNetCore/WebApi/MinimalOpenApiExample)
+  - [MVC (Core), API Versioning and Swashbuckle](../tree/release/8.1/examples/AspNetCore/WebApi/OpenApiExample)
+  - [OData, API Versioning, and Swashbuckle](../tree/release/8.1/examples/AspNetCore/OData/ODataOpenApiExample)
+  - [Partial OData, API Versioning, and Swashbuckle](../tree/release/8.1/examples/AspNetCore/OData/SomeODataOpenApiExample)
