@@ -31,8 +31,7 @@ service Greeter {
 ```c#
 var builder = WebApplication.CreateBuilder( args );
 
-builder.Services.AddApiVersioning();
-builder.Services.AddGrpc();
+builder.Services.AddApiVersioning().AddGrpc();
 
 var app = builder.Build();
 var greeter = app.NewVersionedApi();
