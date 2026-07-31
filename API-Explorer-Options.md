@@ -1,6 +1,6 @@
 The API Explorer options allows you to configure, customize, and extend the default behaviors when you add API exploration support. The configuration options are specified by providing a callback to the appropriate extension method:
 
-The `ApiExplorerOptions` has the following configuration settings:
+The `ApiExplorerOptions` have the following configuration settings:
 
 - [GroupNameFormat](#group-name-format)
 - [FormatGroupName](#format-group-name)<sup>1</sup>
