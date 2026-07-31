@@ -2,93 +2,21 @@ An alternate, but common, method of API versioning is to use a URL path segment.
 
 >**Note**: It is not possible to have a default API version for a URL path segment. This means that setting `ApiVersioningOptions.AssumedDefaultVersionWhenUnspecified` is unlikely to have any affect when you use this method of versioning. For more information and possible solutions to address this scenario, refer to the [known limitations](Known-Limitations#url-path-segment-routing-with-a-default-api-version).
 
-### ASP.NET Web API
+### ASP.NET Core with Minimal APIs
 
 ```c#
-public static class WebApiConfig
-{
-    public static void Configuration( HttpConfiguration configuration )
-    {
-        var constraintResolver = new DefaultInlineConstraintResolver()
-        {
-            ConstraintMap =
-            {
-                ["apiVersion"] = typeof( ApiVersionRouteConstraint )
-            }
-        };
-        configuration.MapHttpAttributeRoutes( constraintResolver );
-        configuration.AddApiVersioning();
-    }
-}
-```
+var builder = WebApplication.CreateBuilder( args );
 
-```c#
-[ApiVersion( 1.0 )]
-[Route( "api/v{version:apiVersion}/helloworld" )]
-public class HelloWorldController : ApiController
-{
-    public string Get() => "Hello world!";
-}
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning();
 
-[ApiVersion( 2.0 )]
-[ApiVersion( 3.0 )]
-[Route( "api/v{version:apiVersion}/helloworld" )]
-public class HelloWorld2Controller : ApiController
-{
-    public string Get() => "Hello world v2!";
+var app = builder.Build();
+var people = app.NewVersionedApi();
+var v1 = people.MapGroup( "/people/v{version:apiVersion}" ).HasApiVersion( 1.0 );
 
-    [MapToApiVersion( 3.0 )]
-    public string GetV3() => "Hello world v3!";
-}
-```
+v1.MapGet( "/", () => new[] { new Person() } );
 
-### ASP.NET Web API and OData
-
-Since the OData implementation uses convention-based routes under the hood, the `ApiVersionRouteConstraint` is automatically added to all versioned OData routes when needed. The name of the constraint used in prefixes of OData routes must be `apiVersion` and cannot be changed.
-
-```c#
-public static class WebApiConfig
-{
-    public static void Configuration( HttpConfiguration configuration )
-    {
-        var modelBuilder = new VersionedODataModelBuilder( configuration )
-        {
-            ModelConfigurations =
-            {
-                new PersonModelConfiguration()
-            }
-        };
-
-        configuration.AddApiVersioning();
-        configuration.MapVersionedODataRoutes( "odata-bypath", "api/v{apiVersion}", modelBuilder );
-    }
-}
-```
-
-```c#
-[ApiVersion( 1.0 )]
-[ODataRoutePrefix( "People" )]
-public class PeopleController : ODataController
-{
-    [EnableQuery]
-    [ODataRoute]
-    public IQueryable<Person> Get() => new[]{ new Person() }.AsQueryable();
-}
-
-[ApiVersion( 2.0 )]
-[ApiVersion( 3.0 )]
-[ControllerName( "People" )]
-[ODataRoutePrefix( "People" )]
-public class People2Controller : ODataController
-{
-    [EnableQuery]
-    [ODataRoute]
-    public IQueryable<Person> Get() => new[]{ new Person() }.AsQueryable();
-
-    [EnableQuery]
-    [ODataRoute, MapToApiVersion( 3.0 )]
-    public IQueryable<Person> GetV3() => new[]{ new Person() }.AsQueryable();
-}
+app.Run();
 ```
 
 ### ASP.NET Core with MVC (Core)
@@ -163,7 +91,96 @@ app.MapControllers();
 app.Run();
 ```
 
- The effect of the API version attribution is that the following requests match different controller implementations:
+### ASP.NET Web API (Classic)
+
+```c#
+public static class WebApiConfig
+{
+    public static void Configuration( HttpConfiguration configuration )
+    {
+        var constraintResolver = new DefaultInlineConstraintResolver()
+        {
+            ConstraintMap =
+            {
+                ["apiVersion"] = typeof( ApiVersionRouteConstraint )
+            }
+        };
+        configuration.MapHttpAttributeRoutes( constraintResolver );
+        configuration.AddApiVersioning();
+    }
+}
+```
+
+```c#
+[ApiVersion( 1.0 )]
+[Route( "api/v{version:apiVersion}/helloworld" )]
+public class HelloWorldController : ApiController
+{
+    public string Get() => "Hello world!";
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
+[Route( "api/v{version:apiVersion}/helloworld" )]
+public class HelloWorld2Controller : ApiController
+{
+    public string Get() => "Hello world v2!";
+
+    [MapToApiVersion( 3.0 )]
+    public string GetV3() => "Hello world v3!";
+}
+```
+
+### ASP.NET Web API with OData (Classic)
+
+Since the OData implementation uses convention-based routes under the hood, the `ApiVersionRouteConstraint` is automatically added to all versioned OData routes when needed. The name of the constraint used in prefixes of OData routes must be `apiVersion` and cannot be changed.
+
+```c#
+public static class WebApiConfig
+{
+    public static void Configuration( HttpConfiguration configuration )
+    {
+        var modelBuilder = new VersionedODataModelBuilder( configuration )
+        {
+            ModelConfigurations =
+            {
+                new PersonModelConfiguration()
+            }
+        };
+
+        configuration.AddApiVersioning();
+        configuration.MapVersionedODataRoutes( "odata-bypath", "api/v{apiVersion}", modelBuilder );
+    }
+}
+```
+
+```c#
+[ApiVersion( 1.0 )]
+[ODataRoutePrefix( "People" )]
+public class PeopleController : ODataController
+{
+    [EnableQuery]
+    [ODataRoute]
+    public IQueryable<Person> Get() => new[]{ new Person() }.AsQueryable();
+}
+
+[ApiVersion( 2.0 )]
+[ApiVersion( 3.0 )]
+[ControllerName( "People" )]
+[ODataRoutePrefix( "People" )]
+public class People2Controller : ODataController
+{
+    [EnableQuery]
+    [ODataRoute]
+    public IQueryable<Person> Get() => new[]{ new Person() }.AsQueryable();
+
+    [EnableQuery]
+    [ODataRoute, MapToApiVersion( 3.0 )]
+    public IQueryable<Person> GetV3() => new[]{ new Person() }.AsQueryable();
+}
+```
+
+The effect of the API version attribution is that the following requests match different controller implementations:
 
 | Request URL        | Matched Controller    | Matched Action |
 |:-------------------|:----------------------|----------------|
@@ -173,20 +190,3 @@ app.Run();
 | /api/v1/People     | PeopleController      | Get            |
 | /api/v2/People     | People2Controller     | Get            |
 | /api/v3/People     | People2Controller     | GetV3          |
-
-### ASP.NET Core with Minimal APIs
-
-```c#
-var builder = WebApplication.CreateBuilder( args );
-
-builder.Services.AddProblemDetails();
-builder.Services.AddApiVersioning();
-
-var app = builder.Build();
-var people = app.NewVersionedApi();
-var v1 = people.MapGroup( "/people/v{version:apiVersion}" ).HasApiVersion( 1.0 );
-
-v1.MapGet( "/", () => new[] { new Person() } );
-
-app.Run();
-```
