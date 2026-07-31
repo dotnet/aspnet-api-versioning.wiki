@@ -6,17 +6,6 @@ API version conventions allow you to specify API version information for your se
 
 Consider the following controller:
 
-### ASP.NET Web API
-
-```c#
-[RoutePrefix( "my" )]
-public class MyController : ApiController
-{
-    [Route]
-    public IHttpActionResult Get() => Ok();
-}
-```
-
 ### ASP.NET Core
 
 ```c#
@@ -29,16 +18,18 @@ public class MyController : ControllerBase
 }
 ```
 
-Instead of applying the `ApiVersionAttribute` to the controller, we can instead choose to define a convention in the API versioning options.
-
-### ASP.NET Web API
+### ASP.NET Web API (Classic)
 
 ```c#
-configuration.AddApiVersioning( options =>
+[RoutePrefix( "my" )]
+public class MyController : ApiController
 {
-    options.Conventions.Controller<MyController>().HasApiVersion( 1.0 );
-} );
+    [Route]
+    public IHttpActionResult Get() => Ok();
+}
 ```
+
+Instead of applying the `ApiVersionAttribute` to the controller, we can instead choose to define a convention in the API versioning options.
 
 ### ASP.NET Core
 
@@ -50,24 +41,16 @@ services.AddApiVersioning()
         } );
 ```
 
-All of the semantics that can be expressed with .NET attributes can be defined using conventions. Consider what version `2.0` of the previous controller with interleaved API versions might look like:
-
-### ASP.NET Web API
+### ASP.NET Web API (Classic)
 
 ```c#
-[RoutePrefix( "my" )]
-public class MyController : ApiController
+configuration.AddApiVersioning( options =>
 {
-    [Route]
-    public IHttpActionResult Get() => Ok();
-
-    [Route]
-    public IHttpActionResult GetV2() => Ok();
-
-    [Route( "{id:int}" )]
-    public IHttpActionResult GetV2( int id ) => Ok();
-}
+    options.Conventions.Controller<MyController>().HasApiVersion( 1.0 );
+} );
 ```
+
+All of the semantics that can be expressed with .NET attributes can be defined using conventions. Consider what version `2.0` of the previous controller with interleaved API versions might look like:
 
 ### ASP.NET Core
 
@@ -87,6 +70,23 @@ public class MyController : ControllerBase
 }
 ```
 
+### ASP.NET Web API (Classic)
+
+```c#
+[RoutePrefix( "my" )]
+public class MyController : ApiController
+{
+    [Route]
+    public IHttpActionResult Get() => Ok();
+
+    [Route]
+    public IHttpActionResult GetV2() => Ok();
+
+    [Route( "{id:int}" )]
+    public IHttpActionResult GetV2( int id ) => Ok();
+}
+```
+
 The API version conventions might then be defined as:
 
 ```c#
@@ -103,22 +103,22 @@ If you use API version conventions and .NET attributes, then the constructed `Ap
 
 You can also define custom conventions via the `IControllerConvention` interface and add them to the builder:
 
-#### ASP.NET Web API
-
-```c#
-public interface IControllerConvention
-{
-    bool Apply( IControllerConventionBuilder controller,
-                HttpControllerDescriptor controllerDescriptor );
-}
-```
-
 #### ASP.NET Core
 
 ```c#
 public interface IControllerConvention
 {
     bool Apply( IControllerConventionBuilder controller, ControllerModel controllerModel );
+}
+```
+
+#### ASP.NET Web API (Classic)
+
+```c#
+public interface IControllerConvention
+{
+    bool Apply( IControllerConventionBuilder controller,
+                HttpControllerDescriptor controllerDescriptor );
 }
 ```
 
