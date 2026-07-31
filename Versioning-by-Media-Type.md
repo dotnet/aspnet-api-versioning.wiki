@@ -2,33 +2,16 @@ Content negotiation is the defined method in REST for reasoning about the conten
 
 Let's assume the following controllers are defined:
 
-### ASP.NET Web API
+### ASP.NET Core with Minimal APIs
 
 ```c#
-namespace Services.V1
-{
-    [ApiVersion( 1.0 )]
-    [RoutePrefix( "api/helloworld" )]
-    public class HelloWorldController : ApiController
-    {
-        [Route]
-        public string Get() => "Hello world!";
-    }
-}
+var hello = app.NewVersionedApi();
+var v1 = hello.MapGroup( "/helloworld" ).HasApiVersion( 1.0 );
+var v2 = hello.MapGroup( "/helloworld" ).HasApiVersion( 2.0 );
 
-namespace Services.V2
-{
-    [ApiVersion( 2.0 )]
-    [RoutePrefix( "api/helloworld" )]
-    public class HelloWorldController : ApiController
-    {
-        [Route]
-        public string Get() => "Hello world!";
-
-        [Route]
-        public string Post( string text ) => text;
-    }
-}
+v1.MapGet( "/", () => "Hello world!" );
+v2.MapGet( "/", () => "Hello world!" );
+v2.MapPost( "/", (string text) => text );
 ```
 
 ### ASP.NET Core with MVC (Core)
@@ -62,16 +45,33 @@ namespace Services.V2
 }
 ```
 
-### ASP.NET Core with Minimal APIs
+### ASP.NET Web API (Classic)
 
 ```c#
-var hello = app.NewVersionedApi();
-var v1 = hello.MapGroup( "/helloworld" ).HasApiVersion( 1.0 );
-var v2 = hello.MapGroup( "/helloworld" ).HasApiVersion( 2.0 );
+namespace Services.V1
+{
+    [ApiVersion( 1.0 )]
+    [RoutePrefix( "api/helloworld" )]
+    public class HelloWorldController : ApiController
+    {
+        [Route]
+        public string Get() => "Hello world!";
+    }
+}
 
-v1.MapGet( "/", () => "Hello world!" );
-v2.MapGet( "/", () => "Hello world!" );
-v2.MapPost( "/", (string text) => text );
+namespace Services.V2
+{
+    [ApiVersion( 2.0 )]
+    [RoutePrefix( "api/helloworld" )]
+    public class HelloWorldController : ApiController
+    {
+        [Route]
+        public string Get() => "Hello world!";
+
+        [Route]
+        public string Post( string text ) => text;
+    }
+}
 ```
 
 ### Configuration
@@ -98,22 +98,22 @@ This will allow clients to request a specific API version by media type, but if 
 
 ```http
 GET api/helloworld HTTP/2
-Host: localhost
+host: localhost
 ```
 _Figure 1: returns the result from API version 2.0 because it's the current version_
 
 ```http
 GET api/helloworld HTTP/2
-Host: localhost
-Accept: text/plain;v=1.0
+host: localhost
+accept: text/plain;v=1.0
 ```
 _Figure 2: returns the result from API version 1.0_
 
 ```http
 POST api/helloworld HTTP/2
-Host: localhost
-Content-Type: text/plain;v=2.0
-Content-Length: 12
+host: localhost
+content-type: text/plain;v=2.0
+content-length: 12
 
 Hello there!
 ```
@@ -127,8 +127,8 @@ Consider the following request:
 
 ```http
 GET api/helloworld HTTP/2
-Host: localhost
-Accept: application/json;v=1.0;q=0.8,application/signed-exchange;v=b3;q=0.9
+host: localhost
+accept: application/json;v=1.0;q=0.8,application/signed-exchange;v=b3;q=0.9
 ```
 
 In this scenario, a client has specified multiple media types and they both have the media type parameter `v`. The `MediaTypeApiVersionReader` will honor quality (e.g. `q`) when specified. If multiple media types have the same quality, the first one is selected. In this example `application/signed-exchange` is selected because it has the highest quality. When the `v` parameter is parsed, the value is `b3` is not a valid API version and will return HTTP status code `406` (Not Acceptable).
