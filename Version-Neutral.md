@@ -7,17 +7,12 @@ Technically, it's not a supported scenario to completely _opt out_ of API versio
 
 This is an important distinction and why the term _version-neutral_ is used. A _version-neutral_ service accepts any and all versions, including none. This behavior can be used to define a service that accepts all API versions or service that simply does not care about specific API versions.
 
-### ASP.NET Web API
+### ASP.NET Core with Minimal APIs
 
 ```c#
-[ApiVersionNeutral]
-[RoutePrefix( "api/health" )]
-public class HealthController : ApiController
-{
-    [HttpGet]
-    [Route( "ping" )]
-    public IHttpActionResult Ping() => Ok();
-}
+var hello = app.NewVersionedApi();
+
+hello.MapGet( "/api/health/ping", () => Results.Ok() ).IsApiVersionNeutral();
 ```
 
 ### ASP.NET Core with MVC (Core)
@@ -33,27 +28,27 @@ public class HealthController : ControllerBase
 }
 ```
 
-### ASP.NET Core with Minimal APIs
-
-```c#
-var hello = app.NewVersionedApi();
-
-hello.MapGet( "/api/health/ping", () => Results.Ok() ).IsApiVersionNeutral();
-```
-
-A version-neutral controller using the query string method will not require that a client specify an API version. A version-neutral controller using the URL path method will match any well-formed API version in the URL path segment.
-
-### ASP.NET Web API
+### ASP.NET Web API (Classic)
 
 ```c#
 [ApiVersionNeutral]
-[RoutePrefix( "api/v{version:apiVersion}/health" )]
+[RoutePrefix( "api/health" )]
 public class HealthController : ApiController
 {
     [HttpGet]
     [Route( "ping" )]
     public IHttpActionResult Ping() => Ok();
 }
+```
+
+A version-neutral controller using the query string method will not require that a client specify an API version. A version-neutral controller using the URL path method will match any well-formed API version in the URL path segment.
+
+### ASP.NET Core with Minimal APIs
+
+```c#
+var hello = app.NewVersionedApi();
+
+hello.MapGet( "/api/v{version:apiVersion}/health/ping", () => Results.Ok() ).IsApiVersionNeutral();
 ```
 
 ### ASP.NET Core with MVC (Core)
@@ -69,12 +64,17 @@ public class HealthController : ControllerBase
 }
 ```
 
-### ASP.NET Core with Minimal APIs
+### ASP.NET Web API (Classic)
 
 ```c#
-var hello = app.NewVersionedApi();
-
-hello.MapGet( "/api/v{version:apiVersion}/health/ping", () => Results.Ok() ).IsApiVersionNeutral();
+[ApiVersionNeutral]
+[RoutePrefix( "api/v{version:apiVersion}/health" )]
+public class HealthController : ApiController
+{
+    [HttpGet]
+    [Route( "ping" )]
+    public IHttpActionResult Ping() => Ok();
+}
 ```
 
 It is not possible to have some versions of a controller that are API version-neutral and other versions of the same controller require an explicit API version.  If the route of an API version-neutral service matches any other service, it will result in an ambiguous match (e.g. server error).
