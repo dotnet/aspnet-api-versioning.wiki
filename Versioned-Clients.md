@@ -144,17 +144,19 @@ _Request API information_
 
 ```http
 OPTIONS /?api-version=1.0 HTTP/2
-Host: my.api.com
+host: my.api.com
 ```
 _HTTP request sent_
 
 ```http
-HTTP/2 200 OK
-Api-Supported-Versions: 2.0
-Api-Deprecated-Versions: 1.0
-Sunset: Mon, 01 Jan 2024 00:00:00 GMT
-Link: <policy?api-version=1.0>; rel="sunset"; type="text/html"
-Link: <swagger/v1/swagger.json>; rel="openapi"; type="application/json"; api-version="1.0"
+HTTP/2 200
+api-supported-versions: 2.0
+api-deprecated-versions: 1.0
+deprecation: @1688169600
+sunset: Mon, 01 Jan 2024 00:00:00 GMT
+link: <https://api.docs.com/policies/deprecation.html>; rel="deprecation"; type="text/html"
+link: <https://api.docs.com/policies/sunset.html>; rel="sunset"; type="text/html"
+link: <openapi/v1.json>; rel="openapi"; type="application/json"; api-version="1.0"
 ```
 _HTTP response received_
 
