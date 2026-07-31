@@ -21,6 +21,7 @@
   - [Controller Conventions](Controller-Conventions)
 - [API Versioning with gRPC](API-Versioning-with-gRPC)
   - [gRPC Request Parameters](gRPC-Request-Parameters)
+  - [Versioned Message Fields](Versioned-Protocol-Buffer-Message-Fields)
 - [API Versioning with OData](API-Versioning-with-OData)
   - [Model Configurations](OData-Model-Configurations)
   - [Model Substitution](OData-Model-Substitution)
