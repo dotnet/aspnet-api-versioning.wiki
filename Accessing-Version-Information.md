@@ -2,22 +2,24 @@ All of the service API version information is accessible via extension methods. 
 
 The most common usage is the current, client requested API version:
 
-### ASP.NET Web API
+### ASP.NET Core with Minimal APIs
+
+_Minimal APIs_ do not currently have parity with _Model Binding_, but it is possible to receive the incoming API version in the `RequestDelegate`.
 
 ```c#
-[ApiVersion( 1.0 )]
-[ApiVersion( 2.0 )]
-public class MyController : ApiController
-{
-    public IHttpActionResult Get()
-    {
-        var apiVersion = Request.GetRequestedApiVersion();
-        return Ok();
-    }
+var builder = WebApplication.CreateBuilder( args );
 
-    // supported in 3.0+
-    public IHttpActionResult Get( int id, ApiVersion apiVersion ) => Ok();
-}
+builder.Services.AddProblemDetails();
+builder.Services.AddApiVersioning().EnableApiVersionBinding();
+
+var app = builder.Build();
+var api = app.NewVersionedApi();
+
+api.MapGet( "/", ( ApiVersion version ) => Results.Ok() )
+   .HasApiVersion( 1.0 )
+   .HasApiVersion( 2.0 );
+
+app.Run();
 ```
 
 ### ASP.NET Core with MVC (Core)
@@ -39,24 +41,20 @@ public class Controller : ControllerBase
 }
 ```
 
-### ASP.NET Core with Minimal APIs
-
-_Minimal APIs_ do not currently have parity with _Model Binding_, but it is possible to receive the incoming API version in the `RequestDelegate`.
+### ASP.NET Web API (Classic)
 
 ```c#
-var builder = WebApplication.CreateBuilder( args );
+[ApiVersion( 1.0 )]
+[ApiVersion( 2.0 )]
+public class MyController : ApiController
+{
+    public IHttpActionResult Get()
+    {
+        var apiVersion = Request.GetRequestedApiVersion();
+        return Ok();
+    }
 
-builder.Services.AddProblemDetails();
-builder.Services.AddApiVersioning().EnableApiVersionBinding();
-
-var app = builder.Build();
-var api = app.NewVersionedApi();
-
-api.MapGet( "/", ( ApiVersion version ) => Results.Ok() )
-   .HasApiVersion( 1.0 )
-   .HasApiVersion( 2.0 );
-
-app.Run();
+    // supported in 3.0+
+    public IHttpActionResult Get( int id, ApiVersion apiVersion ) => Ok();
+}
 ```
-
-If you do not use this capability, then you should avoid calling `EnableApiVersionBinding`. The way this capability is implemented is expected to change at some point in the future.
