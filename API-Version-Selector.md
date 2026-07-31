@@ -4,21 +4,21 @@ The `IApiVersionSelector` interface defines the behavior of how an API version i
 
 There are four API version selectors provided out-of-the-box or you can implement your own. The default, configured API version selector is `DefaultApiVersionSelector`.
 
-### ASP.NET Web API
-
-```c#
-public interface IApiVersionSelector
-{
-    ApiVersion SelectVersion( HttpRequestMessage request, ApiVersionModel model );
-}
-```
-
 ### ASP.NET Core
 
 ```c#
 public interface IApiVersionSelector
 {
     ApiVersion? SelectVersion( HttpRequest request, ApiVersionModel model );
+}
+```
+
+### ASP.NET Web API (Classic)
+
+```c#
+public interface IApiVersionSelector
+{
+    ApiVersion SelectVersion( HttpRequestMessage request, ApiVersionModel model );
 }
 ```
 
