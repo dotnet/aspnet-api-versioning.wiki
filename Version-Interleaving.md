@@ -48,7 +48,7 @@ public class HelloWorld2Controller : ControllerBase
 }
 ```
 
-### ASP.NET Core with MVC (Core) and OData
+### ASP.NET Core with OData
 
 ```c#
 [ApiVersion( 1.0 )]
