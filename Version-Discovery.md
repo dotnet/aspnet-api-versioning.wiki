@@ -20,7 +20,7 @@ app.MapMethods("/api/myservice", [Options], ( HttpContext context ) =>
 ```
 
 ```http
-HTTP/2 200 OK
+HTTP/2 200
 allow: GET, POST, OPTIONS
 api-supported-versions: 1.0, 2.0, 3.0
 ```
@@ -40,7 +40,7 @@ public IActionResult Options()
 ```
 
 ```http
-HTTP/2 200 OK
+HTTP/2 200
 allow: GET, POST, OPTIONS
 api-supported-versions: 1.0, 2.0, 3.0
 ```
