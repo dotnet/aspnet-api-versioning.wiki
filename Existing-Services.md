@@ -8,30 +8,19 @@ The default API versioning semantics require that all clients explicitly request
 
 The bare minimum requirement to enable backward compatibility is to assume the default API version when a client does not explicitly request an API version. This will allow a client to continue making requests to existing services without providing API version information. Your existing controller implementations that back these services do not require any attribution or configuration to enable this behavior. Clients wishing to upgrade to new versions of a service must begin explicitly specifying an API version.
 
-### ASP.NET WEB API
-
-```c#
-config.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
-```
-
 ### ASP.NET Core
 
 ```c#
 services.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 ```
 
-The assumed  API version is `1.0` by default. From a client's perspective, the default API version is inconsequential. As a service author, however, you may want to choose a different default API version so that it aligns with your overall API versioning scheme and instrumentation requirements.
-
-### ASP.NET WEB API
+### ASP.NET Web API (Classic)
 
 ```c#
-configuration.AddApiVersioning(
-    options =>
-    {
-        options.AssumeDefaultVersionWhenUnspecified = true;
-        options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
-    } );
+config.AddApiVersioning( options => options.AssumeDefaultVersionWhenUnspecified = true );
 ```
+
+The assumed API version is `1.0` by default. From a client's perspective, the default API version is inconsequential. As a service author, however, you may want to choose a different default API version so that it aligns with your overall API versioning scheme and instrumentation requirements.
 
 ### ASP.NET Core
 
@@ -41,6 +30,17 @@ services.AddApiVersioning(
     {
         options.AssumeDefaultVersionWhenUnspecified = true;
         options.DefaultApiVersion = new ApiVersion( new DateOnly( 2016, 7, 1 ) );
+    } );
+```
+
+### ASP.NET Web API (Classic)
+
+```c#
+configuration.AddApiVersioning(
+    options =>
+    {
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        options.DefaultApiVersion = new ApiVersion( new DateTime( 2016, 7, 1 ) );
     } );
 ```
 
