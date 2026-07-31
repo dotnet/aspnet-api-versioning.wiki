@@ -56,7 +56,7 @@ Review the following example projects for additional setup and configuration opt
 - [OpenAPI Example](../tree/main/examples/AspNetCore/WebApi/OpenApiExample)
 - [Minimal OpenAPI Example](../tree/main/examples/AspNetCore/WebApi/MinimalOpenApiExample)
 
-## ASP.NET Core with gRPC [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.Grpc.ApiExplorer.svg)](https://www.nuget.org/packages/Asp.Versioning.Grpc.ApiExplorer) [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.OpenApi.svg)](https://www.nuget.org/packages/Asp.Versioning.OpenApi)
+## ASP.NET Core with gRPC [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.Grpc.svg)](https://www.nuget.org/packages/Asp.Versioning.Grpc) [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.Grpc.ApiExplorer.svg)](https://www.nuget.org/packages/Asp.Versioning.Grpc.ApiExplorer) [![NuGet Package](https://img.shields.io/nuget/v/Asp.Versioning.OpenApi.svg)](https://www.nuget.org/packages/Asp.Versioning.OpenApi)
 
 Everything you need to add versioned documentation to your gRPC APIs using the [API Explorer extensions](https://www.nuget.org/packages/Asp.Versioning.Grpc.ApiExplorer), [OpenAPI extensions](https://www.nuget.org/packages/Asp.Versioning.OpenApi), and [Scalar].
 
