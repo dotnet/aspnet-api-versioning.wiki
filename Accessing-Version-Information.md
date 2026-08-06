@@ -1,60 +1,10 @@
-All of the service API version information is accessible via extension methods. Beginning in version `3.0`, _Model Binding_ is also supported. These features allow you to determine which API version was requested by a client as well as determine which versions are supported and deprecated.  The API versions provided are automatically aggregated across all service implementations.
+# Moved
 
-The most common usage is the current, client requested API version:
+This page has moved to the new documentation site.
 
-### ASP.NET Core with Minimal APIs
+- **ASP.NET Core** &rarr; [Accessing Version Information](https://dotnet.github.io/aspnet-api-versioning/aspnet-core/how-to/requested-version.html)
+- **ASP.NET Web API** &rarr; [Accessing Version Information](https://dotnet.github.io/aspnet-api-versioning/aspnet/how-to/requested-version.html)
 
-_Minimal APIs_ do not currently have parity with _Model Binding_, but it is possible to receive the incoming API version in the `RequestDelegate`.
+---
 
-```c#
-var builder = WebApplication.CreateBuilder( args );
-
-builder.Services.AddProblemDetails();
-builder.Services.AddApiVersioning().EnableApiVersionBinding();
-
-var app = builder.Build();
-var api = app.NewVersionedApi();
-
-api.MapGet( "/", ( ApiVersion version ) => Results.Ok() )
-   .HasApiVersion( 1.0 )
-   .HasApiVersion( 2.0 );
-
-app.Run();
-```
-
-### ASP.NET Core with MVC (Core)
-
-```c#
-[ApiVersion( 1.0 )]
-[ApiVersion( 2.0 )]
-[ApiController]
-public class Controller : ControllerBase
-{
-    public IActionResult Get()
-    {
-        var apiVersion = HttpContext.GetRequestedApiVersion();
-        return Ok();
-    }
-
-    // supported in 3.0+
-    public IActionResult Get( int id, ApiVersion apiVersion ) => Ok();
-}
-```
-
-### ASP.NET Web API (Classic)
-
-```c#
-[ApiVersion( 1.0 )]
-[ApiVersion( 2.0 )]
-public class MyController : ApiController
-{
-    public IHttpActionResult Get()
-    {
-        var apiVersion = Request.GetRequestedApiVersion();
-        return Ok();
-    }
-
-    // supported in 3.0+
-    public IHttpActionResult Get( int id, ApiVersion apiVersion ) => Ok();
-}
-```
+This wiki is no longer maintained. Browse the full documentation at <https://dotnet.github.io/aspnet-api-versioning/>.

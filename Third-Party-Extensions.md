@@ -1,5 +1,9 @@
-The following are external, third-party extensions that showcase extensibility.
+# Moved
 
-### Custom Version Ranges
+This page has moved to the new documentation site.
 
-https://github.com/purplebricks/PB.ITOps.AspNetCore.Versioning
+**[Third Party Extensions](https://dotnet.github.io/aspnet-api-versioning/aspnet-core/ext/third-party.html)** (ASP.NET Core)
+
+---
+
+This wiki is no longer maintained. Browse the full documentation at <https://dotnet.github.io/aspnet-api-versioning/>.

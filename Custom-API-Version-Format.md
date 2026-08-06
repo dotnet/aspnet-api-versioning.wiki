@@ -1,13 +1,10 @@
-It is now possible to extend or change the provided API version format, but that capability comes with several rules:
+# Moved
 
-1. You must extend `ApiVersion`
-2. You must override:
-   - `GetHashCode`
-   - `CompareTo`
-   - `ToString(string,IFormatProvider)`
-3. You must implement `IApiVersionParser`
-   - It may be possible to extend `ApiVersionParser` depending on your requirements
+This page has moved to the new documentation site.
 
-You will likely need to extend `ApiVersionFormatProvider` or implement a custom `IFormatProvider`. Although not strictly required, you may want to implement operator overloads for your custom type to retain functional parity with `ApiVersion`. The custom parser will need to be passed to components that accept `IApiVersionParser` and/or replace the default implementation registered for dependency injection.
+- **ASP.NET Core** &rarr; [Custom API Version Format](https://dotnet.github.io/aspnet-api-versioning/aspnet-core/ext/custom-format.html)
+- **ASP.NET Web API** &rarr; [Custom API Version Format](https://dotnet.github.io/aspnet-api-versioning/aspnet/ext/custom-format.html)
 
-You should consider the impact that a custom API version may have on clients. Your custom format and parsing logic may need to be distributed to them for to use.
+---
+
+This wiki is no longer maintained. Browse the full documentation at <https://dotnet.github.io/aspnet-api-versioning/>.
